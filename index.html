@@ -402,8 +402,8 @@ body.accessible .hero-actions .primary { background:#ffeb3b;color:#000; }
 }
 
 </style>
-
-  <link rel="stylesheet" href="theme-fix.css?v=20261129">
+<style>.streak-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text);text-decoration:none;white-space:nowrap;font-size:13px}.streak-chip span{font-size:18px}.streak-chip strong{font-size:15px}.streak-chip small{color:var(--muted)}@media(max-width:900px){.streak-chip small{display:none}}</style>
+  <link rel="stylesheet" href="theme-fix.css?v=20261129-streak">
 </head>
 <body>
 <header class="site-header">
@@ -414,6 +414,7 @@ body.accessible .hero-actions .primary { background:#ffeb3b;color:#000; }
     <a class="nav-link" href="grammar.html" data-en="Grammar" data-vi="Ngữ pháp">Grammar</a>
     <a class="nav-link" href="vocabulary.html" data-en="Vocabulary" data-vi="Từ vựng">Vocabulary</a>
     <a class="nav-link" href="ielts.html" data-en="IELTS" data-vi="IELTS">IELTS</a>
+    <a class="nav-link" href="exam-hub.html" data-en="Exam Prep" data-vi="Ôn thi">Ôn thi</a>
     <a class="nav-link" href="roadmap.html" data-en="Roadmap" data-vi="Lộ trình">Roadmap</a>
     <a class="nav-link" href="profile.html" data-en="Profile" data-vi="Hồ sơ">Profile</a>
   </nav>
@@ -423,6 +424,7 @@ body.accessible .hero-actions .primary { background:#ffeb3b;color:#000; }
     <button class="tool-button language-button" id="langBtn" type="button" aria-label="Switch language">
       <span class="lang-option active" id="langVi">VI</span><span class="separator">·</span><span class="lang-option" id="langEn">EN</span>
     </button>
+    <a class="streak-chip" href="progress.html" id="homeStreak" title="Learning streak" aria-label="Learning streak: 0 days"><span aria-hidden="true">🔥</span><strong id="homeStreakCount">0</strong><small>day streak</small></a>
     <div class="account-wrap">
       <button class="account-trigger" id="accountBtn" type="button" aria-expanded="false" aria-haspopup="true">
         <span class="avatar" id="accountAvatar" aria-hidden="true">O</span>
@@ -556,6 +558,10 @@ body.accessible .hero-actions .primary { background:#ffeb3b;color:#000; }
 })();
 </script>
 
+<script src="tracker.js"></script>
+<script>
+(()=>{const paint=()=>{if(!window.OopsTracker)return;const d=window.OopsTracker.getData();const n=document.getElementById("homeStreakCount"),a=document.getElementById("homeStreak");if(n)n.textContent=d.streak;if(a){a.setAttribute("aria-label","Learning streak: "+d.streak+" days");a.title=d.streak+" consecutive study days";}};paint();window.addEventListener("oopsStreakUpdated",paint);})();
+</script>
 <script src="accessibility.js"></script>
 </body>
 </html>
