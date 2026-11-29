@@ -102,6 +102,33 @@ footer{text-align:center;padding:25px;color:var(--muted)}
 #modePicker .modes{gap:14px}
 
 @media(max-width:700px){.test-toolbar{align-items:flex-start}.toolbar-actions{width:100%}.toolbar-actions button{flex:1}}
+
+/* IELTS computer-delivered Listening workspace */
+.question-shell{display:grid;grid-template-columns:minmax(280px,1.05fr) minmax(280px,1fr) 220px;gap:14px;margin-top:16px;align-items:start}
+.paper-pane{min-width:0;border:1px solid var(--line);border-radius:16px;background:var(--soft);padding:12px}
+.paper-pane iframe{display:block;width:100%;height:640px;border:1px solid var(--line);border-radius:10px;margin-top:10px;background:#fff}
+.paper-pane summary{font-weight:800;cursor:pointer;padding:7px}
+.section-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.section-tabs button{border:1px solid var(--line);border-radius:9px;padding:9px 13px;background:var(--soft);color:var(--text);font:inherit;font-weight:750;cursor:pointer}
+.section-tabs button.active{background:#d7f1e8;border-color:#48aa91;color:#103f3d}
+.exam-progress{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:9px}
+.exam-progress span{display:block;height:100%;background:var(--ielts-accent);width:0;transition:width .2s}
+.exam-topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.exam-title{font-weight:850}
+.audio-strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 0}
+.audio-strip label{font-size:12px;font-weight:750}
+.audio-strip input{accent-color:var(--ielts-accent);width:110px}
+.audio-state,.answer-hint{font-size:12px;color:var(--muted)}
+.audio-strip button{border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:7px 10px;color:var(--text);font-weight:700;cursor:pointer}
+.answer-choice{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--card);cursor:pointer}
+.answer-choice input{accent-color:var(--ielts-accent);width:18px;height:18px}
+.answer-choice:has(input:checked){border-color:var(--ielts-accent);background:#e4f6ef}
+.question-nav{position:sticky;top:12px}
+.question-numbers{grid-template-columns:repeat(4,1fr)}
+.question-area{min-height:420px}
+@media(max-width:900px){.question-shell{grid-template-columns:1fr 1fr}.paper-pane{grid-column:1/-1}.paper-pane iframe{height:420px}.question-nav{position:static}}
+@media(max-width:560px){.question-shell{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -153,13 +180,14 @@ footer{text-align:center;padding:25px;color:var(--muted)}
  <div class="modes"><button class="mode-choice" id="choosePractice" type="button" aria-pressed="false"><strong>Practice Mode</strong><br><small>Count up · Start audio yourself · Submit when ready</small></button><button class="mode-choice" id="chooseMock" type="button" aria-pressed="false"><strong>Mock Test</strong><br><small>Countdown · Exam conditions · One-play audio</small></button></div>
 </div>
 <div id="testWorkspace" class="hidden">
- <div class="test-toolbar"><div><span class="eyebrow" id="modeLabel">PRACTICE MODE</span><div class="timer" id="testTimer" aria-live="off">00:00</div><span id="timerHint">Elapsed time</span></div><div class="toolbar-actions"><button class="secondary" id="startAudio" type="button">▶ Play audio</button><button class="primary" id="submitTest" type="button">Submit test</button></div></div>
+ <div class="test-toolbar"><div><div class="exam-topline"><span class="eyebrow" id="modeLabel">PRACTICE MODE</span><span class="exam-title">IELTS Listening · VOL 9 · Test 1</span></div><div class="timer" id="testTimer" aria-live="off">00:00</div><span id="timerHint">Elapsed time</span><div class="exam-progress"><span id="examProgressBar"></span></div></div><div class="toolbar-actions"><button class="secondary" id="startAudio" type="button">▶ Play audio</button><button class="primary" id="submitTest" type="button">Finish test</button></div><div class="audio-strip" id="audioStrip"><span class="audio-state" id="audioState">Audio not started</span><label for="audioVolume">Volume</label><input id="audioVolume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Audio volume"><button id="audioMute" type="button">Mute</button></div></div>
  <div id="audioNotice" class="notice hidden"><p id="audioNoticeText"></p></div>
  <audio id="listeningAudio" preload="metadata" src="https://drive.google.com/uc?export=download&id=1NjMtsqDpCAJ4iNPWKb8M7_KmqqdIulyI"></audio>
- <details class="source-view" open><summary>Question paper / source material <a id="questionSourceLink" href="https://docs.google.com/document/d/1uTj3pW1UYI21gSQi_OF6uc2JqjDX8lkv/edit" target="_blank" rel="noopener">Open in a new tab ↗</a></summary><iframe id="questionSource" title="IELTS Test 1 question paper" loading="lazy"></iframe></details>
+ <div class="section-tabs" id="sectionTabs" aria-label="Listening sections"><button type="button" data-section="1" class="active">Section 1 · Q1–10</button><button type="button" data-section="2">Section 2 · Q11–20</button><button type="button" data-section="3">Section 3 · Q21–30</button><button type="button" data-section="4">Section 4 · Q31–40</button></div>
  <div class="question-shell">
+  <div class="paper-pane"><div class="exam-title">Question paper</div><p class="answer-hint">Read the task here, then enter each answer in the answer panel.</p><a id="questionSourceLink" href="https://docs.google.com/document/d/1uTj3pW1UYI21gSQi_OF6uc2JqjDX8lkv/edit" target="_blank" rel="noopener">Open question paper in a new tab ↗</a><iframe id="questionSource" title="IELTS Listening Test 1 question paper" loading="lazy"></iframe></div>
   <div class="question-area">
-   <div class="question-meta"><span id="questionGroup">Questions 1–10</span><span id="questionType">Listening · Section 1</span></div>
+   <div class="question-meta"><span id="questionGroup">Questions 1–10</span><span id="questionType">Listening · Section 1</span></div><div class="exam-progress"><span id="sectionProgressBar"></span></div>
    <h3 id="questionTitle">Question 1</h3><p id="questionInstruction"></p>
    <div id="answerControl"></div>
    <div class="question-actions"><button class="secondary" id="prevQuestion" type="button">← Previous</button><button class="secondary" id="nextQuestion" type="button">Next →</button></div>
