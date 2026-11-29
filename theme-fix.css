@@ -492,3 +492,12 @@ body.accessible .profile-layout label,
 body.accessible .profile-layout .helper,
 body.accessible .profile-layout .profile-summary h2{color:#fff!important}
 @media(max-width:760px){.streak-chip{min-height:44px}}
+
+/* Accessible Mode usability and assistive-technology support */
+.oops-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+body.accessible :is(p,li,label,legend,input,textarea,select,button,summary,figcaption){font-size:1.05em!important;line-height:1.7!important}
+body.accessible input::placeholder,body.accessible textarea::placeholder{color:#e8e8e8!important;opacity:1!important}
+body.accessible option{background:#000!important;color:#fff!important}
+body.accessible :is(button,a,input,textarea,select,summary,[tabindex]):focus-visible{outline:4px solid #ffeb3b!important;outline-offset:4px!important;box-shadow:0 0 0 2px #000!important}
+body.accessible main:focus{outline:none!important}
+body.accessible .oops-skip-link:focus{background:#ffeb3b!important;color:#000!important}
