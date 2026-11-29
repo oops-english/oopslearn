@@ -179,9 +179,9 @@ footer{text-align:center;padding:25px;color:var(--muted)}
 "use strict";
 const data={listening:[1,2,3,4,5,6,7,8,9],reading:[1,2,3,4,5,6,7,8,9]};
 const keys={
- listening:["80","garage","kitchen","heater","toaster","friday evening","supermarket","petrol","1st of june|1st june|1 june|june 1st|june 1","exam","8:55|8.55|8:55 a.m.|8.55 a.m.","hot meal","15 minutes","sports","poster","month","clubs","e head's office|head's office","a music room|music room","g gym|gym","b","a","b","a","b,e","a,d","c,e","resources","stressful","competition","light","reduction","mud","starvation","evaporation","nest","heart"],
- reading:["false","not given","false","true","true","false","water","cyclones","farming","logging","animals","maps","book","vii","xi","v","iv","ii","ix","vi","a,c","civilisation","barter","silver","inflation","b","h","e","f","c","h","d","naringin","poisonous","genetic","supertasters","top","a","c"]
-};
+ listening:["80","garage","kitchen","heater","toaster","friday evening","supermarket","petrol","1st of june|1st june|1 june|june 1st|june 1","exam","8:55|8.55|8:55 a.m.|8.55 a.m.","hot meal","15 minutes","sports","poster","month","clubs","e head's office|head's office","a music room|music room","g gym|gym","b","a","b","a","b","e","a","d","c","e","resources","stressful","competition","light","reduction","mud","starvation","evaporation","nest","heart"],
+ reading:["false","not given","false","true","true","false","water","cyclones","farming","logging","animals","maps","book","vii","xi","v","iv","ii","ix","vi","a","c","civilisation","barter","silver","inflation","b","h","e","f","c","h","d","naringin","poisonous","genetic","supertasters","top","a","c"]
+
 const groups={
  listening:[{start:1,end:10,label:"Section 1",instruction:"Complete the notes. Write NO MORE THAN THREE WORDS AND/OR A NUMBER."},{start:11,end:20,label:"Section 2",instruction:"Complete the notes and label the plan. Write NO MORE THAN THREE WORDS AND/OR A NUMBER where required."},{start:21,end:30,label:"Section 3",instruction:"Choose the correct answer. For two-answer questions, enter both letters separated by a comma."},{start:31,end:40,label:"Section 4",instruction:"Complete the notes. Write ONE WORD ONLY."}],
  reading:[{start:1,end:13,label:"Passage 1 · The Baobabs of Madagascar",instruction:"Questions 1–6: choose TRUE, FALSE or NOT GIVEN. Questions 7–13: write ONE WORD ONLY."},{start:14,end:26,label:"Passage 2 · Coins – the first form of money",instruction:"Questions 14–20: choose the correct heading. Questions 21–22: choose TWO letters. Questions 23–26: write ONE WORD ONLY."},{start:27,end:40,label:"Passage 3 · Creating a Better Grapefruit",instruction:"Questions 27–33: choose the correct paragraph. Questions 34–38: write ONE WORD ONLY. Questions 39–40: choose the correct answer."}]
@@ -276,11 +276,6 @@ function normalize(s){return String(s||"").toLowerCase().trim().replace(/[’']/
 function isCorrect(n,raw){
  const key=keys[state.skill][n-1];if(!key)return false;
  const accepted=key.split("|").map(normalize);
- if(n===21&&state.skill==="reading"||n===25&&state.skill==="listening"||n===27&&state.skill==="listening"||n===29&&state.skill==="listening"||n===21&&state.skill==="listening"){
-  const got=normalize(raw).split(/[ ,/&]+/).filter(Boolean).sort().join(",");
-  const want=accepted[0].split(",").sort().join(",");
-  return got===want;
- }
  return accepted.includes(normalize(raw));
 }
 function band(score){
