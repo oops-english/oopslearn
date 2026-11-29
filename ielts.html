@@ -277,9 +277,6 @@ function openTest(test){
 function start(mode){
  state.mode=mode;state.current=1;state.answers={};state.flags=new Set();state.seconds=state.skill==="reading"&&mode==="mock"?3600:state.skill==="listening"&&mode==="mock"?1800:0;state.started=true;state.submitted=false;state.audioStarted=false;
  $("modePicker").classList.add("hidden");$("testWorkspace").classList.remove("hidden");$("resultScreen").classList.add("hidden");
- const sourceId=state.skill==="listening"?"1uTj3pW1UYI21gSQi_OF6uc2JqjDX8lkv":"1O1a3LgLnunqL8z-lzRrE2a2JTTf0b3zR";
- $("questionSource").src="https://docs.google.com/document/d/"+sourceId+"/preview";
- $("questionSourceLink").href="https://docs.google.com/document/d/"+sourceId+"/edit";
  $("modeLabel").textContent=mode==="practice"?"PRACTICE MODE · ELAPSED TIME":"MOCK TEST · COUNTDOWN";
  $("timerHint").textContent=mode==="practice"?"Elapsed time · no time limit":state.skill==="reading"?"60-minute exam timer":"30-minute exam timer";
  $("startAudio").classList.toggle("hidden",state.skill!=="listening");
@@ -443,8 +440,8 @@ $("sourceSelect").addEventListener("change",renderTests);$("volumeSelect").addEv
 $("formatSelect").addEventListener("change",()=>{$("partWrap").classList.toggle("hidden",$("formatSelect").value!=="part");});
 $("choosePractice").addEventListener("click",()=>start("practice"));$("chooseMock").addEventListener("click",()=>start("mock"));
 $("startAudio").addEventListener("click",playAudio);$("audioVolume").addEventListener("input",()=>{$("listeningAudio").volume=Number($("audioVolume").value);});$("audioMute").addEventListener("click",()=>{const a=$("listeningAudio");a.muted=!a.muted;$("audioMute").textContent=a.muted?"Unmute":"Mute";});document.querySelectorAll("#sectionTabs button").forEach(b=>b.addEventListener("click",()=>{const section=Number(b.dataset.section);state.current=(section-1)*10+1;renderQuestion();renderNav();}));$("submitTest").addEventListener("click",()=>{if(confirm("Finish this Listening test and calculate your result?"))submit();});
-$("prevQuestion").addEventListener("click",()=>{if(state.current>1){state.current--;renderQuestion();renderNav();}});
-$("nextQuestion").addEventListener("click",()=>{if(state.current<40){state.current++;renderQuestion();renderNav();}});
+$("prevQuestion").addEventListener("click",()=>{if(state.current>10){state.current-=10;renderQuestion();renderNav();}});
+$("nextQuestion").addEventListener("click",()=>{if(state.current<=30){state.current+=10;renderQuestion();renderNav();}});
 $("flagQuestion").addEventListener("click",()=>{if(state.flags.has(state.current))state.flags.delete(state.current);else state.flags.add(state.current);renderQuestion();renderNav();});
 $("reviewAnswers").addEventListener("click",()=>{$("reviewList").classList.toggle("hidden");$("reviewAnswers").textContent=$("reviewList").classList.contains("hidden")?"Review answers":"Hide review";});
 $("backAfterResult").addEventListener("click",()=>{$("resultScreen").classList.add("hidden");$("modePicker").classList.remove("hidden");setHeading("Choose your test mode","Practice at your own pace or simulate the exam.");});
