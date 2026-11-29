@@ -184,6 +184,17 @@
     return getData();
   }
 
+  window.addEventListener("oops:activity-completed", recordActivity);
+
+  // Completing a practice form or checking an exercise counts as one study day.
+  document.addEventListener("submit", () => recordActivity(), true);
+  document.addEventListener("click", event => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    const label = (button.innerText || button.getAttribute("aria-label") || "").trim().toLowerCase();
+    if (/^(check answers?|submit|finish|complete|mark as learned|kiểm tra|nộp bài|hoàn thành|đã học)$/i.test(label)) recordActivity();
+  }, true);
+
   window.OopsTracker = {
     recordActivity,
     recordStudyDay,
