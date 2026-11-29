@@ -21,7 +21,7 @@ footer{text-align:center;padding:25px;color:#a9bbb5}
 @media(max-width:700px){.site-header{align-items:flex-start;flex-direction:column}.exam-grid{grid-template-columns:1fr}.search-wrap{flex-direction:column}}
 </style></head>
 <body>
-<header class="site-header"><a class="logo" href="index.html">Oops<span>!</span></a><nav aria-label="Main navigation"><a href="index.html">Trang chủ</a><a href="grammar.html">Ngữ pháp</a><a href="vocabulary.html">Từ vựng</a><a href="ielts.html">IELTS</a><a class="active" href="exam-hub.html">Ôn thi</a><a href="roadmap.html">Lộ trình</a><a href="profile.html">Hồ sơ</a></nav></header>
+<header class="site-header"><a class="logo" href="index.html">Oops<span>!</span></a><nav aria-label="Main navigation"><a href="index.html">Trang chủ</a><a href="grammar.html">Ngữ pháp</a><a href="vocabulary.html">Từ vựng</a><a href="ielts.html">IELTS</a><a class="active" href="exam-hub.html">Ôn thi</a><a href="roadmap.html">Lộ trình</a><a href="profile.html">Hồ sơ</a></nav><button id="modeBtn" type="button" aria-pressed="false" style="border:1px solid #42635d;border-radius:999px;background:#143b37;color:#fff;padding:10px 14px;font:inherit;font-weight:700">Chế độ tiếp cận</button></header>
 <main>
 <section class="intro"><div class="eyebrow">PRACTICE WITH PURPOSE</div><h1>Ôn thi cùng Oops!</h1><p>Tìm tài liệu luyện tập theo mục tiêu. Chọn nhóm kỳ thi, nhập từ khóa hoặc môn học để lọc nội dung.</p></section>
 <div class="search-wrap"><input id="examSearch" type="search" placeholder="Tìm đề thi, môn học, chủ đề..." aria-label="Tìm đề thi, môn học, chủ đề"></div>
@@ -36,4 +36,4 @@ footer{text-align:center;padding:25px;color:#a9bbb5}
 </main><footer>Oops! — Make mistakes. Make progress.</footer>
 <script>
 (()=>{const input=document.getElementById('examSearch'),cards=[...document.querySelectorAll('.exam-card')],buttons=[...document.querySelectorAll('[data-filter]')],empty=document.getElementById('noResults');let filter='all';function render(){const q=input.value.trim().toLocaleLowerCase('vi');let count=0;cards.forEach(card=>{const matchKind=filter==='all'||card.dataset.kind===filter;const matchText=(card.dataset.search+' '+card.innerText).toLocaleLowerCase('vi').includes(q);card.hidden=!(matchKind&&matchText);if(!card.hidden)count++;});empty.hidden=count>0;}input.addEventListener('input',render);buttons.forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;buttons.forEach(x=>x.classList.toggle('active',x===b));render();}));render();})();
-</script></body></html>
+</script><script src="accessibility.js"></script></body></html>
