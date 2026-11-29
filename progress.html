@@ -195,6 +195,18 @@ button:focus,a:focus{outline:3px solid orange;outline-offset:3px}
   </section>
 
   <section class="card section">
+    <h2>IELTS Practice & Mock Tests</h2>
+    <div class="grid">
+      <div><h3>Completed tests</h3><div class="number" id="ieltsCount">0</div></div>
+      <div><h3>Average estimated band</h3><div class="number" id="ieltsAverage">--</div></div>
+      <div><h3>Latest result</h3><div class="number" id="ieltsLatest">--</div><p class="info" id="ieltsLatestMode">No IELTS test completed yet.</p></div>
+    </div>
+    <h3>IELTS test history</h3>
+    <div id="ieltsHistory" class="info">No IELTS results saved yet.</div>
+    <a class="text-link" href="ielts.html">Continue IELTS practice →</a>
+  </section>
+
+  <section class="card section">
     <h2>Tổng quan tiến độ học tập</h2>
     <p class="info" id="overview">Complete activities to begin building your learning record.</p>
     <div class="progress-track" role="progressbar" aria-label="Vocabulary collection progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -377,6 +389,34 @@ if (errors.length) {
   errorList.textContent =
     "No reviewed errors yet. Try the Error Fix activity.";
 }
+
+// Render IELTS results saved by the IELTS test workspace
+function renderIELTSStats() {
+  let results = [];
+  try { results = JSON.parse(localStorage.getItem("oopsIELTSResults") || "[]"); } catch (e) {}
+  const count = document.getElementById("ieltsCount");
+  if (!count) return;
+  count.textContent = results.length;
+  const average = results.length
+    ? results.reduce((sum, item) => sum + Number(item.band || 0), 0) / results.length
+    : null;
+  document.getElementById("ieltsAverage").textContent = average === null ? "--" : average.toFixed(1);
+  const latest = results.length ? results[results.length - 1] : null;
+  document.getElementById("ieltsLatest").textContent = latest ? latest.score + " / " + latest.total : "--";
+  document.getElementById("ieltsLatestMode").textContent = latest
+    ? (latest.mode === "mock" ? "Mock Test" : "Practice Mode") + " · " + latest.skill + " · " + (latest.completedAt || "").slice(0, 10)
+    : "No IELTS test completed yet.";
+  const history = document.getElementById("ieltsHistory");
+  history.innerHTML = results.slice().reverse().slice(0, 8).map(item =>
+    "<div class='item'><span>" +
+    escapeHTML((item.skill || "IELTS") + " · " + (item.mode === "mock" ? "Mock Test" : "Practice") + " · " + (item.completedAt || "").slice(0, 10)) +
+    "</span><strong>" + escapeHTML(item.score + "/" + item.total + " · Band " + Number(item.band || 0).toFixed(1)) + "</strong></div>"
+  ).join("") || "No IELTS results saved yet.";
+}
+renderIELTSStats();
+window.addEventListener("storage", function(event) {
+  if (event.key === "oopsIELTSResults") renderIELTSStats();
+});
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, c => ({
