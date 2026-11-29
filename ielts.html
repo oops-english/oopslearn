@@ -72,6 +72,32 @@ body.accessible .skill-card p,body.accessible .test-card p{color:#eee}
 footer{text-align:center;padding:25px;color:var(--muted)}
 @media(max-width:760px){.test-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.question-shell{grid-template-columns:1fr}}
 @media(max-width:560px){.skill-grid,.filters,.test-grid{grid-template-columns:1fr}.hero{padding:25px 20px}}
+
+.test-toolbar{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--soft);margin:18px 0}
+.timer{font-size:30px;font-weight:900;letter-spacing:1px;font-variant-numeric:tabular-nums;color:var(--ielts-accent)}
+.toolbar-actions,.question-actions,.result-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#timerHint,.question-meta,.legend{font-size:12px;color:var(--muted)}
+.question-meta{display:flex;justify-content:space-between;gap:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.answer-input{width:100%;max-width:520px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:inherit;font-size:17px}
+.answer-input:focus{outline:3px solid rgba(67,199,182,.3)}
+.question-actions{justify-content:space-between;margin-top:28px}
+.question-numbers button{min-height:38px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);font:inherit;font-weight:750;cursor:pointer}
+.question-numbers button.current{outline:3px solid var(--ielts-accent)}
+.question-numbers button.answered{background:#d7f1e8;border-color:#48aa91;color:#103f3d}
+.question-numbers button.flagged{box-shadow:inset 0 -4px #f0b832}
+.legend{display:grid;gap:5px;margin:12px 0}
+.result-hero{padding:28px;text-align:center;background:var(--soft);border:1px solid var(--line);border-radius:18px;margin:20px 0}
+.result-hero h2{margin:5px 0}.result-score{font-size:46px;font-weight:900;color:var(--ielts-accent)}
+.result-actions{margin-bottom:18px}
+.review-list{display:grid;gap:10px}
+.review-item{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.review-item.correct{border-left:5px solid #39a889}.review-item.incorrect{border-left:5px solid #d66b62}
+.review-item p{margin:5px 0}
+.mode-choice{min-width:min(280px,100%);text-align:left;line-height:1.5}
+.mode-choice small{color:var(--muted)}
+#modePicker .modes{gap:14px}
+#listeningAudio{display:none}
+@media(max-width:700px){.test-toolbar{align-items:flex-start}.toolbar-actions{width:100%}.toolbar-actions button{flex:1}}
 </style>
 </head>
 <body>
@@ -117,11 +143,29 @@ footer{text-align:center;padding:25px;color:var(--muted)}
 
 <section id="practiceScreen" class="hidden">
 <div class="panel">
-<div class="panel-top"><button class="back-btn" id="backToLibrary" type="button">← Back to tests</button><div><div class="eyebrow">TEST WORKSPACE</div><h2 id="practiceHeading">Listening · VOL 9 · Test 1</h2></div></div>
-<div class="modes"><button class="mode-choice" type="button" aria-pressed="true">Practice mode</button><button class="mode-choice" type="button" aria-pressed="false" disabled>Timed test · coming soon</button></div>
-<div class="question-shell">
-<div class="question-area"><h3 id="practiceTitle">Your test will appear here</h3><p id="practiceMessage">The test structure is identified, but the actual question content and required assets have not yet been imported. This workspace is ready for the permitted test content to be integrated.</p><div class="notice"><p>We will only activate answer checking when verified answer keys are available. No score or answer will be fabricated.</p></div></div>
-<aside class="question-nav"><h3>Question navigator</h3><p>Question navigation will appear when the question set is added.</p><div class="question-numbers" aria-label="Question navigation preview"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></aside>
+<div class="panel-top"><button class="back-btn" id="backToLibrary" type="button">← Back to tests</button><div><div class="eyebrow">TEST WORKSPACE · VOL 9</div><h2 id="practiceHeading">Listening · VOL 9 · Test 1</h2></div></div>
+<div id="modePicker">
+ <p>Choose how you want to take this test.</p>
+ <div class="modes"><button class="mode-choice" id="choosePractice" type="button" aria-pressed="false"><strong>Practice Mode</strong><br><small>Count up · Start audio yourself · Submit when ready</small></button><button class="mode-choice" id="chooseMock" type="button" aria-pressed="false"><strong>Mock Test</strong><br><small>Countdown · Exam conditions · One-play audio</small></button></div>
+</div>
+<div id="testWorkspace" class="hidden">
+ <div class="test-toolbar"><div><span class="eyebrow" id="modeLabel">PRACTICE MODE</span><div class="timer" id="testTimer" aria-live="off">00:00</div><span id="timerHint">Elapsed time</span></div><div class="toolbar-actions"><button class="secondary" id="startAudio" type="button">▶ Play audio</button><button class="primary" id="submitTest" type="button">Submit test</button></div></div>
+ <div id="audioNotice" class="notice hidden"><p id="audioNoticeText"></p></div>
+ <audio id="listeningAudio" preload="metadata" src="https://drive.google.com/uc?export=download&id=1NjMtsqDpCAJ4iNPWKb8M7_KmqqdIulyI"></audio>
+ <div class="question-shell">
+  <div class="question-area">
+   <div class="question-meta"><span id="questionGroup">Questions 1–10</span><span id="questionType">Listening · Section 1</span></div>
+   <h3 id="questionTitle">Question 1</h3><p id="questionInstruction"></p>
+   <div id="answerControl"></div>
+   <div class="question-actions"><button class="secondary" id="prevQuestion" type="button">← Previous</button><button class="secondary" id="nextQuestion" type="button">Next →</button></div>
+  </div>
+  <aside class="question-nav"><h3>Question navigator</h3><p id="answeredCount">0 / 40 answered</p><div class="question-numbers" id="questionNumbers" aria-label="Question navigation"></div><div class="legend"><span>● Answered</span><span>⚑ Marked for review</span></div><button class="secondary" id="flagQuestion" type="button">⚑ Mark for review</button></aside>
+ </div>
+</div>
+<div id="resultScreen" class="hidden">
+ <div class="result-hero"><div class="eyebrow">TEST COMPLETED</div><h2 id="resultTitle">Your result</h2><div class="result-score" id="resultScore">-- / 40</div><p id="resultBand"></p><p id="resultMode"></p></div>
+ <div class="result-actions"><button class="primary" id="reviewAnswers" type="button">Review answers</button><button class="secondary" id="backAfterResult" type="button">Back to tests</button></div>
+ <div id="reviewList" class="review-list hidden"></div>
 </div>
 </div>
 </section>
@@ -134,61 +178,138 @@ footer{text-align:center;padding:25px;color:var(--muted)}
 (function(){
 "use strict";
 const data={listening:[1,2,3,4,5,6,7,8,9],reading:[1,2,3,4,5,6,7,8,9]};
-const state={skill:"listening",test:null,part:1};
+const keys={
+ listening:["80","garage","kitchen","heater","toaster","friday evening","supermarket","petrol","1st of june|1st june|1 june|june 1st|june 1","exam","8:55|8.55|8:55 a.m.|8.55 a.m.","hot meal","15 minutes","sports","poster","month","clubs","e head's office|head's office","a music room|music room","g gym|gym","b","a","b","a","b,e","a,d","c,e","resources","stressful","competition","light","reduction","mud","starvation","evaporation","nest","heart"],
+ reading:["false","not given","false","true","true","false","water","cyclones","farming","logging","animals","maps","book","vii","xi","v","iv","ii","ix","vi","a,c","civilisation","barter","silver","inflation","b","h","e","f","c","h","d","naringin","poisonous","genetic","supertasters","top","a","c"]
+};
+const groups={
+ listening:[{start:1,end:10,label:"Section 1",instruction:"Complete the notes. Write NO MORE THAN THREE WORDS AND/OR A NUMBER."},{start:11,end:20,label:"Section 2",instruction:"Complete the notes and label the plan. Write NO MORE THAN THREE WORDS AND/OR A NUMBER where required."},{start:21,end:30,label:"Section 3",instruction:"Choose the correct answer. For two-answer questions, enter both letters separated by a comma."},{start:31,end:40,label:"Section 4",instruction:"Complete the notes. Write ONE WORD ONLY."}],
+ reading:[{start:1,end:13,label:"Passage 1 · The Baobabs of Madagascar",instruction:"Questions 1–6: choose TRUE, FALSE or NOT GIVEN. Questions 7–13: write ONE WORD ONLY."},{start:14,end:26,label:"Passage 2 · Coins – the first form of money",instruction:"Questions 14–20: choose the correct heading. Questions 21–22: choose TWO letters. Questions 23–26: write ONE WORD ONLY."},{start:27,end:40,label:"Passage 3 · Creating a Better Grapefruit",instruction:"Questions 27–33: choose the correct paragraph. Questions 34–38: write ONE WORD ONLY. Questions 39–40: choose the correct answer."}]
+};
 const $=id=>document.getElementById(id);
+const state={skill:"listening",test:null,part:1,mode:null,current:1,answers:{},flags:new Set(),started:false,submitted:false,seconds:0,interval:null,audioStarted:false};
 function show(screen){["hubScreen","libraryScreen","practiceScreen"].forEach(id=>$(id).classList.toggle("hidden",id!==screen));}
 function setHeading(title,subtitle){$("pageTitle").textContent=title;$("pageSubtitle").textContent=subtitle;}
 function openSkill(skill){
- if(skill==="writing"||skill==="speaking"){
-  setHeading(skill.charAt(0).toUpperCase()+skill.slice(1)+" practice","This skill has its own development space planned. Listening and Reading are being integrated first.");
-  show("hubScreen");return;
- }
+ if(skill==="writing"||skill==="speaking"){setHeading(skill.charAt(0).toUpperCase()+skill.slice(1)+" practice","This skill has its own development space planned. Listening and Reading are being integrated first.");show("hubScreen");return;}
  state.skill=skill;state.test=null;
- const listening=skill==="listening";
- $("skillHeading").textContent=listening?"Listening":"Reading";
+ const listening=skill==="listening";$("skillHeading").textContent=listening?"Listening":"Reading";
  $("libraryIntro").textContent=listening?"Choose a source, volume and Listening test.":"Choose a source, volume and Reading test.";
- $("partLabel").textContent=listening?"Choose a section":"Choose a passage";
- $("partSelect").innerHTML="";state.part=1;
- for(let i=1;i<=(listening?4:3);i++){const option=document.createElement("option");option.value=String(i);option.textContent=(listening?"Section ":"Passage ")+i;$("partSelect").append(option);}
+ $("partLabel").textContent=listening?"Choose a section":"Choose a passage";$("partSelect").innerHTML="";state.part=1;
+ for(let i=1;i<=(listening?4:3);i++){const o=document.createElement("option");o.value=String(i);o.textContent=(listening?"Section ":"Passage ")+i;$("partSelect").append(o);}
  $("formatSelect").value="full";$("partWrap").classList.add("hidden");
  setHeading(listening?"Listening practice":"Reading practice",listening?"Browse Listening tests and choose a full test or one section.":"Browse Reading tests and choose a full test or one passage.");
- renderTests();show("libraryScreen");history.pushState({screen:"library",skill:skill},"","#"+skill);
+ renderTests();show("libraryScreen");history.pushState({screen:"library",skill},"","#"+skill);
 }
 function renderTests(){
- const source=$("sourceSelect").value,volume=$("volumeSelect").value;
- const tests=(source==="VOL"&&volume==="9")?(data[state.skill]||[]):[];
- const grid=$("testGrid");grid.innerHTML="";
- $("testDescription").textContent=tests.length?("VOL 9 · "+(state.skill==="listening"?"Listening":"Reading")+" · "+tests.length+" listed tests"):"No test data has been imported for this selection yet.";
- if(!tests.length){const box=document.createElement("article");box.className="test-card";box.innerHTML="<h3>Materials not added yet</h3><p>Choose VOL 9 to view the currently identified test list. Other books will appear when their content is checked and imported.</p>";grid.append(box);return;}
- tests.forEach(test=>{
-  const card=document.createElement("article");card.className="test-card";
-  const status=document.createElement("span");status.className="status";status.textContent="Content pending";
-  const title=document.createElement("h3");title.textContent="Test "+test;
-  const detail=document.createElement("p");detail.textContent=state.skill==="listening"?"4 sections · audio and answer key pending":"3 passages · questions and answer key pending";
-  const button=document.createElement("button");button.className="primary";button.type="button";button.textContent="Open test";button.addEventListener("click",()=>openTest(test));
-  card.append(status,title,detail,button);grid.append(card);
- });
+ const source=$("sourceSelect").value,volume=$("volumeSelect").value,tests=source==="VOL"&&volume==="9"?data[state.skill]:[];
+ const grid=$("testGrid");grid.innerHTML="";$("testDescription").textContent=tests.length?"VOL 9 · "+(state.skill==="listening"?"Listening":"Reading")+" · "+tests.length+" listed tests":"No test data has been imported for this selection yet.";
+ if(!tests.length){const b=document.createElement("article");b.className="test-card";b.innerHTML="<h3>Materials not added yet</h3><p>Choose VOL 9 to view the currently identified test list.</p>";grid.append(b);return;}
+ tests.forEach(test=>{const c=document.createElement("article");c.className="test-card";const s=document.createElement("span");s.className="status";s.textContent=test===1?"Test engine available":"Content pending";const h=document.createElement("h3");h.textContent="Test "+test;const p=document.createElement("p");p.textContent=state.skill==="listening"?"40 questions · audio available for Test 1":"40 questions · verified answer key available for Test 1";const b=document.createElement("button");b.className="primary";b.type="button";b.textContent=test===1?"Start Test 1":"Open test";b.addEventListener("click",()=>openTest(test));c.append(s,h,p,b);grid.append(c);});
 }
 function openTest(test){
- state.test=test;
- const source=$("sourceSelect").value,volume=$("volumeSelect").value;
- const mode=$("formatSelect").value;
- const part=mode==="part"?(state.skill==="listening"?"Section ":"Passage ")+$("partSelect").value:"Full Test";
+ state.test=test;const source=$("sourceSelect").value,volume=$("volumeSelect").value;
  $("practiceHeading").textContent=(state.skill==="listening"?"Listening":"Reading")+" · "+source+" "+volume+" · Test "+test;
- $("practiceTitle").textContent=part+" workspace";
- $("practiceMessage").textContent=state.skill==="listening"?"The test listing is available, but its audio files, question content and verified answer key are not included in the current website package.":"The test listing is available, but its question content and verified answer key are not included in the current website package.";
- setHeading("Your practice workspace","Review the test details before the question set is added.");
- show("practiceScreen");history.pushState({screen:"practice",skill:state.skill,test:test},"","#"+state.skill+"/test-"+test);
+ $("modePicker").classList.remove("hidden");$("testWorkspace").classList.add("hidden");$("resultScreen").classList.add("hidden");
+ $("choosePractice").setAttribute("aria-pressed","false");$("chooseMock").setAttribute("aria-pressed","false");
+ if(test!==1||source!=="VOL"||volume!=="9"){ $("choosePractice").disabled=true;$("chooseMock").disabled=true; }
+ else{$("choosePractice").disabled=false;$("chooseMock").disabled=false;}
+ setHeading("Choose your test mode","Practice at your own pace or simulate the exam.");show("practiceScreen");
+ history.pushState({screen:"practice",skill:state.skill,test},"","#"+state.skill+"/test-"+test);
 }
-document.querySelectorAll("[data-open-skill]").forEach(button=>button.addEventListener("click",()=>openSkill(button.dataset.openSkill)));
-$("backToHub").addEventListener("click",()=>{show("hubScreen");setHeading("Your IELTS practice space","Choose a skill and build your confidence step by step. Practise with a clear structure and review your progress.");history.pushState({screen:"hub"},"","#hub");});
-$("backToLibrary").addEventListener("click",()=>{show("libraryScreen");setHeading(state.skill==="listening"?"Listening practice":"Reading practice","Browse tests and choose a full test or one part.");history.back();});
-$("sourceSelect").addEventListener("change",renderTests);
-$("volumeSelect").addEventListener("change",renderTests);
+function start(mode){
+ state.mode=mode;state.current=1;state.answers={};state.flags=new Set();state.seconds=state.skill==="reading"&&mode==="mock"?3600:state.skill==="listening"&&mode==="mock"?1800:0;state.started=true;state.submitted=false;state.audioStarted=false;
+ $("modePicker").classList.add("hidden");$("testWorkspace").classList.remove("hidden");$("resultScreen").classList.add("hidden");
+ $("modeLabel").textContent=mode==="practice"?"PRACTICE MODE · ELAPSED TIME":"MOCK TEST · COUNTDOWN";
+ $("timerHint").textContent=mode==="practice"?"Elapsed time · no time limit":state.skill==="reading"?"60-minute exam timer":"30-minute exam timer";
+ $("startAudio").classList.toggle("hidden",state.skill!=="listening");
+ $("startAudio").disabled=false;$("startAudio").textContent="▶ Play audio";
+ const audio=$("listeningAudio");audio.pause();audio.currentTime=0;
+ audio.controls=mode==="practice";audio.onended=()=>{if(mode==="mock"){$("audioNoticeText").textContent="The Listening recording has finished. Continue answering until the exam timer ends."; $("audioNotice").classList.remove("hidden");}};
+ if(state.skill==="listening"&&mode==="mock") {audio.controls=false;playAudio();}
+ else if(state.skill==="listening") {audio.controls=true;$("audioNotice").classList.add("hidden");}
+ renderQuestion();renderNav();updateTimer();clearInterval(state.interval);state.interval=setInterval(tick,1000);
+}
+function playAudio(){
+ const audio=$("listeningAudio");state.audioStarted=true;
+ const p=audio.play();
+ if(p&&p.catch)p.catch(()=>{$("audioNoticeText").textContent="The browser could not start the audio automatically. Press Play audio once to begin."; $("audioNotice").classList.remove("hidden");$("startAudio").classList.remove("hidden");});
+ $("startAudio").textContent="Audio started";$("startAudio").disabled=true;
+}
+function tick(){
+ if(state.submitted)return;
+ state.seconds+=state.mode==="practice"?1:-1;
+ updateTimer();
+ if(state.mode==="mock"&&state.seconds<=0){state.seconds=0;updateTimer();submit();}
+}
+function updateTimer(){const n=Math.max(0,state.seconds),m=String(Math.floor(n/60)).padStart(2,"0"),s=String(n%60).padStart(2,"0");$("testTimer").textContent=m+":"+s;}
+function groupFor(n){return groups[state.skill].find(g=>n>=g.start&&n<=g.end);}
+function promptFor(n){
+ if(state.skill==="listening"){
+  if(n<=10)return ["Jim and Peter · Sharing a house","Complete the notes using up to THREE WORDS AND/OR A NUMBER."];
+  if(n<=20)return ["Springdown Junior School","Complete the school information or label the plan."];
+  if(n<=24)return ["Forensic Linguistics","Choose the correct answer (A, B or C)."];
+  if(n<=30)return ["Forensic Linguistics · Project planning","Choose TWO answers where indicated. Enter both letters separated by a comma."];
+  return ["Dormancy","Complete the notes using ONE WORD ONLY."];
+ }
+ if(n<=6)return ["The Baobabs of Madagascar","Choose TRUE, FALSE or NOT GIVEN."];
+ if(n<=13)return ["The Baobabs of Madagascar","Complete the notes using ONE WORD ONLY."];
+ if(n<=20)return ["Coins – the first form of money","Choose the correct heading (i–xi)."];
+ if(n<=22)return ["Coins – the first form of money","Choose TWO correct letters (A–E), separated by a comma."];
+ if(n<=26)return ["Coins – the first form of money","Complete the summary using ONE WORD ONLY."];
+ if(n<=33)return ["Creating a Better Grapefruit","Choose the paragraph letter (A–H)."];
+ if(n<=38)return ["Creating a Better Grapefruit","Complete the notes using ONE WORD ONLY."];
+ return ["Creating a Better Grapefruit","Choose the correct answer."];
+}
+function renderQuestion(){
+ const n=state.current,g=groupFor(n),p=promptFor(n);$("questionGroup").textContent="Questions "+g.start+"–"+g.end;$("questionType").textContent=g.label;$("questionTitle").textContent="Question "+n+" · "+p[0];$("questionInstruction").textContent=p[1];
+ const box=$("answerControl");box.innerHTML="";const input=document.createElement("input");input.className="answer-input";input.type="text";input.autocomplete="off";input.setAttribute("aria-label","Answer for question "+n);input.placeholder="Type your answer…";input.value=state.answers[n]||"";input.addEventListener("input",()=>{state.answers[n]=input.value;renderNav();});box.append(input);
+ $("prevQuestion").disabled=n===1;$("nextQuestion").disabled=n===40;
+ $("flagQuestion").textContent=state.flags.has(n)?"⚑ Remove review mark":"⚑ Mark for review";
+}
+function renderNav(){
+ const nav=$("questionNumbers");nav.innerHTML="";
+ for(let n=1;n<=40;n++){const b=document.createElement("button");b.type="button";b.textContent=n;b.setAttribute("aria-label","Go to question "+n+(state.answers[n]?" answered":"")+(state.flags.has(n)?" marked for review":""));if(n===state.current)b.classList.add("current");if((state.answers[n]||"").trim())b.classList.add("answered");if(state.flags.has(n))b.classList.add("flagged");b.addEventListener("click",()=>{state.current=n;renderQuestion();renderNav();});nav.append(b);}
+ $("answeredCount").textContent=Object.values(state.answers).filter(x=>String(x).trim()).length+" / 40 answered";
+}
+function normalize(s){return String(s||"").toLowerCase().trim().replace(/[’']/g,"").replace(/\s+/g," ").replace(/[.,;:]/g,"");}
+function isCorrect(n,raw){
+ const key=keys[state.skill][n-1];if(!key)return false;
+ const accepted=key.split("|").map(normalize);
+ if(n===21&&state.skill==="reading"||n===25&&state.skill==="listening"||n===27&&state.skill==="listening"||n===29&&state.skill==="listening"||n===21&&state.skill==="listening"){
+  const got=normalize(raw).split(/[ ,/&]+/).filter(Boolean).sort().join(",");
+  const want=accepted[0].split(",").sort().join(",");
+  return got===want;
+ }
+ return accepted.includes(normalize(raw));
+}
+function band(score){
+ const map=state.skill==="reading"?[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5],[2,2],[1,1]]:[[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5],[2,2],[1,1]];
+ const hit=map.find(x=>score>=x[0]);return hit?hit[1]:0;
+}
+function submit(){
+ if(state.submitted)return;state.submitted=true;clearInterval(state.interval);$("listeningAudio").pause();
+ let score=0;const review=[];
+ for(let n=1;n<=40;n++){const raw=state.answers[n]||"";const ok=isCorrect(n,raw);if(ok)score++;review.push({n,raw,correct:ok,key:keys[state.skill][n-1]});}
+ const b=band(score);const result={skill:state.skill,source:"VOL",volume:"9",test:state.test,mode:state.mode,score,total:40,band:b,completedAt:new Date().toISOString(),answers:state.answers,flags:[...state.flags]};
+ try{const list=JSON.parse(localStorage.getItem("oopsIELTSResults")||"[]");list.push(result);localStorage.setItem("oopsIELTSResults",JSON.stringify(list));if(window.OopsTracker)window.OopsTracker.recordActivity();}catch(e){}
+ $("testWorkspace").classList.add("hidden");$("resultScreen").classList.remove("hidden");$("resultTitle").textContent=state.skill==="listening"?"Listening · Test 1":"Reading · Test 1";$("resultScore").textContent=score+" / 40";$("resultBand").textContent="Estimated IELTS band: "+b.toFixed(1);$("resultMode").textContent=(state.mode==="practice"?"Practice Mode":"Mock Test")+" · "+new Date(result.completedAt).toLocaleString();
+ const list=$("reviewList");list.innerHTML="";review.forEach(item=>{const d=document.createElement("article");d.className="review-item "+(item.correct?"correct":"incorrect");const h=document.createElement("strong");h.textContent="Question "+item.n+" · "+(item.correct?"Correct":"Incorrect");const p=document.createElement("p");p.textContent="Your answer: "+(item.raw||"Not answered");const a=document.createElement("p");a.textContent="Accepted answer: "+item.key.replace(/\|/g," / ");d.append(h,p,a);list.append(d);});
+}
+document.querySelectorAll("[data-open-skill]").forEach(b=>b.addEventListener("click",()=>openSkill(b.dataset.openSkill)));
+$("backToHub").addEventListener("click",()=>{show("hubScreen");setHeading("Your IELTS practice space","Choose a skill and build your confidence step by step.");});
+$("backToLibrary").addEventListener("click",()=>{clearInterval(state.interval);$("listeningAudio").pause();show("libraryScreen");setHeading(state.skill==="listening"?"Listening practice":"Reading practice","Browse tests and choose a full test or one part.");});
+$("sourceSelect").addEventListener("change",renderTests);$("volumeSelect").addEventListener("change",renderTests);
 $("formatSelect").addEventListener("change",()=>{$("partWrap").classList.toggle("hidden",$("formatSelect").value!=="part");});
-window.addEventListener("popstate",()=>{const hash=location.hash;if(hash.includes("/test-")){show("practiceScreen");}else if(hash==="#listening"||hash==="#reading"){state.skill=hash.slice(1);show("libraryScreen");renderTests();}else{show("hubScreen");setHeading("Your IELTS practice space","Choose a skill and build your confidence step by step. Practise with a clear structure and review your progress.");}});
+$("choosePractice").addEventListener("click",()=>start("practice"));$("chooseMock").addEventListener("click",()=>start("mock"));
+$("startAudio").addEventListener("click",playAudio);$("submitTest").addEventListener("click",()=>{if(confirm("Submit this test and calculate your result?"))submit();});
+$("prevQuestion").addEventListener("click",()=>{if(state.current>1){state.current--;renderQuestion();renderNav();}});
+$("nextQuestion").addEventListener("click",()=>{if(state.current<40){state.current++;renderQuestion();renderNav();}});
+$("flagQuestion").addEventListener("click",()=>{if(state.flags.has(state.current))state.flags.delete(state.current);else state.flags.add(state.current);renderQuestion();renderNav();});
+$("reviewAnswers").addEventListener("click",()=>{$("reviewList").classList.toggle("hidden");$("reviewAnswers").textContent=$("reviewList").classList.contains("hidden")?"Review answers":"Hide review";});
+$("backAfterResult").addEventListener("click",()=>{$("resultScreen").classList.add("hidden");$("modePicker").classList.remove("hidden");setHeading("Choose your test mode","Practice at your own pace or simulate the exam.");});
+window.addEventListener("popstate",()=>{const h=location.hash;if(h.includes("/test-"))show("practiceScreen");else if(h==="#listening"||h==="#reading"){state.skill=h.slice(1);show("libraryScreen");renderTests();}else show("hubScreen");});
 show("hubScreen");
-})();
-</script>
+})();</script>
 </body>
 </html>
