@@ -463,3 +463,32 @@ body.accessible :focus-visible{outline:4px solid #ffeb3b!important;outline-offse
 body.accessible .oops-skip-link,.oops-skip-link{position:fixed;z-index:99999;top:8px;left:8px;transform:translateY(-160%);padding:12px 18px;border-radius:8px;background:#ffeb3b;color:#000!important;font-weight:800}
 body.accessible .oops-skip-link:focus,.oops-skip-link:focus{transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Oops! typography and contrast repair — 2026-11 */
+body,body *{font-family:"Be Vietnam Pro",Arial,sans-serif}
+.logo,.account-name,.section-heading h2{font-family:"Lexend","Be Vietnam Pro",Arial,sans-serif}
+body:not(.accessible) .hero h1{font-family:"Be Vietnam Pro",Arial,sans-serif!important;font-weight:800!important;letter-spacing:-1.1px!important;line-height:1.18!important}
+body:not(.accessible) .profile-layout .side-link.active,
+body:not(.accessible) .profile-layout .side-link:hover{background:#d9f1e9!important;color:#073d3b!important}
+body:not(.accessible) .profile-layout .side-link,
+body:not(.accessible) .profile-layout .side-link span{color:#355b54!important}
+body:not(.accessible) .profile-layout .btn-secondary,
+body:not(.accessible) .profile-layout button.btn-secondary{background:#073d3b!important;color:#fff!important;border:1px solid #073d3b!important}
+body:not(.accessible) .profile-layout .btn-secondary:hover{background:#0d5552!important;color:#fff!important}
+body:not(.accessible) .profile-layout .panel,
+body:not(.accessible) .profile-layout .sidebar-card{color:#103f3d!important}
+body:not(.accessible) .profile-layout .panel-heading h2,
+body:not(.accessible) .profile-layout label,
+body:not(.accessible) .profile-layout .setting-copy strong{color:#103f3d!important}
+body:not(.accessible) .profile-layout .panel-heading p,
+body:not(.accessible) .profile-layout .helper,
+body:not(.accessible) .profile-layout .profile-summary p{color:#526e68!important}
+body.accessible .profile-layout .side-link,
+body.accessible .profile-layout .side-link.active,
+body.accessible .profile-layout .side-link span,
+body.accessible .profile-layout .btn-secondary{background:#111!important;color:#ffeb3b!important;border:2px solid #ffeb3b!important}
+body.accessible .profile-layout .panel-heading h2,
+body.accessible .profile-layout label,
+body.accessible .profile-layout .helper,
+body.accessible .profile-layout .profile-summary h2{color:#fff!important}
+@media(max-width:760px){.streak-chip{min-height:44px}}
