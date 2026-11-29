@@ -153,6 +153,35 @@ footer{text-align:center;padding:25px;color:var(--muted)}
 #questionNumbers{max-height:55vh;overflow:auto}
 @media(max-width:850px){.exam-layout{grid-template-columns:1fr!important}.exam-layout .question-nav{position:static}.exam-main{padding:18px!important}}
 
+
+/* Clean IELTS Listening layout: match the supplied computer-test reference */
+#testWorkspace{background:#fff!important;color:#111!important}
+#testWorkspace .test-toolbar{background:#fff!important;border:0!important;border-bottom:1px solid #d8d8d8!important;border-radius:0!important;color:#111!important}
+#testWorkspace .timer{color:#111!important}
+#testWorkspace .section-tabs{display:flex;gap:10px;flex-wrap:wrap;background:#fff!important;padding:10px 12px!important;border-bottom:1px solid #ddd!important}
+#testWorkspace .section-tabs button{background:#f2f2f2!important;color:#111!important;border:1px solid #c9c9c9!important;border-radius:10px!important;padding:12px 16px!important;font-weight:700}
+#testWorkspace .section-tabs button.active{background:#e5e5e5!important;color:#111!important;border:1px solid #777!important}
+#testWorkspace .exam-layout{width:min(1050px,100%);margin:0 auto!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:18px!important}
+#testWorkspace .exam-main{background:#fff!important;color:#111!important;border:1px solid #d5d5d5!important;border-radius:3px!important;padding:12px 28px!important}
+#testWorkspace .exam-main .question-meta{color:#555!important}
+#testWorkspace .exam-main #questionTitle{display:none!important}
+#testWorkspace .exam-main #questionInstruction{font-size:17px!important;line-height:1.8!important;color:#333!important;margin:0 0 22px!important}
+#testWorkspace .exam-question{grid-template-columns:42px minmax(0,1fr)!important;gap:10px!important;padding:13px 4px!important;border-bottom:1px solid #e8e8e8!important}
+#testWorkspace .exam-q-number{font-size:17px!important;color:#111!important}
+#testWorkspace .exam-q-text{font-size:17px!important;line-height:1.8!important;color:#3e5967!important}
+#testWorkspace .inline-answer{min-width:92px!important;width:120px!important;min-height:31px!important;border:0!important;border-bottom:1px solid #555!important;border-radius:0!important;background:#fff!important;color:#111!important;padding:2px 5px!important}
+#testWorkspace .exam-option{background:#fff!important;color:#111!important;border:1px solid #ddd!important;border-radius:3px!important}
+#testWorkspace .exam-layout .question-nav{position:sticky!important;top:12px!important;background:#f4f5f6!important;color:#111!important;border:1px solid #d5d5d5!important;border-radius:4px!important;padding:22px 24px!important}
+#testWorkspace .question-nav h3{display:none!important}
+#testWorkspace .question-nav #answeredCount{font-size:19px!important;color:#647a78!important;margin:0 0 20px!important}
+#testWorkspace #questionNumbers{max-height:55vh!important;overflow-y:auto!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+#testWorkspace .exam-layout .question-numbers button{min-height:47px!important;background:#fff!important;color:#111!important;border:1px solid transparent!important;border-radius:3px!important;font-size:17px!important}
+#testWorkspace .exam-layout .question-numbers button.answered{background:#e5e5e5!important;border-color:#aaa!important;color:#111!important}
+#testWorkspace .exam-layout .question-numbers button.current{outline:2px solid #1684d4!important}
+#testWorkspace .legend{color:#777!important;margin:18px 0!important}
+#testWorkspace #flagQuestion{background:#fff!important;color:#111!important;border:1px solid #999!important;border-radius:4px!important}
+@media(max-width:850px){#testWorkspace .exam-layout{grid-template-columns:1fr!important}#testWorkspace .exam-layout .question-nav{position:static!important}#testWorkspace .exam-main{padding:16px!important}}
+
 </style>
 </head>
 <body>
@@ -388,7 +417,7 @@ function renderQuestion(){
    q.options.forEach((option,i)=>{const label=document.createElement("label");label.className="exam-option";const radio=document.createElement("input");radio.type="radio";radio.name="q"+n;radio.value=String.fromCharCode(65+i);radio.checked=String(state.answers[n]||"")===radio.value;radio.addEventListener("change",()=>{state.answers[n]=radio.value;renderNav();});const letter=document.createElement("strong");letter.textContent=radio.value+". ";label.append(radio,letter,document.createTextNode(option));body.append(label);});
   }else{
    const p=document.createElement("p");p.className="exam-q-text";
-   const parts=q.text.split(new RegExp("({{"+n+"}})"));
+   const parts=q.text.split("{{"+n+"}}");
    parts.forEach(part=>{if(part==="{{"+n+"}}"){const field=q.type==="select"?document.createElement("select"):addInput(n);if(q.type==="select"){field.className="inline-answer";field.setAttribute("aria-label","Plan label for question "+n);field.innerHTML='<option value="">Choose</option>'+["A","B","C","D","E","G","H"].map(x=>'<option value="'+x+'">'+x+"</option>").join("");field.value=state.answers[n]||"";field.addEventListener("change",()=>{state.answers[n]=field.value;renderNav();});}p.append(field);}else p.append(document.createTextNode(part));});
    body.append(p);
   }
