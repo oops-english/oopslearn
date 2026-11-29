@@ -449,3 +449,17 @@ body.accessible #grammarResultSummary {
   body:not(.accessible) .mode-button,
   body:not(.accessible) header:not(.site-header) > button { padding: 0 14px !important; font-size: 12px !important; }
 }
+
+/* Accessible Mode: shared high-contrast, readable, keyboard-first presentation. */
+body.accessible,body.accessible *{text-shadow:none!important}
+body.accessible{font-size:18px!important;line-height:1.7!important;background:#000!important;color:#fff!important}
+body.accessible header,body.accessible nav,body.accessible main,body.accessible section,body.accessible article,body.accessible aside,body.accessible footer,body.accessible .panel,body.accessible .card,body.accessible .lesson,body.accessible .content-card,body.accessible .quiz,body.accessible .profile-sidebar{background:#000!important;color:#fff!important;border-color:#fff!important}
+body.accessible h1,body.accessible h2,body.accessible h3,body.accessible h4,body.accessible p,body.accessible label,body.accessible li,body.accessible span,body.accessible small,body.accessible strong{color:#fff!important}
+body.accessible a{color:#ffeb3b!important;text-decoration:underline!important;text-underline-offset:3px}
+body.accessible button,body.accessible .btn,body.accessible input,body.accessible textarea,body.accessible select{font:inherit!important;min-height:44px!important;background:#111!important;color:#fff!important;border:2px solid #fff!important}
+body.accessible button:disabled{opacity:.75!important}
+body.accessible img,body.accessible video,body.accessible iframe{max-width:100%}
+body.accessible :focus-visible{outline:4px solid #ffeb3b!important;outline-offset:4px!important}
+body.accessible .oops-skip-link,.oops-skip-link{position:fixed;z-index:99999;top:8px;left:8px;transform:translateY(-160%);padding:12px 18px;border-radius:8px;background:#ffeb3b;color:#000!important;font-weight:800}
+body.accessible .oops-skip-link:focus,.oops-skip-link:focus{transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
