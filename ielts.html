@@ -73,6 +73,10 @@ footer{text-align:center;padding:25px;color:var(--muted)}
 @media(max-width:760px){.test-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.question-shell{grid-template-columns:1fr}}
 @media(max-width:560px){.skill-grid,.filters,.test-grid{grid-template-columns:1fr}.hero{padding:25px 20px}}
 
+.source-view{margin:18px 0;border:1px solid var(--line);border-radius:16px;background:var(--soft);padding:14px}
+.source-view summary{font-weight:800;cursor:pointer}
+.source-view summary a{margin-left:12px;color:var(--ielts-accent);font-size:13px}
+.source-view iframe{display:block;width:100%;height:480px;border:1px solid var(--line);border-radius:12px;margin-top:12px;background:white}
 .test-toolbar{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--soft);margin:18px 0}
 .timer{font-size:30px;font-weight:900;letter-spacing:1px;font-variant-numeric:tabular-nums;color:var(--ielts-accent)}
 .toolbar-actions,.question-actions,.result-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -152,6 +156,7 @@ footer{text-align:center;padding:25px;color:var(--muted)}
  <div class="test-toolbar"><div><span class="eyebrow" id="modeLabel">PRACTICE MODE</span><div class="timer" id="testTimer" aria-live="off">00:00</div><span id="timerHint">Elapsed time</span></div><div class="toolbar-actions"><button class="secondary" id="startAudio" type="button">▶ Play audio</button><button class="primary" id="submitTest" type="button">Submit test</button></div></div>
  <div id="audioNotice" class="notice hidden"><p id="audioNoticeText"></p></div>
  <audio id="listeningAudio" preload="metadata" src="https://drive.google.com/uc?export=download&id=1NjMtsqDpCAJ4iNPWKb8M7_KmqqdIulyI"></audio>
+ <details class="source-view" open><summary>Question paper / source material <a id="questionSourceLink" href="https://docs.google.com/document/d/1uTj3pW1UYI21gSQi_OF6uc2JqjDX8lkv/edit" target="_blank" rel="noopener">Open in a new tab ↗</a></summary><iframe id="questionSource" title="IELTS Test 1 question paper" loading="lazy"></iframe></details>
  <div class="question-shell">
   <div class="question-area">
    <div class="question-meta"><span id="questionGroup">Questions 1–10</span><span id="questionType">Listening · Section 1</span></div>
@@ -220,6 +225,9 @@ function openTest(test){
 function start(mode){
  state.mode=mode;state.current=1;state.answers={};state.flags=new Set();state.seconds=state.skill==="reading"&&mode==="mock"?3600:state.skill==="listening"&&mode==="mock"?1800:0;state.started=true;state.submitted=false;state.audioStarted=false;
  $("modePicker").classList.add("hidden");$("testWorkspace").classList.remove("hidden");$("resultScreen").classList.add("hidden");
+ const sourceId=state.skill==="listening"?"1uTj3pW1UYI21gSQi_OF6uc2JqjDX8lkv":"1O1a3LgLnunqL8z-lzRrE2a2JTTf0b3zR";
+ $("questionSource").src="https://docs.google.com/document/d/"+sourceId+"/preview";
+ $("questionSourceLink").href="https://docs.google.com/document/d/"+sourceId+"/edit";
  $("modeLabel").textContent=mode==="practice"?"PRACTICE MODE · ELAPSED TIME":"MOCK TEST · COUNTDOWN";
  $("timerHint").textContent=mode==="practice"?"Elapsed time · no time limit":state.skill==="reading"?"60-minute exam timer":"30-minute exam timer";
  $("startAudio").classList.toggle("hidden",state.skill!=="listening");
