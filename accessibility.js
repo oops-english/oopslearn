@@ -7,6 +7,7 @@
   }
   function applyMode(enabled) {
     document.body.classList.toggle("accessible", Boolean(enabled));
+    document.body.dataset.accessibleMode = enabled ? "on" : "off";
     document.documentElement.classList.toggle("accessible-mode", Boolean(enabled));
     const button = document.getElementById("modeBtn");
     if (button) {
@@ -29,7 +30,7 @@
     const link = document.createElement("a");
     link.className = "oops-skip-link";
     link.href = "#" + main.id;
-    link.textContent = "Skip to main content";
+    link.textContent = document.documentElement.lang === "vi" ? "Bỏ qua đến nội dung chính" : "Skip to main content";
     document.body.insertBefore(link, document.body.firstChild);
   }
   function init() {
