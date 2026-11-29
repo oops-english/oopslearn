@@ -187,7 +187,9 @@ footer{text-align:center;padding:25px;color:var(--muted)}
 body.ielts-running{background:#fff!important;color:#111!important}
 body.ielts-running>header,body.ielts-running>main>.hero{display:none!important}
 body.ielts-running>main{width:100%!important;max-width:none!important;margin:0!important;padding:0 0 76px!important}
-body.ielts-running #libraryScreen>.panel,body.ielts-running #modePicker{display:none!important}
+body.ielts-running #practiceScreen{display:block!important}
+body.ielts-running #modePicker,body.ielts-running #practiceScreen>.panel>.panel-top{display:none!important}
+body.ielts-running #practiceScreen>.panel{padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;max-width:none!important}
 #testWorkspace{position:relative;width:100%;min-height:100vh;background:#fff!important;color:#111!important;padding:0 0 78px!important;font-family:Arial,Helvetica,sans-serif!important;line-height:1.45!important}
 .ielts-real-header{height:74px;display:flex;align-items:center;gap:28px;padding:8px 14px;border-bottom:1px solid #cfcfcf;background:#fff}
 .ielts-brand{width:88px;flex:0 0 88px;font-weight:900;font-size:22px;color:#111;letter-spacing:-1.5px}
@@ -444,7 +446,7 @@ function renderQuestion(){
  $("questionGroup").textContent="Questions "+first+"–"+last;
  $("questionType").textContent="Listening · Section "+section;
  $("realPartLabel").textContent="Part "+section;$("bottomPartLabel").textContent="Part "+section;
- $("realPartInstruction").textContent="Listen to the recording and answer questions "+first+"–"+last+".");
+ $("realPartInstruction").textContent="Listen to the recording and answer questions "+first+"–"+last+".";
  $("realExamTitle").textContent="[Oops! Practice] · Section "+section+": "+["","Volunteer vacancy at a community radio station","Springdown Junior School","Forensic Linguistics","Dormancy"][section];
  $("questionTitle").textContent=["","Volunteer vacancy at a community radio station","Spring Down Junior School","Forensic Linguistics","Dormancy"][section];
  const instructions=["","Complete the sentences. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.","Complete the sentences. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. For Questions 18–20, label the plan.","Choose the correct answer for Questions 21–24. For Questions 25–30, choose TWO answers for each pair.","Complete the notes. Write ONE WORD ONLY for each answer."][section];
@@ -472,7 +474,7 @@ function renderQuestion(){
   row.append(num,body);box.append(row);
  }
  $("prevQuestion").disabled=first===1;$("nextQuestion").disabled=last===40;
- $("flagQuestion").textContent=state.flags.has(state.current)?"⚑ Remove review mark":"⚑ Mark for review";
+ $("flagQuestion").textContent=state.flags.has(state.current)?"⚑":"♧";
  document.querySelectorAll("#sectionTabs button").forEach(b=>b.classList.toggle("active",Number(b.dataset.section)===section));
  $("sectionProgressBar").style.width="100%";$("examProgressBar").style.width=(state.current/40*100)+"%";
 }
