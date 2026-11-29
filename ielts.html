@@ -417,8 +417,8 @@ function renderQuestion(){
    q.options.forEach((option,i)=>{const label=document.createElement("label");label.className="exam-option";const radio=document.createElement("input");radio.type="radio";radio.name="q"+n;radio.value=String.fromCharCode(65+i);radio.checked=String(state.answers[n]||"")===radio.value;radio.addEventListener("change",()=>{state.answers[n]=radio.value;renderNav();});const letter=document.createElement("strong");letter.textContent=radio.value+". ";label.append(radio,letter,document.createTextNode(option));body.append(label);});
   }else{
    const p=document.createElement("p");p.className="exam-q-text";
-   const parts=q.text.split("{{"+n+"}}");
-   parts.forEach(part=>{if(part==="{{"+n+"}}"){const field=q.type==="select"?document.createElement("select"):addInput(n);if(q.type==="select"){field.className="inline-answer";field.setAttribute("aria-label","Plan label for question "+n);field.innerHTML='<option value="">Choose</option>'+["A","B","C","D","E","G","H"].map(x=>'<option value="'+x+'">'+x+"</option>").join("");field.value=state.answers[n]||"";field.addEventListener("change",()=>{state.answers[n]=field.value;renderNav();});}p.append(field);}else p.append(document.createTextNode(part));});
+   const token="{{"+n+"}}";const parts=q.text.split(token);
+   parts.forEach((part,index)=>{p.append(document.createTextNode(part));if(index<parts.length-1){const field=q.type==="select"?document.createElement("select"):addInput(n);if(q.type==="select"){field.className="inline-answer";field.setAttribute("aria-label","Plan label for question "+n);field.innerHTML='<option value="">Choose</option>'+["A","B","C","D","E","G","H"].map(x=>'<option value="'+x+'">'+x+"</option>").join("");field.value=state.answers[n]||"";field.addEventListener("change",()=>{state.answers[n]=field.value;renderNav();});}p.append(field);}});
    body.append(p);
   }
   row.append(num,body);box.append(row);
