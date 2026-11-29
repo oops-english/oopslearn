@@ -261,16 +261,16 @@ function start(mode){
  $("startAudio").classList.toggle("hidden",state.skill!=="listening");
  $("startAudio").disabled=false;$("startAudio").textContent="▶ Play audio";
  const audio=$("listeningAudio");audio.pause();audio.currentTime=0;
- audio.controls=mode==="practice";audio.onended=()=>{if(mode==="mock"){$("audioNoticeText").textContent="The Listening recording has finished. Continue answering until the exam timer ends."; $("audioNotice").classList.remove("hidden");}};
+ audio.controls=mode==="practice";audio.volume=Number($("audioVolume").value||1);$("audioState").textContent="Audio ready";audio.onplay=()=>{$("audioState").textContent="Audio playing";};audio.onpause=()=>{if(!audio.ended)$("audioState").textContent="Audio paused";};audio.onended=()=>{$("audioState").textContent="Recording finished";if(mode==="mock"){$("audioNoticeText").textContent="The Listening recording has finished. Continue answering until the exam timer ends."; $("audioNotice").classList.remove("hidden");}};
  if(state.skill==="listening"&&mode==="mock") {audio.controls=false;playAudio();}
  else if(state.skill==="listening") {audio.controls=true;$("audioNotice").classList.add("hidden");}
  renderQuestion();renderNav();updateTimer();clearInterval(state.interval);state.interval=setInterval(tick,1000);
 }
 function playAudio(){
- const audio=$("listeningAudio");state.audioStarted=true;
+ const audio=$("listeningAudio");if(state.mode==="mock"&&state.audioStarted)return;state.audioStarted=true;
  const p=audio.play();
- if(p&&p.catch)p.catch(()=>{$("audioNoticeText").textContent="The browser could not start the audio automatically. Press Play audio once to begin."; $("audioNotice").classList.remove("hidden");$("startAudio").classList.remove("hidden");});
- $("startAudio").textContent="Audio started";$("startAudio").disabled=true;
+ if(p&&p.catch)p.catch(()=>{$("audioNoticeText").textContent="The browser blocked automatic playback. Press Play audio to start the recording."; $("audioNotice").classList.remove("hidden");$("startAudio").classList.remove("hidden");$("startAudio").disabled=false;state.audioStarted=false;$("audioState").textContent="Playback needs your action";});
+ $("startAudio").textContent="Audio started";$("startAudio").disabled=true;$("audioState").textContent="Audio playing";
 }
 function tick(){
  if(state.submitted)return;
@@ -299,9 +299,21 @@ function promptFor(n){
 }
 function renderQuestion(){
  const n=state.current,g=groupFor(n),p=promptFor(n);$("questionGroup").textContent="Questions "+g.start+"–"+g.end;$("questionType").textContent=g.label;$("questionTitle").textContent="Question "+n+" · "+p[0];$("questionInstruction").textContent=p[1];
- const box=$("answerControl");box.innerHTML="";const input=document.createElement("input");input.className="answer-input";input.type="text";input.autocomplete="off";input.setAttribute("aria-label","Answer for question "+n);input.placeholder="Type your answer…";input.value=state.answers[n]||"";input.addEventListener("input",()=>{state.answers[n]=input.value;renderNav();});box.append(input);
+ const box=$("answerControl");box.innerHTML="";
+ const save=value=>{state.answers[n]=value;renderNav();};
+ if(state.skill==="listening"&&n>=21&&n<=25){
+  ["A","B","C"].forEach(letter=>{const label=document.createElement("label");label.className="answer-choice";const radio=document.createElement("input");radio.type="radio";radio.name="answer-"+n;radio.value=letter;radio.checked=String(state.answers[n]||"").toUpperCase()===letter;radio.addEventListener("change",()=>save(letter));const span=document.createElement("span");span.textContent=letter;label.append(radio,span);box.append(label);});
+  const hint=document.createElement("p");hint.className="answer-hint";hint.textContent="Select one option. Read the full choices in the question paper.";box.append(hint);
+ }else if(state.skill==="listening"&&n>=26&&n<=30){
+  const select=document.createElement("select");select.className="answer-input";select.setAttribute("aria-label","Answer for question "+n);select.innerHTML="<option value=\"\">Choose a letter…</option>"+["A","B","C","D","E","F","G"].map(x=>"<option value=\""+x+"\">"+x+"</option>").join("");select.value=String(state.answers[n]||"").toUpperCase();select.addEventListener("change",()=>save(select.value));box.append(select);
+ }else{
+  const input=document.createElement("input");input.className="answer-input";input.type="text";input.autocomplete="off";input.setAttribute("aria-label","Answer for question "+n);input.placeholder="Type your answer…";input.value=state.answers[n]||"";input.addEventListener("input",()=>save(input.value));box.append(input);
+  const hint=document.createElement("p");hint.className="answer-hint";hint.textContent=n<=10?"Write NO MORE THAN THREE WORDS AND/OR A NUMBER.":n<=20?"Follow the word limit shown in the question paper.":"Write ONE WORD ONLY where required.";box.append(hint);
+ }
  $("prevQuestion").disabled=n===1;$("nextQuestion").disabled=n===40;
  $("flagQuestion").textContent=state.flags.has(n)?"⚑ Remove review mark":"⚑ Mark for review";
+ const sec=state.skill==="listening"?Math.ceil(n/10):1;document.querySelectorAll("#sectionTabs button").forEach(b=>b.classList.toggle("active",Number(b.dataset.section)===sec));
+ if($("sectionProgressBar"))$("sectionProgressBar").style.width=((n-g.start+1)/(g.end-g.start+1)*100)+"%";if($("examProgressBar"))$("examProgressBar").style.width=(n/40*100)+"%";
 }
 function renderNav(){
  const nav=$("questionNumbers");nav.innerHTML="";
@@ -333,7 +345,7 @@ $("backToLibrary").addEventListener("click",()=>{clearInterval(state.interval);$
 $("sourceSelect").addEventListener("change",renderTests);$("volumeSelect").addEventListener("change",renderTests);
 $("formatSelect").addEventListener("change",()=>{$("partWrap").classList.toggle("hidden",$("formatSelect").value!=="part");});
 $("choosePractice").addEventListener("click",()=>start("practice"));$("chooseMock").addEventListener("click",()=>start("mock"));
-$("startAudio").addEventListener("click",playAudio);$("submitTest").addEventListener("click",()=>{if(confirm("Submit this test and calculate your result?"))submit();});
+$("startAudio").addEventListener("click",playAudio);$("audioVolume").addEventListener("input",()=>{$("listeningAudio").volume=Number($("audioVolume").value);});$("audioMute").addEventListener("click",()=>{const a=$("listeningAudio");a.muted=!a.muted;$("audioMute").textContent=a.muted?"Unmute":"Mute";});document.querySelectorAll("#sectionTabs button").forEach(b=>b.addEventListener("click",()=>{const section=Number(b.dataset.section);state.current=(section-1)*10+1;renderQuestion();renderNav();}));$("submitTest").addEventListener("click",()=>{if(confirm("Finish this Listening test and calculate your result?"))submit();});
 $("prevQuestion").addEventListener("click",()=>{if(state.current>1){state.current--;renderQuestion();renderNav();}});
 $("nextQuestion").addEventListener("click",()=>{if(state.current<40){state.current++;renderQuestion();renderNav();}});
 $("flagQuestion").addEventListener("click",()=>{if(state.flags.has(state.current))state.flags.delete(state.current);else state.flags.add(state.current);renderQuestion();renderNav();});
