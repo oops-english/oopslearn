@@ -282,10 +282,13 @@ function updateTimer(){const n=Math.max(0,state.seconds),m=String(Math.floor(n/6
 function groupFor(n){return groups[state.skill].find(g=>n>=g.start&&n<=g.end);}
 function promptFor(n){
  if(state.skill==="listening"){
-  if(n<=10)return ["Jim and Peter · Sharing a house","Complete the notes using up to THREE WORDS AND/OR A NUMBER."];
-  if(n<=20)return ["Springdown Junior School","Complete the school information or label the plan."];
+  if(n<=10)return ["Jim and Peter · Sharing a house","Complete the notes using NO MORE THAN THREE WORDS AND/OR A NUMBER."];
+  if(n<=17)return ["Springdown Junior School","Complete the school information using NO MORE THAN THREE WORDS AND/OR A NUMBER."];
+  if(n<=20)return ["Springdown Junior School · Plan","Choose the correct label (A, B, C, D, E, G or H)."];
   if(n<=24)return ["Forensic Linguistics","Choose the correct answer (A, B or C)."];
-  if(n<=30)return ["Forensic Linguistics · Project planning","Choose TWO answers where indicated. Enter both letters separated by a comma."];
+  if(n<=26)return ["Forensic Linguistics · Library books","Choose TWO correct answers (A–E) for Questions 25–26."];
+  if(n<=28)return ["Forensic Linguistics · Practical considerations","Choose TWO correct answers (A–E) for Questions 27–28."];
+  if(n<=30)return ["Forensic Linguistics · Project sections","Choose TWO correct answers (A–E) for Questions 29–30."];
   return ["Dormancy","Complete the notes using ONE WORD ONLY."];
  }
  if(n<=6)return ["The Baobabs of Madagascar","Choose TRUE, FALSE or NOT GIVEN."];
@@ -297,24 +300,30 @@ function promptFor(n){
  if(n<=38)return ["Creating a Better Grapefruit","Complete the notes using ONE WORD ONLY."];
  return ["Creating a Better Grapefruit","Choose the correct answer."];
 }
+
 function renderQuestion(){
  const n=state.current,g=groupFor(n),p=promptFor(n);$("questionGroup").textContent="Questions "+g.start+"–"+g.end;$("questionType").textContent=g.label;$("questionTitle").textContent="Question "+n+" · "+p[0];$("questionInstruction").textContent=p[1];
  const box=$("answerControl");box.innerHTML="";
  const save=value=>{state.answers[n]=value;renderNav();};
- if(state.skill==="listening"&&n>=21&&n<=25){
+ if(state.skill==="listening"&&n>=18&&n<=20){
+  const select=document.createElement("select");select.className="answer-input";select.setAttribute("aria-label","Plan label for question "+n);select.innerHTML="<option value=\"\">Choose a label…</option>"+["A","B","C","D","E","G","H"].map(x=>"<option value=\""+x+"\">"+x+"</option>").join("");select.value=String(state.answers[n]||"").toUpperCase();select.addEventListener("change",()=>save(select.value));box.append(select);
+  const hint=document.createElement("p");hint.className="answer-hint";hint.textContent="Select the letter that matches the location on the plan.";box.append(hint);
+ }else if(state.skill==="listening"&&n>=21&&n<=24){
   ["A","B","C"].forEach(letter=>{const label=document.createElement("label");label.className="answer-choice";const radio=document.createElement("input");radio.type="radio";radio.name="answer-"+n;radio.value=letter;radio.checked=String(state.answers[n]||"").toUpperCase()===letter;radio.addEventListener("change",()=>save(letter));const span=document.createElement("span");span.textContent=letter;label.append(radio,span);box.append(label);});
-  const hint=document.createElement("p");hint.className="answer-hint";hint.textContent="Select one option. Read the full choices in the question paper.";box.append(hint);
- }else if(state.skill==="listening"&&n>=26&&n<=30){
-  const select=document.createElement("select");select.className="answer-input";select.setAttribute("aria-label","Answer for question "+n);select.innerHTML="<option value=\"\">Choose a letter…</option>"+["A","B","C","D","E","F","G"].map(x=>"<option value=\""+x+"\">"+x+"</option>").join("");select.value=String(state.answers[n]||"").toUpperCase();select.addEventListener("change",()=>save(select.value));box.append(select);
+  const hint=document.createElement("p");hint.className="answer-hint";hint.textContent="Select one answer. Read the full options in the question paper.";box.append(hint);
+ }else if(state.skill==="listening"&&n>=25&&n<=30){
+  const pairStart=n<=26?25:n<=28?27:29;const selected=[state.answers[pairStart],state.answers[pairStart+1]].filter(Boolean);
+  ["A","B","C","D","E"].forEach(letter=>{const label=document.createElement("label");label.className="answer-choice";const check=document.createElement("input");check.type="checkbox";check.value=letter;check.checked=selected.includes(letter);check.addEventListener("change",()=>{const values=Array.from(box.querySelectorAll("input[type=checkbox]:checked")).map(x=>x.value).sort();if(values.length>2){check.checked=false;return;}state.answers[pairStart]=values[0]||"";state.answers[pairStart+1]=values[1]||"";renderNav();});const span=document.createElement("span");span.textContent=letter;label.append(check,span);box.append(label);});
+  const hint=document.createElement("p");hint.className="answer-hint";hint.textContent="Select exactly TWO options for Questions "+pairStart+"–"+(pairStart+1)+". Your selections are saved to both question numbers.";box.append(hint);
  }else{
   const input=document.createElement("input");input.className="answer-input";input.type="text";input.autocomplete="off";input.setAttribute("aria-label","Answer for question "+n);input.placeholder="Type your answer…";input.value=state.answers[n]||"";input.addEventListener("input",()=>save(input.value));box.append(input);
-  const hint=document.createElement("p");hint.className="answer-hint";hint.textContent=n<=10?"Write NO MORE THAN THREE WORDS AND/OR A NUMBER.":n<=20?"Follow the word limit shown in the question paper.":"Write ONE WORD ONLY where required.";box.append(hint);
+  const hint=document.createElement("p");hint.className="answer-hint";hint.textContent=n<=10?"Write NO MORE THAN THREE WORDS AND/OR A NUMBER.":n<=17?"Write NO MORE THAN THREE WORDS AND/OR A NUMBER.":"Write ONE WORD ONLY.";box.append(hint);
  }
- $("prevQuestion").disabled=n===1;$("nextQuestion").disabled=n===40;
- $("flagQuestion").textContent=state.flags.has(n)?"⚑ Remove review mark":"⚑ Mark for review";
+ $("prevQuestion").disabled=n===1;$("nextQuestion").disabled=n===40;$("flagQuestion").textContent=state.flags.has(n)?"⚑ Remove review mark":"⚑ Mark for review";
  const sec=state.skill==="listening"?Math.ceil(n/10):1;document.querySelectorAll("#sectionTabs button").forEach(b=>b.classList.toggle("active",Number(b.dataset.section)===sec));
  if($("sectionProgressBar"))$("sectionProgressBar").style.width=((n-g.start+1)/(g.end-g.start+1)*100)+"%";if($("examProgressBar"))$("examProgressBar").style.width=(n/40*100)+"%";
 }
+
 function renderNav(){
  const nav=$("questionNumbers");nav.innerHTML="";
  for(let n=1;n<=40;n++){const b=document.createElement("button");b.type="button";b.textContent=n;b.setAttribute("aria-label","Go to question "+n+(state.answers[n]?" answered":"")+(state.flags.has(n)?" marked for review":""));if(n===state.current)b.classList.add("current");if((state.answers[n]||"").trim())b.classList.add("answered");if(state.flags.has(n))b.classList.add("flagged");b.addEventListener("click",()=>{state.current=n;renderQuestion();renderNav();});nav.append(b);}
@@ -327,8 +336,17 @@ function isCorrect(n,raw){
  return accepted.includes(normalize(raw));
 }
 function band(score){
- const map=state.skill==="reading"?[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5],[2,2],[1,1]]:[[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5],[2,2],[1,1]];
+ const map=state.skill==="reading"?[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5],[2,2],[1,1]]:[[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5],[3,2],[2,1.5],[1,1]];
  const hit=map.find(x=>score>=x[0]);return hit?hit[1]:0;
+}
+function explanationFor(n){
+ const e={
+ 1:"The rent for the smaller bedroom is stated as 80 dollars per week.",2:"The speaker confirms that the car can be parked in the garage.",3:"The house telephone has been moved to the kitchen.",4:"A heater is needed because the bedroom gets cold at night.",5:"Peter asks Jim to bring a toaster because theirs is broken.",
+ 6:"They agree that Friday evening is a suitable time to watch the game on television.",7:"Jim says he works at the supermarket twice a week.",8:"They agree to share the cost of petrol for the car journeys.",9:"Peter needs someone to move in by the first of June.",10:"Jim says he will move in after his exam.",
+ 11:"Registration begins at 8:55 in the morning.",12:"The canteen offers a hot meal as one lunch option.",13:"Each break lasts 15 minutes.",14:"The whole school takes part in sports on Thursday afternoons.",15:"Pupils produce a poster each term.",16:"The school gives tests every month.",17:"After-school clubs let pupils learn additional skills.",18:"The plan labels the Head’s office at the entrance area.",19:"The music room is located beside the classrooms.",20:"The former assembly hall has been converted into a gym.",
+ 21:"They agree that the definition should be supported by a practical example of forensic linguistics work.",22:"Jen says the recording is very unclear, making it difficult to analyse.",23:"The tutor may ask the speaker to vary their accent as part of the task.",24:"Rob points out Jen’s tendency to doubt her own ability before starting.",25:"The answer key identifies Modern Forensic Techniques as one of the two books.",26:"The answer key identifies Research Methods in Forensic Linguistics as the other book.",27:"They are concerned about having enough time to write up the project.",28:"Both students are concerned about the recording equipment.",29:"Rob agrees to take responsibility for the introduction.",30:"Rob agrees to write the discussion and conclusions.",
+ 31:"Dormancy helps organisms conserve the resources available to them.",32:"Dormant organisms can survive stressful environmental conditions.",33:"Living in places other animals cannot tolerate reduces competition.",34:"Changes in temperature and light are important triggers.",35:"Insects may experience a reduction in metabolism during diapause.",36:"The African lungfish buries itself in mud.",37:"Starvation is one of the dangers faced during dormancy.",38:"A light-coloured shell reflects sunlight and reduces evaporation.",39:"The Arctic ground squirrel hibernates in an insulated underground nest.",40:"The area around the heart warms before the rest of the body."
+ };return e[n]||"Compare your answer with the accepted answer and the relevant part of the recording.";
 }
 function submit(){
  if(state.submitted)return;state.submitted=true;clearInterval(state.interval);$("listeningAudio").pause();
@@ -337,7 +355,7 @@ function submit(){
  const b=band(score);const result={skill:state.skill,source:"VOL",volume:"9",test:state.test,mode:state.mode,score,total:40,band:b,completedAt:new Date().toISOString(),answers:state.answers,flags:[...state.flags]};
  try{const list=JSON.parse(localStorage.getItem("oopsIELTSResults")||"[]");list.push(result);localStorage.setItem("oopsIELTSResults",JSON.stringify(list));if(window.OopsTracker)window.OopsTracker.recordActivity();}catch(e){}
  $("testWorkspace").classList.add("hidden");$("resultScreen").classList.remove("hidden");$("resultTitle").textContent=state.skill==="listening"?"Listening · Test 1":"Reading · Test 1";$("resultScore").textContent=score+" / 40";$("resultBand").textContent="Estimated IELTS band: "+b.toFixed(1);$("resultMode").textContent=(state.mode==="practice"?"Practice Mode":"Mock Test")+" · "+new Date(result.completedAt).toLocaleString();
- const list=$("reviewList");list.innerHTML="";review.forEach(item=>{const d=document.createElement("article");d.className="review-item "+(item.correct?"correct":"incorrect");const h=document.createElement("strong");h.textContent="Question "+item.n+" · "+(item.correct?"Correct":"Incorrect");const p=document.createElement("p");p.textContent="Your answer: "+(item.raw||"Not answered");const a=document.createElement("p");a.textContent="Accepted answer: "+item.key.replace(/\|/g," / ");d.append(h,p,a);list.append(d);});
+ const list=$("reviewList");list.innerHTML="";review.forEach(item=>{const d=document.createElement("article");d.className="review-item "+(item.correct?"correct":"incorrect");const h=document.createElement("strong");h.textContent="Question "+item.n+" · "+(item.correct?"Correct":"Incorrect");const p=document.createElement("p");p.textContent="Your answer: "+(item.raw||"Not answered");const a=document.createElement("p");a.textContent="Accepted answer: "+item.key.replace(/\|/g," / ");const why=document.createElement("p");why.textContent="Why: "+explanationFor(item.n);d.append(h,p,a,why);list.append(d);});
 }
 document.querySelectorAll("[data-open-skill]").forEach(b=>b.addEventListener("click",()=>openSkill(b.dataset.openSkill)));
 $("backToHub").addEventListener("click",()=>{show("hubScreen");setHeading("Your IELTS practice space","Choose a skill and build your confidence step by step.");});
