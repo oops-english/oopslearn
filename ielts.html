@@ -182,6 +182,50 @@ footer{text-align:center;padding:25px;color:var(--muted)}
 #testWorkspace #flagQuestion{background:#fff!important;color:#111!important;border:1px solid #999!important;border-radius:4px!important}
 @media(max-width:850px){#testWorkspace .exam-layout{grid-template-columns:1fr!important}#testWorkspace .exam-layout .question-nav{position:static!important}#testWorkspace .exam-main{padding:16px!important}}
 
+
+/* Full-screen IELTS computer-test layout based on the supplied reference */
+body.ielts-running{background:#fff!important;color:#111!important}
+body.ielts-running>header,body.ielts-running>main>.hero{display:none!important}
+body.ielts-running>main{width:100%!important;max-width:none!important;margin:0!important;padding:0 0 76px!important}
+body.ielts-running #libraryScreen>.panel,body.ielts-running #modePicker{display:none!important}
+#testWorkspace{position:relative;width:100%;min-height:100vh;background:#fff!important;color:#111!important;padding:0 0 78px!important;font-family:Arial,Helvetica,sans-serif!important;line-height:1.45!important}
+.ielts-real-header{height:74px;display:flex;align-items:center;gap:28px;padding:8px 14px;border-bottom:1px solid #cfcfcf;background:#fff}
+.ielts-brand{width:88px;flex:0 0 88px;font-weight:900;font-size:22px;color:#111;letter-spacing:-1.5px}
+.ielts-header-main{min-width:0;flex:1}.ielts-header-main>strong{display:block;font-size:18px;line-height:1.2}
+.ielts-header-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+.ielts-header-tools button{background:#fff;border:1px solid #bbb;border-radius:18px;padding:4px 12px;font:inherit;color:#111}
+.ielts-header-tools #modeLabel{font-size:10px;color:#666}.ielts-header-tools #testTimer{font-weight:700;font-size:15px}
+.ielts-header-tools #timerHint{font-size:12px;color:#555}.ielts-header-tools #audioState,.ielts-volume,.ielts-header-tools input{display:none}
+.ielts-header-icons{display:flex;gap:22px;font-size:25px;color:#111;padding:0 10px}
+#testWorkspace #listeningAudio{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#testWorkspace .section-tabs{display:none!important}
+.ielts-part-banner{margin:18px 13px 12px;padding:18px 19px;background:#f1f1ed;border:1px solid #d6d6d1;border-radius:5px;display:grid;gap:2px;color:#111}
+.ielts-part-banner strong{font-size:20px}.ielts-part-banner span{font-size:18px}
+.ielts-instruction{margin:12px 25px 20px;font-size:18px;color:#111}
+.ielts-paper{padding:0 26px 30px;min-height:calc(100vh - 310px);background:#fff;color:#111}
+.ielts-paper h2{text-align:center;font-size:23px;margin:28px 0 24px;color:#111}
+#testWorkspace #answerControl{display:block!important;max-width:none!important}
+#testWorkspace .exam-question{display:block!important;padding:7px 0!important;border:0!important;margin:0!important;scroll-margin-top:90px}
+#testWorkspace .exam-q-number{display:none!important}
+#testWorkspace .exam-q-text{font-size:18px!important;line-height:1.85!important;color:#111!important;margin:0!important}
+#testWorkspace .inline-answer{width:174px!important;max-width:45vw!important;min-height:29px!important;padding:1px 6px!important;border:1px solid #555!important;border-radius:4px!important;background:#fff!important;color:#111!important;font-size:17px!important;font-weight:600!important;text-align:center!important}
+#testWorkspace .exam-option{width:min(650px,100%);border:1px solid #ddd!important;border-radius:4px!important;background:#fff!important;color:#111!important;padding:9px 12px!important;font-size:17px!important}
+.ielts-page-controls{position:fixed;right:28px;bottom:92px;display:flex;gap:10px;z-index:20}
+.ielts-page-controls button{width:66px;height:66px;border:0;border-radius:5px;background:#111;color:#fff;font-size:32px;cursor:pointer}
+.ielts-page-controls button:disabled{background:#555}
+.ielts-bottom-bar{position:fixed;z-index:25;left:0;right:0;bottom:0;height:74px;background:#f4f5f6;border-top:1px solid #ddd;display:flex;align-items:center;gap:12px;padding:8px 20px;color:#111}
+.ielts-bottom-bar>strong{font-size:18px;min-width:72px}
+.ielts-bottom-numbers{display:flex;align-items:center;gap:8px;flex:1;overflow-x:auto;white-space:nowrap}
+#testWorkspace .ielts-bottom-numbers button{min-width:27px;height:34px;border:0;border-radius:4px;background:transparent;color:#111;font:16px Arial;cursor:pointer}
+#testWorkspace .ielts-bottom-numbers button.current{outline:2px solid #1684d4;background:#fff}
+#testWorkspace .ielts-bottom-numbers button.answered{background:#dcebf5}
+#testWorkspace .ielts-bottom-numbers button.flagged{border-bottom:3px solid #111}
+.ielts-bottom-status{font-size:12px;color:#555;white-space:nowrap}
+.ielts-bottom-bar>button{width:54px;height:74px;margin:-8px 0;border:0;background:#e9ecef;color:#111;font-size:26px;cursor:pointer}
+.ielts-bottom-bar>#submitTest{background:#f4f5f6}
+#testWorkspace .question-actions{display:none!important}
+@media(max-width:700px){.ielts-real-header{gap:8px;padding:7px}.ielts-brand{width:62px;flex-basis:62px;font-size:18px}.ielts-header-main>strong{font-size:14px}.ielts-header-icons{display:none}.ielts-paper{padding:0 14px 25px}.ielts-instruction{margin:10px 14px}.ielts-page-controls{bottom:88px;right:12px}.ielts-bottom-bar{padding:6px;gap:5px}.ielts-bottom-status{display:none}.ielts-bottom-bar>strong{min-width:55px;font-size:15px}}
+
 </style>
 </head>
 <body>
@@ -233,20 +277,20 @@ footer{text-align:center;padding:25px;color:var(--muted)}
  <div class="modes"><button class="mode-choice" id="choosePractice" type="button" aria-pressed="false"><strong>Practice Mode</strong><br><small>Count up · Start audio yourself · Submit when ready</small></button><button class="mode-choice" id="chooseMock" type="button" aria-pressed="false"><strong>Mock Test</strong><br><small>Countdown · Exam conditions · One-play audio</small></button></div>
 </div>
 <div id="testWorkspace" class="hidden">
- <div class="test-toolbar"><div><div class="exam-topline"><span class="eyebrow" id="modeLabel">PRACTICE MODE</span><span class="exam-title">IELTS Listening · VOL 9 · Test 1</span></div><div class="timer" id="testTimer" aria-live="off">00:00</div><span id="timerHint">Elapsed time</span><div class="exam-progress"><span id="examProgressBar"></span></div></div><div class="toolbar-actions"><button class="secondary" id="startAudio" type="button">▶ Play audio</button><button class="primary" id="submitTest" type="button">Finish test</button></div><div class="audio-strip" id="audioStrip"><span class="audio-state" id="audioState">Audio not started</span><label for="audioVolume">Volume</label><input id="audioVolume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Audio volume"><button id="audioMute" type="button">Mute</button></div></div>
+ <div class="ielts-real-header">
+  <div class="ielts-brand">Oops!</div>
+  <div class="ielts-header-main"><strong id="realExamTitle">[Oops! Practice] · Section 1: Volunteer vacancy at a community radio station</strong>
+   <div class="ielts-header-tools"><button id="startAudio" type="button">◖ Audio player</button><span id="modeLabel">PRACTICE MODE</span><span id="timerHint">Elapsed time</span><strong id="testTimer" aria-live="off">00:00</strong><span id="audioState">Audio ready</span><label class="ielts-volume" for="audioVolume">Volume</label><input id="audioVolume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Audio volume"><button id="audioMute" type="button">Mute</button></div>
+  </div><div class="ielts-header-icons" aria-hidden="true"><span>◉</span><span>♧</span><span>☰</span></div>
+ </div>
  <div id="audioNotice" class="notice hidden"><p id="audioNoticeText"></p></div>
  <video id="listeningAudio" preload="metadata" playsinline src="https://drive.google.com/uc?export=download&id=1NjMtsqDpCAJ4iNPWKb8M7_KmqqdIulyI" aria-label="VOL 9 Listening Test 1 recording"></video>
  <div class="section-tabs" id="sectionTabs" aria-label="Listening sections"><button type="button" data-section="1" class="active">Section 1 · Q1–10</button><button type="button" data-section="2">Section 2 · Q11–20</button><button type="button" data-section="3">Section 3 · Q21–30</button><button type="button" data-section="4">Section 4 · Q31–40</button></div>
- <div class="question-shell exam-layout">
-  
-  <div class="question-area exam-main">
-   <div class="question-meta"><span id="questionGroup">Questions 1–10</span><span id="questionType">Listening · Section 1</span></div><div class="exam-progress"><span id="sectionProgressBar"></span></div>
-   <h3 id="questionTitle">Question 1</h3><p id="questionInstruction"></p>
-   <div id="answerControl"></div>
-   <div class="question-actions"><button class="secondary" id="prevQuestion" type="button">← Previous section</button><button class="secondary" id="nextQuestion" type="button">Next section →</button></div>
-  </div>
-  <aside class="question-nav"><h3>Question navigator</h3><p id="answeredCount">0 / 40 answered</p><div class="question-numbers" id="questionNumbers" aria-label="Question navigation"></div><div class="legend"><span>● Answered</span><span>⚑ Marked for review</span></div><button class="secondary" id="flagQuestion" type="button">⚑ Mark for review</button></aside>
- </div>
+ <div class="ielts-part-banner"><strong id="realPartLabel">Part 1</strong><span id="realPartInstruction">Listen to the recording and answer questions 1–10.</span></div>
+ <div class="ielts-instruction" id="questionInstruction"></div>
+ <div class="ielts-paper"><h2 id="questionTitle">Volunteer vacancy at a community radio station</h2><div id="answerControl" class="exam-question-list"></div></div>
+ <div class="ielts-page-controls"><button id="prevQuestion" type="button" aria-label="Previous section">←</button><button id="nextQuestion" type="button" aria-label="Next section">→</button></div>
+ <div class="ielts-bottom-bar"><strong id="bottomPartLabel">Part 1</strong><div class="ielts-bottom-numbers" id="questionNumbers" aria-label="Question navigation"></div><span class="ielts-bottom-status" id="answeredCount">0 / 40 answered</span><button id="flagQuestion" type="button" aria-label="Mark current question for review">⚐</button><button id="submitTest" type="button" aria-label="Finish test">✓</button></div>
 </div>
 <div id="resultScreen" class="hidden">
  <div class="result-hero"><div class="eyebrow">TEST COMPLETED</div><h2 id="resultTitle">Your result</h2><div class="result-score" id="resultScore">-- / 40</div><p id="resultBand"></p><p id="resultMode"></p></div>
@@ -304,6 +348,7 @@ function openTest(test){
  history.pushState({screen:"practice",skill:state.skill,test},"","#"+state.skill+"/test-"+test);
 }
 function start(mode){
+ document.body.classList.add("ielts-running");
  state.mode=mode;state.current=1;state.answers={};state.flags=new Set();state.seconds=state.skill==="reading"&&mode==="mock"?3600:state.skill==="listening"&&mode==="mock"?1800:0;state.started=true;state.submitted=false;state.audioStarted=false;
  $("modePicker").classList.add("hidden");$("testWorkspace").classList.remove("hidden");$("resultScreen").classList.add("hidden");
  $("modeLabel").textContent=mode==="practice"?"PRACTICE MODE · ELAPSED TIME":"MOCK TEST · COUNTDOWN";
@@ -398,6 +443,9 @@ function renderQuestion(){
  const section=sectionFor(state.current),first=(section-1)*10+1,last=first+9;
  $("questionGroup").textContent="Questions "+first+"–"+last;
  $("questionType").textContent="Listening · Section "+section;
+ $("realPartLabel").textContent="Part "+section;$("bottomPartLabel").textContent="Part "+section;
+ $("realPartInstruction").textContent="Listen to the recording and answer questions "+first+"–"+last+".");
+ $("realExamTitle").textContent="[Oops! Practice] · Section "+section+": "+["","Volunteer vacancy at a community radio station","Springdown Junior School","Forensic Linguistics","Dormancy"][section];
  $("questionTitle").textContent=["","Volunteer vacancy at a community radio station","Spring Down Junior School","Forensic Linguistics","Dormancy"][section];
  const instructions=["","Complete the sentences. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.","Complete the sentences. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. For Questions 18–20, label the plan.","Choose the correct answer for Questions 21–24. For Questions 25–30, choose TWO answers for each pair.","Complete the notes. Write ONE WORD ONLY for each answer."][section];
  $("questionInstruction").textContent=instructions;
@@ -431,7 +479,8 @@ function renderQuestion(){
 
 function renderNav(){
  const nav=$("questionNumbers");nav.innerHTML="";
- for(let n=1;n<=40;n++){const b=document.createElement("button");b.type="button";b.textContent=n;b.setAttribute("aria-label","Go to question "+n+(state.answers[n]?" answered":"")+(state.flags.has(n)?" marked for review":""));if(n===state.current)b.classList.add("current");if((state.answers[n]||"").trim())b.classList.add("answered");if(state.flags.has(n))b.classList.add("flagged");b.addEventListener("click",()=>{state.current=n;renderQuestion();renderNav();});nav.append(b);}
+ const first=(sectionFor(state.current)-1)*10+1,last=first+9;
+ for(let n=first;n<=last;n++){const b=document.createElement("button");b.type="button";b.textContent=n;b.setAttribute("aria-label","Go to question "+n+(state.answers[n]?" answered":"")+(state.flags.has(n)?" marked for review":""));if(n===state.current)b.classList.add("current");if((state.answers[n]||"").trim())b.classList.add("answered");if(state.flags.has(n))b.classList.add("flagged");b.addEventListener("click",()=>{state.current=n;renderQuestion();renderNav();});nav.append(b);}
  $("answeredCount").textContent=Object.values(state.answers).filter(x=>String(x).trim()).length+" / 40 answered";
 }
 function normalize(s){return String(s||"").toLowerCase().trim().replace(/[’']/g,"").replace(/\s+/g," ").replace(/[.,;:]/g,"");}
