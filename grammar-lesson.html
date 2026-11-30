@@ -252,5 +252,52 @@ function buildGrammarPractice(lesson){
 }
 
 </script>
-<script src="accessibility.js"></script><script src="settings.js"></script>
+<script src="accessibility.js"></script><script src="settings.js">
+let correctCount=0;
+if(lesson){
+ document.title=lesson.title+" | Grammar | Oops!";
+ document.getElementById("lessonTitle").textContent=lesson.title;
+ document.getElementById("lessonMeta").textContent="Trình độ "+lesson.level+" · "+lesson.topic+" · "+(lesson.questionCount||40)+" câu hỏi";
+ document.getElementById("formula").textContent=lesson.formula||"";
+ document.getElementById("example").textContent=lesson.ex||"";
+ document.getElementById("mistake").textContent=lesson.mistake||"";
+ document.getElementById("explanation").textContent=lesson.note||"";
+ if(lesson.sourceSections){
+  document.querySelector(".content-card").hidden=true;
+  document.querySelector(".quiz").hidden=true;
+  const source=document.getElementById("sourceMaterial");source.hidden=false;
+  document.getElementById("sourceMeta").textContent="Học lý thuyết bằng tiếng Việt, làm bài tập theo đúng tài liệu và xem giải thích sau mỗi câu.";
+  document.getElementById("sourceLevel").textContent="Trình độ "+lesson.level+" · "+lesson.topic;
+  document.getElementById("sourceCount").textContent=(lesson.questionCount||40)+" câu luyện tập";
+  function renderStudyText(raw,target){
+   target.innerHTML="";
+   const cleaned=String(raw||"").replace(/(?:&lt;|<)PARSED PAGE:\s*\d+\s*\/\s*\d+(?:&gt;|>)/gi,"");
+   const lines=cleaned.split(/\r?\n/);let list=null;
+   const flush=()=>{if(list){target.append(list);list=null;}};
+   for(const original of lines){
+    const line=original.trim();if(!line){flush();continue;}
+    if(/^(?:|•|▪|o)\s*/.test(line)){if(!list)list=document.createElement("ul");const li=document.createElement("li");li.textContent=line.replace(/^(?:|•|▪|o)\s*/,"");list.append(li);continue;}
+    flush();const p=document.createElement("p");p.textContent=line;
+    if(/^(?:PHẦN\s+[A-Z]|Phần\s+[A-Z]|Cấp độ\s+\d+|Mức độ\s+(?:Dễ|Trung bình|Khó)|\d+\.\s+[^\d])/.test(line)&&line.length<180)p.className="study-subheading";
+    target.append(p);
+   }flush();
+  }
+  renderStudyText(lesson.sourceSections.theory,document.getElementById("sourceTheory"));
+  buildGrammarPractice(lesson);
+  document.getElementById("completeLesson").addEventListener("click",()=>{
+   if(window.OopsTracker)window.OopsTracker.recordStudyDay();
+   document.getElementById("completeFeedback").textContent="Đã ghi nhận hoàn thành bài học. Tiếp tục duy trì chuỗi ngày học nhé!";
+   document.getElementById("completeLesson").textContent="Đã hoàn thành ✓";
+   document.getElementById("completeLesson").disabled=true;
+  });
+ }
+ const theoryBox=document.getElementById("theorySections");theoryBox.innerHTML="";
+ (lesson.theory||[]).forEach((item,index)=>{const section=document.createElement("section");section.className="theory-section";const h=document.createElement("h3");h.textContent=(index+1)+". "+item[0];const p=document.createElement("p");p.textContent=item[1];section.append(h,p);theoryBox.append(section);});
+}else{
+ document.getElementById("lessonTitle").textContent="Không tìm thấy bài học";
+ document.getElementById("lessonMeta").textContent="Vui lòng quay lại Ngữ pháp và chọn một chuyên đề.";
+ document.querySelector(".content-card").hidden=true;
+ document.querySelector(".quiz").hidden=true;
+}
+</script>
 </body></html>
