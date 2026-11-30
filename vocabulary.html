@@ -21105,12 +21105,12 @@ function finishLearnRound(){
   $("learnQuestionNumber").textContent="Completed";
   $("learnDifficultyBadge").textContent="RESULT";
   $("learnQuestionTypeLabel").textContent="YOUR LEARNING SUMMARY";
-  $("learnQuestionPrompt").textContent="Great work! You have completed this round.";
+  $("learnQuestionPrompt").textContent="Bạn đã hoàn thành lượt học này. Làm tốt lắm!";
   $("learnQuestionContext").textContent="";
   $("learnQuizOptions").innerHTML="";
   $("learnAnswerFeedback").textContent="";
   $("learnNextQuestion").hidden=true;
-  $("learnFinishScore").textContent=`You answered ${learnCorrectCount} out of ${learnRound.length} questions correctly.`;
+  $("learnFinishScore").textContent=`Bạn trả lời đúng ${learnCorrectCount}/${learnRound.length} câu.`;
   $("learnFinish").hidden=false;
   $("learnProgressFill").style.width="100%";
 }
@@ -21119,13 +21119,13 @@ function answerLearnQuestion(option,button){
   if(learnAnswered||!currentLearnQuestion) return;
   learnAnswered=true; const q=currentLearnQuestion; const correct=option===q.answer;
   learnQuestionCount++;
-  if(correct){learnCorrectCount++;learnStreak++;mastery[q.item.word]="known";button.classList.add("correct");$("learnAnswerFeedback").textContent=`Correct! ${q.explanation}`;}
-  else{learnStreak=0;mastery[q.item.word]="learning";button.classList.add("wrong");$("learnAnswerFeedback").textContent=`Not quite. Correct answer: ${q.answer}. ${q.explanation}`;}
+  if(correct){learnCorrectCount++;learnStreak++;mastery[q.item.word]="known";button.classList.add("correct");$("learnAnswerFeedback").textContent=`Chính xác! ${q.explanation}`;}
+  else{learnStreak=0;mastery[q.item.word]="learning";button.classList.add("wrong");$("learnAnswerFeedback").textContent=`Chưa chính xác. Đáp án đúng là: ${q.answer}. ${q.explanation}`;}
   localStorage.setItem("oopsVocabMastery",JSON.stringify(mastery));
   $("learnQuizOptions").querySelectorAll("button").forEach(other=>{other.disabled=true;if(other.textContent===q.answer)other.classList.add("correct");});
   learnRoundIndex++; updateLearnScore();
   $("learnNextQuestion").hidden=false;
-  $("learnNextQuestion").textContent=learnRoundIndex>=learnRound.length?"See results →":"Next question →";
+  $("learnNextQuestion").textContent=learnRoundIndex>=learnRound.length?"Xem kết quả →":"Câu tiếp theo →";
 }
 
 $("learnNextQuestion").addEventListener("click",()=>{
