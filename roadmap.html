@@ -87,6 +87,48 @@ footer{text-align:center;padding:30px;color:var(--muted)}
 </style>
 
   <link rel="stylesheet" href="theme-fix.css?v=20261129-font-accessibility">
+<style>
+/* Roadmap result: readable Oops! theme and accessible contrast */
+:root{--road-ink:#123d3b;--road-muted:#526e68;--road-card:#eaf4ef;--road-border:#c7ddd2;--road-teal:#073d3b;--road-mint:#39b9ad;--road-gold:#f6bd2f}
+body{font-family:"Be Vietnam Pro",Arial,sans-serif}
+#result{margin-top:28px}
+#result .result-summary{display:grid;grid-template-columns:180px 1fr;gap:22px;align-items:center;margin:18px 0 26px}
+#result .score-tile{background:var(--road-teal);color:#fff;border-radius:20px;padding:20px;text-align:center}
+#result .score-tile strong{display:block;font-size:42px;line-height:1.2;color:#fff}
+#result .score-tile span{font-size:13px;color:#d7eee6}
+#result #levelResult{font-size:48px;color:var(--road-teal);margin:0}
+#result #description{color:var(--road-muted);margin:8px 0}
+#result .roadmap-intro{margin:24px 0 12px}
+#result .levels{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#result .level-card{min-height:170px;padding:20px;border-radius:18px;background:var(--road-card)!important;color:var(--road-ink)!important;border:1px solid var(--road-border)!important;display:flex;flex-direction:column;gap:9px}
+#result .level-card strong{font-size:22px;color:var(--road-teal)!important}
+#result .level-card .card-label{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#47736a}
+#result .level-card p{margin:0;color:var(--road-muted)!important;font-size:14px;line-height:1.6}
+#result .level-card.current{background:#fff8df!important;border:2px solid var(--road-gold)!important}
+#result .level-card.current strong{color:#073d3b!important}
+#result .level-card.future{background:#f6f8f5!important}
+#result .plan-panel{margin-top:26px;padding:22px;border:1px solid var(--road-border);border-radius:18px;background:#f8fbf7}
+#result .plan-panel h3{margin:0 0 6px;color:var(--road-teal)}
+#result .plan-panel>p{color:var(--road-muted);margin:0 0 16px}
+#result .plan-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#result .plan-item{padding:14px;border-radius:13px;background:#fff;border:1px solid #d8e7df;display:flex;gap:10px;align-items:flex-start;color:var(--road-ink)}
+#result .plan-item input{width:19px;height:19px;flex:0 0 auto;margin-top:3px;accent-color:#087f72}
+#result .plan-item strong{display:block;color:var(--road-teal);margin-bottom:3px}
+#result .plan-item span{font-size:13px;color:var(--road-muted);line-height:1.5}
+#result .plan-progress{height:9px;background:#dce9e2;border-radius:20px;overflow:hidden;margin:14px 0 6px}
+#result .plan-progress>span{display:block;height:100%;width:0;background:#159889;transition:width .2s}
+#result .roadmap-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+#result .roadmap-actions a{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:12px;background:var(--road-teal);color:white!important;text-decoration:none;font-weight:700}
+#result .roadmap-actions a.secondary-link{background:#e1f1e9;color:var(--road-teal)!important;border:1px solid var(--road-border)}
+body.accessible #result .score-tile,body.accessible #result .level-card,body.accessible #result .plan-panel,body.accessible #result .plan-item{background:#000!important;color:#fff!important;border:2px solid #fff!important}
+body.accessible #result #levelResult,body.accessible #result .level-card strong,body.accessible #result .plan-panel h3,body.accessible #result .plan-item strong{color:#ffeb3b!important}
+body.accessible #result #description,body.accessible #result .level-card p,body.accessible #result .plan-panel>p,body.accessible #result .plan-item span{color:#fff!important}
+body.accessible #result .level-card.current{border-color:#ffeb3b!important}
+body.accessible #result .roadmap-actions a{background:#ffeb3b!important;color:#000!important;border:2px solid #ffeb3b!important}
+body.accessible #result .roadmap-actions a.secondary-link{background:#000!important;color:#ffeb3b!important}
+body.accessible #result .plan-item input{outline:2px solid #ffeb3b}
+@media(max-width:720px){#result .result-summary{grid-template-columns:1fr}#result .levels{grid-template-columns:1fr}#result .plan-list{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header>
@@ -122,11 +164,26 @@ footer{text-align:center;padding:30px;color:var(--muted)}
 
 <section class="panel" id="result">
 <h2>Your estimated level</h2>
-<h1 id="levelResult"></h1>
-<p id="description"></p>
-<h3>Suggested learning roadmap</h3>
+<div class="result-summary">
+  <div class="score-tile"><strong id="scoreResult">--</strong><span>Correct answers</span></div>
+  <div><p class="card-label">Your estimated CEFR level</p><h1 id="levelResult"></h1><p id="description"></p></div>
+</div>
+<h3 class="roadmap-intro">Your suggested learning roadmap</h3>
+<p id="roadmapSummary" style="color:var(--muted)">A learning path based on your current result.</p>
 <div class="levels" id="roadmap"></div>
-<button class="primary" id="retake" style="margin-top:20px">Retake test</button>
+<section class="plan-panel" aria-labelledby="planTitle">
+  <h3 id="planTitle">Your 4-week starter plan</h3>
+  <p>Tick each activity when you complete it. Your checklist is saved in this browser.</p>
+  <div class="plan-progress" role="progressbar" aria-label="Roadmap activities completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="planBar"></span></div>
+  <p id="planCount" aria-live="polite">0 of 4 activities completed</p>
+  <div class="plan-list" id="planList"></div>
+</section>
+<div class="roadmap-actions">
+  <a href="grammar.html">Study Grammar →</a>
+  <a href="vocabulary.html" class="secondary-link">Build Vocabulary →</a>
+  <a href="ielts.html" class="secondary-link">IELTS Practice →</a>
+  <button class="primary" id="retake" type="button">Retake test</button>
+</div>
 </section>
 </main>
 
@@ -184,22 +241,64 @@ function showResult(){
  document.getElementById("description").textContent=
  "You answered "+score+" out of "+questions.length+" questions correctly. This is an initial estimate based on this short sample test.";
  const index=levels.indexOf(level);
+ const scoreResult=document.getElementById("scoreResult");
+ scoreResult.textContent=score+" / "+questions.length;
  const roadmap=document.getElementById("roadmap");
  roadmap.innerHTML="";
- levels.forEach((item,i)=>{
-  const card=document.createElement("div");
-  card.className="level-card";
-  const strong=document.createElement("strong");
-  strong.textContent=item;
-  const p=document.createElement("p");
-  p.textContent=i<index?"Review previous foundations":i===index?"Your suggested starting point":"Future learning goal";
-  card.append(strong,p);
-  roadmap.append(card);
+ const levelDetails={
+  A1:{focus:"Build basic sentences, everyday vocabulary, be-verbs, pronouns and present simple.",next:"Move towards A2 by describing routines, people and familiar situations.",review:"Start with the foundations: basic word order, be-verbs and essential everyday words."},
+  A2:{focus:"Strengthen past and future forms, comparatives, countable nouns and everyday communication.",next:"Move towards B1 by connecting ideas, narrating experiences and understanding longer texts.",review:"Review A1 foundations such as basic sentence structure, pronouns and present simple."},
+  B1:{focus:"Develop tense control, conditionals, relative clauses, collocations and reading/listening for detail.",next:"Move towards B2 by explaining opinions, supporting arguments and understanding more complex texts.",review:"Revisit A2 grammar and vocabulary where errors still appear."},
+  B2:{focus:"Improve complex sentence control, precise vocabulary, argument structure and inference skills.",next:"Move towards C1 with nuanced expression, academic vocabulary and critical reading/listening.",review:"Review B1 structures and practise using them accurately in longer responses."},
+  C1:{focus:"Refine advanced grammar, register, collocations, cohesion and nuanced comprehension.",next:"Move towards C2 by developing precision, flexibility and understanding of subtle meaning.",review:"Review B2 accuracy and identify recurring gaps in advanced language use."},
+  C2:{focus:"Maintain precision, flexibility, register awareness and sophisticated comprehension across contexts.",next:"Continue refining language for academic, professional and specialised communication.",review:"Review C1-level nuance and polish any remaining weaknesses."}
+ };
+ const detail=levelDetails[level];
+ document.getElementById("roadmapSummary").textContent="Your result suggests "+level+" as a starting point. Use the stages below as a flexible guide, not a fixed or official placement.";
+ const cards=[
+  {level:index>0?levels[index-1]:"A1 foundations",label:"Foundation review",text:detail.review,cls:""},
+  {level:level,label:"Your current focus",text:detail.focus,cls:"current"},
+  {level:index<5?levels[index+1]:"Beyond C2",label:"Next milestone",text:detail.next,cls:"future"}
+ ];
+ cards.forEach(item=>{
+  const card=document.createElement("article");card.className="level-card "+item.cls;
+  const label=document.createElement("span");label.className="card-label";label.textContent=item.label;
+  const strong=document.createElement("strong");strong.textContent=item.level;
+  const p=document.createElement("p");p.textContent=item.text;
+  card.append(label,strong,p);roadmap.append(card);
  });
+ const plan=[
+  {title:"Week 1 · Review foundations",desc:detail.review},
+  {title:"Week 2 · Build vocabulary",desc:"Learn 15–20 useful words from one familiar topic and review them with flashcards."},
+  {title:"Week 3 · Practise actively",desc:"Complete two grammar or vocabulary practice sets and read or listen to a short English text."},
+  {title:"Week 4 · Check your progress",desc:"Review mistakes, repeat activities you found difficult and take a short progress check."}
+ ];
+ const planList=document.getElementById("planList");planList.innerHTML="";
+ const planKey="oopsRoadmapPlan_"+level;
+ let completed=[];try{completed=JSON.parse(localStorage.getItem(planKey)||"[]")}catch(_){}
+ function updatePlan(){
+  const count=completed.length,percent=Math.round(count/plan.length*100);
+  document.getElementById("planBar").style.width=percent+"%";
+  document.querySelector("#result .plan-progress").setAttribute("aria-valuenow",String(percent));
+  document.getElementById("planCount").textContent=count+" of "+plan.length+" activities completed";
+ }
+ plan.forEach((item,i)=>{
+  const label=document.createElement("label");label.className="plan-item";
+  const checkbox=document.createElement("input");checkbox.type="checkbox";checkbox.checked=completed.includes(i);
+  checkbox.addEventListener("change",()=>{
+   completed=checkbox.checked?[...completed,i]:completed.filter(n=>n!==i);
+   localStorage.setItem(planKey,JSON.stringify(completed));updatePlan();
+  });
+  const wrap=document.createElement("span");const strong=document.createElement("strong");strong.textContent=item.title;
+  const desc=document.createElement("span");desc.textContent=item.desc;wrap.append(strong,desc);label.append(checkbox,wrap);planList.append(label);
+ });
+ updatePlan();
  document.getElementById("result").style.display="block";
  document.getElementById("result").scrollIntoView({behavior:"smooth"});
  localStorage.setItem("oopsEstimatedLevel",level);
  localStorage.setItem("oopsPlacementScore",score);
+ localStorage.setItem("oopsPlacementTotal",questions.length);
+ localStorage.setItem("oopsPlacementDate",new Date().toISOString());
 }
 
 document.getElementById("back").addEventListener("click",()=>{
