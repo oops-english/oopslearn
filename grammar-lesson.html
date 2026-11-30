@@ -78,6 +78,14 @@ body:not(.accessible) .theory-section p{color:#526e68;margin:0;line-height:1.75}
 body.accessible .theory-section{background:#111!important;color:#fff!important;border:2px solid #fff!important}
 body.accessible .theory-section h3{color:#ffeb3b!important}
 body.accessible .theory-section p{color:#fff!important}
+
+.source-panel{border:1px solid var(--line);border-radius:14px;margin:14px 0;background:var(--soft);overflow:hidden}
+.source-panel summary{cursor:pointer;font-weight:800;padding:16px 18px;color:var(--primary-dark)}
+.source-panel pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;padding:4px 18px 20px;font:inherit;font-size:15px;line-height:1.8;color:var(--text)}
+#completeLesson{margin-top:18px;min-height:48px;padding:0 22px;border-radius:12px}
+body.accessible .source-panel{background:#111;border:2px solid #ffeb3b}
+body.accessible .source-panel summary{color:#ffeb3b}
+body.accessible .source-panel pre{color:#fff}
 </style>
 
   <link rel="stylesheet" href="theme-fix.css?v=20261129">
@@ -107,6 +115,15 @@ body.accessible .theory-section p{color:#fff!important}
 <p id="explanation"></p>
 <div id="theorySections" class="theory-sections"></div>
 </section>
+<section class="content-card" id="sourceMaterial" hidden aria-labelledby="sourceTitle">
+<h2 id="sourceTitle">Study material</h2>
+<p class="muted" id="sourceMeta"></p>
+<details class="source-panel" open><summary>1. Theory</summary><pre id="sourceTheory"></pre></details>
+<details class="source-panel" open><summary>2. Practice exercises</summary><pre id="sourcePractice"></pre></details>
+<details class="source-panel"><summary>3. Answer key and explanations</summary><pre id="sourceAnswers"></pre></details>
+<button class="primary" id="completeLesson" type="button">Mark lesson complete</button>
+<p class="muted" id="completeFeedback" aria-live="polite"></p>
+</section>
 <section class="quiz">
 <h2>Grammar Challenge</h2>
 <p>Answer the questions to practise grammar.</p>
@@ -130,11 +147,26 @@ let correctCount = 0;
 if(lesson){
  document.title=lesson.title+" | Grammar | Oops!";
  document.getElementById("lessonTitle").textContent=lesson.title;
- document.getElementById("lessonMeta").textContent=lesson.level+" · "+lesson.topic;
+ document.getElementById("lessonMeta").textContent=lesson.level+" · "+lesson.topic+" · "+(lesson.questionCount||40)+" questions";
  document.getElementById("formula").textContent=lesson.formula;
  document.getElementById("example").textContent=lesson.ex;
  document.getElementById("mistake").textContent=lesson.mistake;
  document.getElementById("explanation").textContent=lesson.note;
+ if(lesson.sourceSections){
+  document.querySelector(".content-card").hidden=true;
+  document.querySelector(".quiz").hidden=true;
+  const source=document.getElementById("sourceMaterial");source.hidden=false;
+  document.getElementById("sourceMeta").textContent="Imported from: "+lesson.sourceFile+" · "+(lesson.questionCount||40)+" practice questions";
+  document.getElementById("sourceTheory").textContent=lesson.sourceSections.theory;
+  document.getElementById("sourcePractice").textContent=lesson.sourceSections.practice;
+  document.getElementById("sourceAnswers").textContent=lesson.sourceSections.answers;
+  document.getElementById("completeLesson").addEventListener("click",()=>{
+   if(window.OopsTracker)window.OopsTracker.recordStudyDay();
+   document.getElementById("completeFeedback").textContent="Lesson completion recorded. Keep your learning streak going!";
+   document.getElementById("completeLesson").textContent="Completed ✓";
+   document.getElementById("completeLesson").disabled=true;
+  });
+ }
  const theoryBox=document.getElementById("theorySections");
  theoryBox.innerHTML="";
  (lesson.theory||[]).forEach(([heading,body],index)=>{
@@ -188,7 +220,7 @@ document.getElementById("next").addEventListener("click",()=>{
  document.getElementById("next").textContent="Try again";
  document.getElementById("next").onclick=()=>{current=0;correctCount=0;document.getElementById("next").textContent="Next question →";document.getElementById("next").onclick=null;showQuestion();};
 });
-if(lesson)showQuestion();
+if(lesson&&questions.length)showQuestion();
 </script>
 <script src="accessibility.js"></script><script src="settings.js"></script>
 </body></html>
