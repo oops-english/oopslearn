@@ -24,26 +24,92 @@ body.accessible{--page:#000;--surface:#101010;--ink:#fff;--muted:#F0F0F0;--line:
 <nav class="main-nav" aria-label="Main navigation"><a href="index.html" data-en="Home" data-vi="Trang chủ">Home</a><a href="grammar.html" data-en="Grammar" data-vi="Ngữ pháp">Grammar</a><a href="vocabulary.html" data-en="Vocabulary" data-vi="Từ vựng">Vocabulary</a><a href="ielts.html" data-en="IELTS" data-vi="IELTS">IELTS</a><a href="exam-hub.html" data-en="Exam Prep" data-vi="Ôn thi">Ôn thi</a><a href="roadmap.html" data-en="Roadmap" data-vi="Lộ trình">Roadmap</a><a href="profile.html" class="active" aria-current="page" data-en="Profile" data-vi="Hồ sơ">Profile</a></nav>
 </header>
 <main><div class="page-heading"><div class="eyebrow" data-en="YOUR LEARNING SPACE" data-vi="KHÔNG GIAN HỌC TẬP CỦA BẠN">YOUR LEARNING SPACE</div><h1 data-en="My Profile" data-vi="Hồ sơ của tôi">My Profile</h1><p data-en="Manage your personal information and make Oops! feel like your own learning space." data-vi="Quản lý thông tin cá nhân và tùy chỉnh Oops! theo cách học tập của bạn.">Manage your personal information and make Oops! feel like your own learning space.</p></div>
-<div class="profile-layout"><aside class="sidebar-card" aria-label="Profile navigation"><div class="profile-summary"><div class="avatar" id="avatarPreview" aria-label="Profile picture">O</div><h2 id="namePreview">English Learner</h2><p data-en="Oops! learner" data-vi="Thành viên Oops!">Oops! learner</p></div><div class="sidebar-divider"></div><nav><a class="side-link active" href="#personal"><span aria-hidden="true">◉</span><span data-en="Personal information" data-vi="Thông tin cá nhân">Personal information</span></a><a class="side-link" href="#appearance"><span aria-hidden="true">◐</span><span data-en="Appearance" data-vi="Giao diện">Appearance</span></a><a class="side-link" href="#language"><span aria-hidden="true">文</span><span data-en="Language" data-vi="Ngôn ngữ">Language</span></a><a class="side-link" href="#accessibility"><span aria-hidden="true">◎</span><span data-en="Accessibility" data-vi="Tiếp cận">Accessibility</span></a></nav><div class="sidebar-note" data-en="Your preferences are saved in this browser. They are not an online account and will not automatically sync to another device." data-vi="Tùy chọn được lưu trên trình duyệt này. Đây chưa phải tài khoản trực tuyến và sẽ không tự đồng bộ sang thiết bị khác.">Your preferences are saved in this browser. They are not an online account and will not automatically sync to another device.</div></aside>
+<div class="profile-layout"><aside class="sidebar-card" aria-label="Profile navigation"><div class="profile-summary"><div class="avatar" id="avatarPreview" aria-label="Profile picture">O</div><h2 id="namePreview">English Learner</h2><p data-en="Oops! learner" data-vi="Thành viên Oops!">Oops! learner</p></div><div class="sidebar-divider"></div><nav><a class="side-link active" href="#personal"><span aria-hidden="true">◉</span><span data-en="Personal information" data-vi="Thông tin cá nhân">Personal information</span></a><a class="side-link" href="#language"><span aria-hidden="true">文</span><span data-en="Language" data-vi="Ngôn ngữ">Language</span></a><a class="side-link" href="#accessibility"><span aria-hidden="true">◎</span><span data-en="Accessibility" data-vi="Tiếp cận">Accessibility</span></a></nav><div class="sidebar-note" data-en="Your preferences are saved in this browser. They are not an online account and will not automatically sync to another device." data-vi="Tùy chọn được lưu trên trình duyệt này. Đây chưa phải tài khoản trực tuyến và sẽ không tự đồng bộ sang thiết bị khác.">Your preferences are saved in this browser. They are not an online account and will not automatically sync to another device.</div></aside>
 <div class="content">
-<section class="panel" id="personal"><div class="panel-heading"><div><h2 data-en="Personal information" data-vi="Thông tin cá nhân">Personal information</h2><p data-en="Choose how your name and profile picture appear." data-vi="Thiết lập tên hiển thị và ảnh đại diện của bạn.">Choose how your name and profile picture appear.</p></div><span class="section-tag">01 / 04</span></div><div class="field"><label for="displayName" data-en="Display name" data-vi="Tên hiển thị">Display name</label><input id="displayName" type="text" maxlength="40" autocomplete="nickname" placeholder="Enter your name"></div><div class="field"><label for="avatarUpload" data-en="Profile picture" data-vi="Ảnh đại diện">Profile picture</label><input id="avatarUpload" type="file" accept="image/png,image/jpeg,image/webp"><p class="helper" data-en="JPG, PNG or WEBP. Maximum file size: 500 KB." data-vi="Chấp nhận JPG, PNG hoặc WEBP. Dung lượng tối đa: 500 KB.">JPG, PNG or WEBP. Maximum file size: 500 KB.</p></div><div class="button-row"><button class="btn btn-secondary" id="removeAvatar" type="button" data-en="Remove picture" data-vi="Xóa ảnh">Remove picture</button></div></section>
-<section class="panel" id="appearance"><div class="panel-heading"><div><h2 data-en="Appearance" data-vi="Tùy chỉnh giao diện">Appearance</h2><p data-en="Your Oops! theme is consistent across the website." data-vi="Giao diện Oops! được đồng bộ trên toàn bộ website.">Adjust the visual style of your Oops! pages.</p></div><span class="section-tag">02 / 04</span></div><div class="field"><label for="backgroundUpload" data-en="Personal background image" data-vi="Ảnh nền cá nhân">Personal background image</label><input id="backgroundUpload" type="file" accept="image/png,image/jpeg,image/webp"><p class="helper" data-en="Optional. Use a JPG, PNG or WEBP image under 500 KB." data-vi="Không bắt buộc. Chọn ảnh JPG, PNG hoặc WEBP dưới 500 KB.">Optional. Use a JPG, PNG or WEBP image under 500 KB.</p></div><div class="button-row"><button class="btn btn-secondary" id="removeBackground" type="button" data-en="Remove background" data-vi="Gỡ ảnh nền">Remove background</button></div></section>
-<section class="panel" id="language"><div class="panel-heading"><div><h2 data-en="Language preferences" data-vi="Tùy chọn ngôn ngữ">Language preferences</h2><p data-en="Set your preferred interface language." data-vi="Chọn ngôn ngữ hiển thị bạn muốn sử dụng.">Set your preferred interface language.</p></div><span class="section-tag">03 / 04</span></div><div class="field"><label for="language" data-en="Interface language" data-vi="Ngôn ngữ giao diện">Interface language</label><select id="language"><option value="en">English</option><option value="vi">Tiếng Việt</option></select><p class="helper" data-en="This preference is saved across Oops! pages. Translation depends on the language support available on each page." data-vi="Tùy chọn được lưu dùng chung giữa các trang Oops!. Mức độ chuyển ngữ phụ thuộc vào nội dung đã được hỗ trợ trên từng trang.">This preference is saved across Oops! pages. Translation depends on the language support available on each page.</p></div></section>
-<section class="panel" id="accessibility"><div class="panel-heading"><div><h2 data-en="Accessibility" data-vi="Tính năng tiếp cận">Accessibility</h2><p data-en="Choose the display mode that makes learning more comfortable." data-vi="Chọn chế độ hiển thị giúp bạn học tập thuận tiện hơn.">Choose the display mode that makes learning more comfortable.</p></div><span class="section-tag">04 / 04</span></div><div class="setting-row"><div class="setting-copy"><strong data-en="Accessible Mode" data-vi="Chế độ tiếp cận">Accessible Mode</strong><p data-en="Enable high contrast and clearer visual emphasis. Keyboard navigation and screen-reader support remain available." data-vi="Tăng độ tương phản và làm rõ các thành phần giao diện. Hỗ trợ điều hướng bằng bàn phím và trình đọc màn hình.">Enable high contrast and clearer visual emphasis. Keyboard navigation and screen-reader support remain available.</p></div><button class="switch" id="accessibilityToggle" type="button" role="switch" aria-checked="false" aria-label="Toggle Accessible Mode"></button></div></section>
+<section class="panel" id="personal"><div class="panel-heading"><div><h2 data-en="Personal information" data-vi="Thông tin cá nhân">Personal information</h2><p data-en="Choose how your name and profile picture appear." data-vi="Thiết lập tên hiển thị và ảnh đại diện của bạn.">Choose how your name and profile picture appear.</p></div><span class="section-tag">01 / 03</span></div><div class="field"><label for="displayName" data-en="Display name" data-vi="Tên hiển thị">Display name</label><input id="displayName" type="text" maxlength="40" autocomplete="nickname" placeholder="Enter your name"></div><div class="field"><label for="avatarUpload" data-en="Profile picture" data-vi="Ảnh đại diện">Profile picture</label><input id="avatarUpload" type="file" accept="image/png,image/jpeg,image/webp"><p class="helper" data-en="JPG, PNG or WEBP. Maximum file size: 500 KB." data-vi="Chấp nhận JPG, PNG hoặc WEBP. Dung lượng tối đa: 500 KB.">JPG, PNG or WEBP. Maximum file size: 500 KB.</p></div><div class="button-row"><button class="btn btn-secondary" id="removeAvatar" type="button" data-en="Remove picture" data-vi="Xóa ảnh">Remove picture</button></div></section>
+<section class="panel" id="language"><div class="panel-heading"><div><h2 data-en="Language preferences" data-vi="Tùy chọn ngôn ngữ">Language preferences</h2><p data-en="Set your preferred interface language." data-vi="Chọn ngôn ngữ hiển thị bạn muốn sử dụng.">Set your preferred interface language.</p></div><span class="section-tag">02 / 03</span></div><div class="field"><label for="languageSelect" data-en="Interface language" data-vi="Ngôn ngữ giao diện">Interface language</label><select id="languageSelect"><option value="en">English</option><option value="vi">Tiếng Việt</option></select><p class="helper" data-en="This preference is saved across Oops! pages. Translation depends on the language support available on each page." data-vi="Tùy chọn được lưu dùng chung giữa các trang Oops!. Mức độ chuyển ngữ phụ thuộc vào nội dung đã được hỗ trợ trên từng trang.">This preference is saved across Oops! pages. Translation depends on the language support available on each page.</p></div></section>
+<section class="panel" id="accessibility"><div class="panel-heading"><div><h2 data-en="Accessibility" data-vi="Tính năng tiếp cận">Accessibility</h2><p data-en="Choose the display mode that makes learning more comfortable." data-vi="Chọn chế độ hiển thị giúp bạn học tập thuận tiện hơn.">Choose the display mode that makes learning more comfortable.</p></div><span class="section-tag">03 / 03</span></div><div class="setting-row"><div class="setting-copy"><strong data-en="Accessible Mode" data-vi="Chế độ tiếp cận">Accessible Mode</strong><p data-en="Enable high contrast and clearer visual emphasis. Keyboard navigation and screen-reader support remain available." data-vi="Tăng độ tương phản và làm rõ các thành phần giao diện. Hỗ trợ điều hướng bằng bàn phím và trình đọc màn hình.">Enable high contrast and clearer visual emphasis. Keyboard navigation and screen-reader support remain available.</p></div><button class="switch" id="accessibilityToggle" type="button" role="switch" aria-checked="false" aria-label="Toggle Accessible Mode"></button></div></section>
 <div><div class="save-bar"><div><strong data-en="All set?" data-vi="Đã hoàn tất?">All set?</strong><p data-en="Save your changes to apply your preferences." data-vi="Lưu thay đổi để áp dụng các tùy chọn của bạn.">Save your changes to apply your preferences.</p></div><button class="btn" id="saveSettings" type="button" data-en="Save changes" data-vi="Lưu thay đổi">Save changes</button></div><p id="saveMessage" role="status" aria-live="polite"></p></div>
 </div></div></main><footer>Oops! — Make mistakes. Make progress.</footer>
 <script src="accessibility.js"></script><script src="settings.js"></script>
 <script>
-(()=>{'use strict';const PROFILE_KEY='oopsProfileSettings',APPEARANCE_KEY='oopsAppearance',$=id=>document.getElementById(id);const el={name:$('displayName'),namePreview:$('namePreview'),avatar:$('avatarPreview'),avatarUpload:$('avatarUpload'),backgroundUpload:$('backgroundUpload'),language:$('language'),message:$('saveMessage'),access:$('accessibilityToggle')};let avatarData='',backgroundData='';
-function get(key,fallback=null){try{const v=localStorage.getItem(key);return v===null?fallback:v}catch{return fallback}}function json(key){try{return JSON.parse(localStorage.getItem(key)||'{}')}catch{return {}}}
+(()=>{'use strict';
+const PROFILE_KEY='oopsProfileSettings';
+const $=id=>document.getElementById(id);
+const el={name:$('displayName'),namePreview:$('namePreview'),avatar:$('avatarPreview'),avatarUpload:$('avatarUpload'),language:$('languageSelect'),message:$('saveMessage'),access:$('accessibilityToggle')};
+let avatarData='';
 
-function applyAppearance(){if(backgroundData){document.body.style.backgroundImage=`linear-gradient(rgba(247,246,239,.88),rgba(247,246,239,.88)),url("${backgroundData}")`;document.body.style.backgroundSize="cover";document.body.style.backgroundPosition="center";document.body.style.backgroundAttachment="fixed"}else document.body.style.backgroundImage="none"}
-function renderAvatar(){el.avatar.replaceChildren();if(avatarData){const img=document.createElement('img');img.src=avatarData;img.alt='Profile picture';el.avatar.append(img)}else el.avatar.textContent=el.name.value.trim().charAt(0).toUpperCase()||'O'}function updateName(){el.namePreview.textContent=el.name.value.trim()||'English Learner';renderAvatar()}
-function readImage(file,callback){if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)){el.message.textContent='Please choose a JPG, PNG or WEBP image.';return}if(file.size>500*1024){el.message.textContent='Please choose an image smaller than 500 KB.';return}const reader=new FileReader();reader.onload=()=>{callback(String(reader.result));applyAppearance();renderAvatar()};reader.onerror=()=>{el.message.textContent='The image could not be read. Please try another file.'};reader.readAsDataURL(file)}
-function accessible(){if(window.OopsAccessibility&&typeof window.OopsAccessibility.loadMode==='function'){try{return Boolean(window.OopsAccessibility.loadMode())}catch{}}return get('oopsAccessibleMode','false')==='true'}function updateAccess(){const on=accessible();el.access.setAttribute('aria-checked',String(on));el.access.setAttribute('aria-label',on?'Turn Accessible Mode off':'Turn Accessible Mode on')}
-function setAccess(on){try{if(window.OopsAccessibility&&typeof window.OopsAccessibility.toggleMode==='function'){if(accessible()!==on)window.OopsAccessibility.toggleMode()}else{document.body.classList.toggle('accessible',on);localStorage.setItem('oopsAccessibleMode',String(on))}}catch{document.body.classList.toggle('accessible',on);try{localStorage.setItem('oopsAccessibleMode',String(on))}catch{}}document.body.classList.toggle('accessible',on);try{localStorage.setItem('oopsAccessibleMode',String(on))}catch{}updateAccess()}
-function load(){const p=json(PROFILE_KEY),a=json(APPEARANCE_KEY);el.name.value=p.name||get('oopsDisplayName',get('oopsProfileName',''));el.language.value=p.language||get('oopsLanguage','en');avatarData=p.avatar||'';backgroundData=a.background||'';updateName();applyAppearance();updateAccess()}
-function save(){const name=el.name.value.trim(),profile={name,language:el.language.value,avatar:avatarData},appearance={background:backgroundData};try{localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));localStorage.setItem(APPEARANCE_KEY,JSON.stringify(appearance));localStorage.setItem('oopsProfileName',name);localStorage.setItem('oopsDisplayName',name);localStorage.setItem('oopsLanguage',el.language.value);updateName();el.message.textContent='Your changes have been saved.'}catch{el.message.textContent='Could not save all changes. Try smaller images or remove the background image.'}}
-el.avatarUpload.addEventListener('change',()=>readImage(el.avatarUpload.files[0],v=>avatarData=v));el.backgroundUpload.addEventListener('change',()=>readImage(el.backgroundUpload.files[0],v=>backgroundData=v));el.name.addEventListener('input',updateName);$('removeAvatar').addEventListener('click',()=>{avatarData='';el.avatarUpload.value='';renderAvatar();el.message.textContent='Picture removed. Save changes to keep this update.'});$('removeBackground').addEventListener('click',()=>{backgroundData='';el.backgroundUpload.value='';applyAppearance();el.message.textContent='Background removed. Save changes to keep this update.'});$('saveSettings').addEventListener('click',save);el.access.addEventListener('click',()=>setAccess(!accessible()));
-window.addEventListener('storage',e=>{if(e.key==='oopsAccessibleMode')updateAccess()});load();})();
-</script></body></html>
+function json(key){try{return JSON.parse(localStorage.getItem(key)||'{}')}catch{return {}}}
+
+function updatePreview(){
+  const n=(el.name.value||'').trim()||'English Learner';
+  el.namePreview.textContent=n;
+  if(avatarData){el.avatar.innerHTML=`<img src="${avatarData}" alt="${n}">`;}
+  else{el.avatar.textContent=n.charAt(0).toUpperCase()||'O';}
+}
+
+function applyLang(lang){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-'+lang+']').forEach(node=>{
+    node.textContent=node.getAttribute('data-'+lang);
+  });
+}
+
+function load(){
+  const saved=json(PROFILE_KEY);
+  if(saved.name) el.name.value=saved.name;
+  if(saved.avatar) avatarData=saved.avatar;
+  const lang=saved.language||localStorage.getItem('oopsLang')||'en';
+  el.language.value=lang;
+  applyLang(lang);
+  updatePreview();
+}
+
+el.name.addEventListener('input',updatePreview);
+
+el.avatarUpload.addEventListener('change',e=>{
+  const file=e.target.files&&e.target.files;
+  if(!file)return;
+  if(file.size>500*1024){el.message.textContent='File quá lớn (tối đa 500 KB).';return;}
+  const r=new FileReader();
+  r.onload=()=>{avatarData=r.result;updatePreview();};
+  r.readAsDataURL(file);
+});
+
+$('removeAvatar').addEventListener('click',()=>{
+  avatarData='';el.avatarUpload.value='';updatePreview();
+});
+
+el.access.addEventListener('click',()=>{
+  if(window.OopsAccessibility) window.OopsAccessibility.toggleMode();
+});
+
+$('saveSettings').addEventListener('click',()=>{
+  const current=json(PROFILE_KEY);
+  delete current.background;
+  delete current.primaryColor;
+  const updated=Object.assign({},current,{
+    name:(el.name.value||'').trim(),
+    avatar:avatarData,
+    language:el.language.value
+  });
+  localStorage.setItem(PROFILE_KEY,JSON.stringify(updated));
+  localStorage.setItem('oopsLang',el.language.value);
+  document.body.style.backgroundImage='';
+  applyLang(el.language.value);
+  el.message.textContent=el.language.value==='vi'?'Đã lưu thay đổi!':'Changes saved!';
+  setTimeout(()=>{el.message.textContent='';},3000);
+});
+
+document.querySelectorAll('.side-link').forEach(link=>{
+  link.addEventListener('click',()=>{
+    document.querySelectorAll('.side-link').forEach(l=>l.classList.remove('active'));
+    link.classList.add('active');
+  });
+});
+
+load();
+})();
+</script>
+</body>
+</html>
