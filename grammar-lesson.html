@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Grammar Lesson | Oops!</title>
@@ -86,6 +86,21 @@ body.accessible .theory-section p{color:#fff!important}
 body.accessible .source-panel{background:#111;border:2px solid #ffeb3b}
 body.accessible .source-panel summary{color:#ffeb3b}
 body.accessible .source-panel pre{color:#fff}
+
+/* Ensure hidden sections stay hidden even when component styles set display. */
+[hidden]{display:none!important}
+.source-panel{background:#f4f8f4!important;border:1px solid #cbdad1!important}
+.source-panel summary{color:#073d3b!important;font-size:17px}
+.source-panel pre{color:#183b38!important;background:#f4f8f4!important}
+#sourceMeta{color:#49645e!important}
+#formula{background:#eaf3ee!important;color:#073d3b!important;border:1px solid #cbdad1!important;font-weight:600}
+#example{color:#183b38!important}
+#mistake{color:#5b3b12!important}
+#explanation{color:#183b38!important;line-height:1.8}
+body.accessible .source-panel{background:#111!important;border:2px solid #ffeb3b!important}
+body.accessible .source-panel summary{color:#ffeb3b!important}
+body.accessible .source-panel pre{background:#111!important;color:#fff!important}
+body.accessible #sourceMeta{color:#fff!important}
 </style>
 
   <link rel="stylesheet" href="theme-fix.css?v=20261129">
@@ -93,40 +108,40 @@ body.accessible .source-panel pre{color:#fff}
 <body data-oops-study-page="true">
 <header>
 <a class="logo" href="index.html">Oops!</a>
-<a class="back-home" href="grammar.html">← Back to Grammar</a>
-<button class="secondary mode-button" id="modeBtn" type="button" aria-pressed="false">Accessible Mode</button>
+<a class="back-home" href="grammar.html">← Quay lại Ngữ pháp</a>
+<button class="secondary mode-button" id="modeBtn" type="button" aria-pressed="false">Chế độ tiếp cận</button>
 </header>
 <main>
 <a class="back-link" href="grammar.html">← All grammar lessons</a>
 <section class="hero">
 <h1 id="lessonTitle">Grammar Lesson</h1>
 <p id="lessonMeta"></p>
-<strong>Learn the rule, understand the example and avoid common mistakes.</strong>
+<strong>Nắm vững quy tắc, hiểu ví dụ và tránh những lỗi thường gặp.</strong>
 </section>
 <section class="content-card" aria-labelledby="overviewTitle">
-<h2 id="overviewTitle">Lesson overview</h2>
-<h3>Grammar formula</h3>
+<h2 id="overviewTitle">Tổng quan bài học</h2>
+<h3>Công thức ngữ pháp</h3>
 <div class="formula" id="formula"></div>
-<h3>Example</h3>
+<h3>Ví dụ</h3>
 <div class="example-box" id="example"></div>
-<h3>Common mistake</h3>
+<h3>Lỗi thường gặp</h3>
 <div class="mistake-box" id="mistake"></div>
-<h3>Explanation</h3>
+<h3>Giải thích</h3>
 <p id="explanation"></p>
 <div id="theorySections" class="theory-sections"></div>
 </section>
 <section class="content-card" id="sourceMaterial" hidden aria-labelledby="sourceTitle">
-<h2 id="sourceTitle">Study material</h2>
+<h2 id="sourceTitle">Nội dung bài học</h2>
 <p class="muted" id="sourceMeta"></p>
-<details class="source-panel" open><summary>1. Theory</summary><pre id="sourceTheory"></pre></details>
-<details class="source-panel" open><summary>2. Practice exercises</summary><pre id="sourcePractice"></pre></details>
-<details class="source-panel"><summary>3. Answer key and explanations</summary><pre id="sourceAnswers"></pre></details>
-<button class="primary" id="completeLesson" type="button">Mark lesson complete</button>
+<details class="source-panel" open><summary>1. Lý thuyết và giải thích</summary><pre id="sourceTheory"></pre></details>
+<details class="source-panel" open><summary>2. Bài tập thực hành</summary><pre id="sourcePractice"></pre></details>
+<details class="source-panel"><summary>3. Đáp án và giải thích chi tiết</summary><pre id="sourceAnswers"></pre></details>
+<button class="primary" id="completeLesson" type="button">Đánh dấu hoàn thành bài học</button>
 <p class="muted" id="completeFeedback" aria-live="polite"></p>
 </section>
 <section class="quiz">
-<h2>Grammar Challenge</h2>
-<p>Answer the questions to practise grammar.</p>
+<h2>Luyện tập ngữ pháp</h2>
+<p>Hoàn thành các câu hỏi để củng cố kiến thức ngữ pháp.</p>
 <p class="muted" id="quizProgress" aria-live="polite">Questions are selected for this lesson and move from easier to more challenging.</p>
 <p class="muted" id="quizScore">Score: 0</p>
 <h3 id="question"></h3>
@@ -147,7 +162,7 @@ let correctCount = 0;
 if(lesson){
  document.title=lesson.title+" | Grammar | Oops!";
  document.getElementById("lessonTitle").textContent=lesson.title;
- document.getElementById("lessonMeta").textContent=lesson.level+" · "+lesson.topic+" · "+(lesson.questionCount||40)+" questions";
+ document.getElementById("lessonMeta").textContent="Trình độ "+lesson.level+" · "+lesson.topic+" · "+(lesson.questionCount||40)+" câu hỏi";
  document.getElementById("formula").textContent=lesson.formula;
  document.getElementById("example").textContent=lesson.ex;
  document.getElementById("mistake").textContent=lesson.mistake;
@@ -156,13 +171,13 @@ if(lesson){
   document.querySelector(".content-card").hidden=true;
   document.querySelector(".quiz").hidden=true;
   const source=document.getElementById("sourceMaterial");source.hidden=false;
-  document.getElementById("sourceMeta").textContent="Imported from: "+lesson.sourceFile+" · "+(lesson.questionCount||40)+" practice questions";
+  document.getElementById("sourceMeta").textContent="Tài liệu học tập đã được biên soạn từ giáo trình bạn cung cấp · "+(lesson.questionCount||40)+" câu bài tập";
   document.getElementById("sourceTheory").textContent=lesson.sourceSections.theory;
   document.getElementById("sourcePractice").textContent=lesson.sourceSections.practice;
   document.getElementById("sourceAnswers").textContent=lesson.sourceSections.answers;
   document.getElementById("completeLesson").addEventListener("click",()=>{
    if(window.OopsTracker)window.OopsTracker.recordStudyDay();
-   document.getElementById("completeFeedback").textContent="Lesson completion recorded. Keep your learning streak going!";
+   document.getElementById("completeFeedback").textContent="Đã ghi nhận hoàn thành bài học. Tiếp tục duy trì chuỗi ngày học nhé!";
    document.getElementById("completeLesson").textContent="Completed ✓";
    document.getElementById("completeLesson").disabled=true;
   });
@@ -187,8 +202,8 @@ function showQuestion(){
  document.getElementById("feedback").textContent="";
  const q=questions[current];
  document.getElementById("question").textContent=(current+1)+". "+q[0];
- document.getElementById("quizProgress").textContent="Question "+(current+1)+" of "+questions.length+" · Choose the best answer.";
- document.getElementById("quizScore").textContent="Score: "+correctCount+" / "+questions.length;
+ document.getElementById("quizProgress").textContent="Câu "+(current+1)+" / "+questions.length+" · Hãy chọn đáp án phù hợp nhất.";
+ document.getElementById("quizScore").textContent="Số câu đúng: "+correctCount+" / "+questions.length;
  const box=document.getElementById("options");box.innerHTML="";
  q[1].forEach((option,index)=>{
   const button=document.createElement("button");button.type="button";button.className="option";
@@ -198,9 +213,9 @@ function showQuestion(){
    if(window.OopsTracker)window.OopsTracker.recordStudyDay();
    if(index===q[2]){
     correctCount++;
-    document.getElementById("feedback").textContent="Correct! "+q[3];
+    document.getElementById("feedback").textContent="Chính xác! "+q[3];
    }else{
-    document.getElementById("feedback").textContent="Not quite. Correct answer: "+q[1][q[2]]+". "+q[3];
+    document.getElementById("feedback").textContent="Chưa chính xác. Đáp án đúng là: "+q[1][q[2]]+". "+q[3];
     if(window.OopsTracker)window.OopsTracker.recordMistake(lesson.id+"-q"+(current+1),"Grammar",q[0],option,q[1][q[2]]);
    }
    document.getElementById("quizScore").textContent="Score: "+correctCount+" / "+questions.length;
@@ -210,15 +225,15 @@ function showQuestion(){
 }
 document.getElementById("next").addEventListener("click",()=>{
  if(!lesson||!questions.length)return;
- if(!answered){document.getElementById("feedback").textContent="Choose an answer before moving to the next question.";return;}
+ if(!answered){document.getElementById("feedback").textContent="Bạn hãy chọn đáp án trước khi chuyển sang câu tiếp theo.";return;}
  if(current<questions.length-1){current++;showQuestion();return;}
  if(window.OopsTracker)window.OopsTracker.recordQuizResult(correctCount,questions.length,"Grammar · "+lesson.title);
- document.getElementById("question").textContent="Lesson practice completed";
+ document.getElementById("question").textContent="Bạn đã hoàn thành phần luyện tập!";
  document.getElementById("options").innerHTML="";
  document.getElementById("feedback").textContent="Your result: "+correctCount+" / "+questions.length+". Review the explanations, then try again to improve your score.";
  document.getElementById("quizProgress").textContent="Completed · "+questions.length+" questions";
  document.getElementById("next").textContent="Try again";
- document.getElementById("next").onclick=()=>{current=0;correctCount=0;document.getElementById("next").textContent="Next question →";document.getElementById("next").onclick=null;showQuestion();};
+ document.getElementById("next").onclick=()=>{current=0;correctCount=0;document.getElementById("next").textContent="Câu tiếp theo →";document.getElementById("next").onclick=null;showQuestion();};
 });
 if(lesson&&questions.length)showQuestion();
 </script>
