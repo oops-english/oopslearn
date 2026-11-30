@@ -84,6 +84,14 @@ footer{text-align:center;padding:30px;color:var(--muted)}
     gap: 8px;
   }
 }
+
+.answer-review{margin:22px 0;padding:20px;background:#f4f8f4;border:1px solid #cbdad1;border-radius:16px}
+.answer-review h3{color:#073d3b;margin-bottom:12px}
+.answer-review-item{padding:14px 0;border-bottom:1px solid #d5e1d9;line-height:1.65}
+.answer-review-item:last-child{border-bottom:0}
+.answer-review-item strong{color:#073d3b}
+.answer-review-item p{margin:5px 0;color:#294b45}
+
 </style>
 
   <link rel="stylesheet" href="theme-fix.css?v=20261129-font-accessibility">
@@ -168,6 +176,7 @@ body.accessible #result .plan-item input{outline:2px solid #ffeb3b}
   <div class="score-tile"><strong id="scoreResult">--</strong><span>Correct answers</span></div>
   <div><p class="card-label">Your estimated CEFR level</p><h1 id="levelResult"></h1><p id="description"></p></div>
 </div>
+<section class="answer-review" aria-labelledby="answerReviewTitle"><h3 id="answerReviewTitle">Xem lại câu trả lời và giải thích</h3><div id="answerReviewList"></div></section>
 <h3 class="roadmap-intro">Your suggested learning roadmap</h3>
 <p id="roadmapSummary" style="color:var(--muted)">A learning path based on your current result.</p>
 <div class="levels" id="roadmap"></div>
@@ -240,6 +249,38 @@ function showResult(){
  document.getElementById("levelResult").textContent=level;
  document.getElementById("description").textContent=
  "Bạn trả lời đúng "+score+"/"+questions.length+" câu. Đây là mức đánh giá ban đầu dựa trên bài kiểm tra ngắn, không phải kết quả phân loại chính thức.";
+
+ const reviewReasons = [
+  "Chủ ngữ She là ngôi thứ ba số ít nên động từ ở thì hiện tại đơn phải thêm -s/-es: goes.",
+  "Buy là động từ bất quy tắc; dạng quá khứ là bought, không phải buyed.",
+  "Since đi với mốc thời gian bắt đầu (2020); for đi với khoảng thời gian.",
+  "Câu điều kiện loại 2 dùng If + quá khứ đơn, would + động từ nguyên mẫu để nói về tình huống giả định ở hiện tại.",
+  "Who thay thế cho danh từ chỉ người và làm chủ ngữ trong mệnh đề quan hệ.",
+  "Câu bị động ở quá khứ đơn có cấu trúc was/were + quá khứ phân từ; The report là chủ ngữ số ít.",
+  "Significant có nghĩa là đáng kể/quan trọng; từ gần nghĩa nhất là considerable.",
+  "Đảo ngữ với Hardly: Hardly had + chủ ngữ + quá khứ phân từ when + mệnh đề quá khứ đơn.",
+  "Sau be worth, động từ theo sau ở dạng V-ing: worth considering.",
+  "Despite + danh từ/cụm danh từ; không dùng despite of. Có thể dùng in spite of + danh từ.",
+  "Sau be, cần tính từ để mô tả findings; consistent là tính từ, consistency là danh từ.",
+  "Sau recommend that, trong cấu trúc giả định trang trọng, động từ dùng dạng nguyên mẫu không to: be revised."
+ ];
+ const reviewList = document.getElementById("answerReviewList");
+ reviewList.innerHTML = "";
+ questions.forEach((q,i) => {
+  const item = document.createElement("article");
+  item.className = "answer-review-item";
+  const heading = document.createElement("strong");
+  heading.textContent = "Câu " + (i+1) + " · " + (answers[i] === q.a ? "Chính xác" : "Chưa chính xác");
+  const your = document.createElement("p");
+  your.textContent = "Bạn chọn: " + (answers[i] === null ? "Chưa trả lời" : q.options[answers[i]]);
+  const correct = document.createElement("p");
+  correct.textContent = "Đáp án đúng: " + q.options[q.a];
+  const why = document.createElement("p");
+  why.textContent = "Giải thích: " + reviewReasons[i];
+  item.append(heading,your,correct,why);
+  reviewList.append(item);
+ });
+
  const index=levels.indexOf(level);
  const scoreResult=document.getElementById("scoreResult");
  scoreResult.textContent=score+" / "+questions.length;
