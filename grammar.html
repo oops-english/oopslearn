@@ -92,7 +92,7 @@ body.large-text{font-size:120%}
 <section class="grammar-browser" aria-labelledby="exploreTitle">
   <div class="browser-heading">
     <h2 id="exploreTitle">Explore Grammar</h2>
-    <p>Choose an English level, then select a topic to explore its lessons.</p>
+    <p>Choose a level, study a structured lesson, then practise with questions from easier to more challenging.</p>
   </div>
   <h3 class="browser-step">1. Choose your English level</h3>
   <div class="grammar-levels" id="grammarLevels" role="group" aria-label="Choose English level">
@@ -120,8 +120,9 @@ body.large-text{font-size:120%}
 </main>
 <footer>Oops! — Make mistakes. Make progress.</footer>
 <script src="tracker.js"></script>
+<script src="grammar-data.js"></script>
 <script>
-const data = [{"id": "a1-present-simple", "level": "A1", "topic": "Tenses", "title": "Present Simple", "formula": "S + V(s/es)", "ex": "She goes to school every day.", "mistake": "She go to school every day.", "note": "Use the third-person singular form with he, she and it."}, {"id": "a1-present-continuous", "level": "A1", "topic": "Tenses", "title": "Present Continuous", "formula": "S + am/is/are + V-ing", "ex": "They are studying English now.", "mistake": "They studying English now.", "note": "Do not forget the correct form of the verb to be."}, {"id": "a1-articles-a-an", "level": "A1", "topic": "Nouns", "title": "Articles: A / An", "formula": "a + consonant sound | an + vowel sound", "ex": "I have an apple and a book.", "mistake": "She is an teacher.", "note": "Choose articles according to pronunciation, not simply spelling."}, {"id": "a2-past-simple", "level": "A2", "topic": "Tenses", "title": "Past Simple", "formula": "S + V2/ed", "ex": "We visited London last year.", "mistake": "We visit London yesterday.", "note": "Use the past form for completed actions in the past."}, {"id": "a2-countable-uncountable", "level": "A2", "topic": "Nouns", "title": "Countable and Uncountable Nouns", "formula": "many + countable | much + uncountable", "ex": "How much water do you need?", "mistake": "How many water do you need?", "note": "Water is uncountable in this context."}, {"id": "b1-present-perfect", "level": "B1", "topic": "Tenses", "title": "Present Perfect", "formula": "S + have/has + V3", "ex": "I have lived here for five years.", "mistake": "I live here since five years.", "note": "Use for and since correctly with the present perfect."}, {"id": "b1-relative-clauses", "level": "B1", "topic": "Clauses", "title": "Relative Clauses", "formula": "who / which / that / whose", "ex": "The girl who won the prize is my friend.", "mistake": "The girl which won the prize...", "note": "Use who for people and which for things."}, {"id": "b2-conditional-sentences", "level": "B2", "topic": "Clauses", "title": "Conditional Sentences", "formula": "If + past simple, would + V", "ex": "If I had more time, I would travel.", "mistake": "If I will have time, I would travel.", "note": "Do not normally use will in the if-clause of this conditional."}, {"id": "c1-inversion", "level": "C1", "topic": "Advanced", "title": "Inversion", "formula": "Negative adverbial + auxiliary + subject + verb", "ex": "Rarely have I seen such dedication.", "mistake": "Rarely I have seen such dedication.", "note": "Inversion is required after certain negative adverbials."}, {"id": "c2-cleft-sentences", "level": "C2", "topic": "Advanced", "title": "Cleft Sentences", "formula": "It is/was + focus + that/who...", "ex": "It was her determination that impressed us.", "mistake": "It her determination was that impressed us.", "note": "Use the cleft structure to emphasize a particular part of a sentence."}];
+const data = window.OOPS_GRAMMAR_DATA || [];
 let selectedGrammarLevel = "all";
 let selectedGrammarTopic = "all";
 
@@ -184,7 +185,7 @@ function renderLessons(){
     title.textContent=item.title;
     const desc=document.createElement("p");
     desc.className="lesson-desc";
-    desc.textContent="Explore the lesson and practise what you learn.";
+    desc.textContent=(item.theory ? item.theory.length+" theory sections · "+item.questions.length+" practice questions" : "Explore the lesson and practise what you learn.");
     const link=document.createElement("a");
     link.className="lesson-link";
     link.href="grammar-lesson.html?id="+encodeURIComponent(item.id);
