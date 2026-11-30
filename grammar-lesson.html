@@ -247,11 +247,25 @@ if(lesson){
    else if(/(?:Mức độ\s+Khó|Cấp độ\s+3\s*[:–-]\s*Khó|Phần\s+C\s*[:–-]\s*Mức độ Khó|Cấp độ\s+3\s*[:–-])/i.test(line)){active="hard";hasLabels=true;}
    practiceGroups[active]+=(practiceGroups[active]?"\n":"")+line;
   }
+  if(!hasLabels){
+   const numbered=practiceRaw.split(/\r?\n/);
+   const maxQuestion=numbered.reduce((m,line)=>{const hit=line.match(/^\s*(\d{1,2})[.)]\s*/);return hit?Math.max(m,Number(hit[1])):m;},0);
+   if(maxQuestion>=3){
+    const first=Math.ceil(maxQuestion/3),second=Math.ceil(maxQuestion*2/3);
+    let active="easy";
+    for(const line of numbered){
+     const hit=line.match(/^\s*(\d{1,2})[.)]\s*/);
+     if(hit){const n=Number(hit[1]);active=n<=first?"easy":n<=second?"medium":"hard";}
+     practiceGroups[active]+=(practiceGroups[active]?"\n":"")+line;
+    }
+    hasLabels=true;
+   }
+  }
   const practiceTarget=document.getElementById("sourcePractice");
   function showPractice(level){
    document.querySelectorAll(".practice-tab").forEach(b=>b.classList.toggle("active",b.dataset.practiceLevel===level));
    let content=practiceGroups[level];
-   if(!content.trim())content=hasLabels?"Tài liệu gốc không có phần riêng cho mức độ này. Hãy hoàn thành các mức độ đã được cung cấp.":practiceRaw;
+   if(!content.trim())content="Tài liệu gốc không có câu hỏi riêng ở mức độ này.";
    renderStudyText(content,practiceTarget);
   }
   document.querySelectorAll(".practice-tab").forEach(b=>b.addEventListener("click",()=>showPractice(b.dataset.practiceLevel)));
