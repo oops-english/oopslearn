@@ -185,7 +185,7 @@ function renderLessons(){
     title.textContent=item.title;
     const desc=document.createElement("p");
     desc.className="lesson-desc";
-    desc.textContent=(item.theory ? item.theory.length+" theory sections · "+item.questions.length+" practice questions" : "Explore the lesson and practise what you learn.");
+    desc.textContent=(item.questionCount||40)+" graded practice questions · Full theory · Answer explanations";
     const link=document.createElement("a");
     link.className="lesson-link";
     link.href="grammar-lesson.html?id="+encodeURIComponent(item.id);
