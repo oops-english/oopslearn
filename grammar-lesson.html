@@ -164,13 +164,21 @@ function showQuestion(){
   button.addEventListener("click",()=>{
    if(answered)return;answered=true;
    if(window.OopsTracker)window.OopsTracker.recordStudyDay();
-   document.getElementById("feedback").textContent=(index===q.answer?"Correct! ":"Not quite. ")+q.explain;
+   if(index===q[2]){
+    correctCount++;
+    document.getElementById("feedback").textContent="Correct! "+q[3];
+   }else{
+    document.getElementById("feedback").textContent="Not quite. Correct answer: "+q[1][q[2]]+". "+q[3];
+    if(window.OopsTracker)window.OopsTracker.recordMistake(lesson.id+"-q"+(current+1),"Grammar",q[0],option,q[1][q[2]]);
+   }
+   document.getElementById("quizScore").textContent="Score: "+correctCount+" / "+questions.length;
   });
   box.append(button);
  });
 }
 document.getElementById("next").addEventListener("click",()=>{
  if(!lesson||!questions.length)return;
+ if(!answered){document.getElementById("feedback").textContent="Choose an answer before moving to the next question.";return;}
  if(current<questions.length-1){current++;showQuestion();return;}
  if(window.OopsTracker)window.OopsTracker.recordQuizResult(correctCount,questions.length,"Grammar · "+lesson.title);
  document.getElementById("question").textContent="Lesson practice completed";
