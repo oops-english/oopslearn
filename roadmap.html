@@ -239,22 +239,22 @@ function showResult(){
  const level=percent<.25?"A1":percent<.42?"A2":percent<.59?"B1":percent<.75?"B2":percent<.92?"C1":"C2";
  document.getElementById("levelResult").textContent=level;
  document.getElementById("description").textContent=
- "You answered "+score+" out of "+questions.length+" questions correctly. This is an initial estimate based on this short sample test.";
+ "Bạn trả lời đúng "+score+"/"+questions.length+" câu. Đây là mức đánh giá ban đầu dựa trên bài kiểm tra ngắn, không phải kết quả phân loại chính thức.";
  const index=levels.indexOf(level);
  const scoreResult=document.getElementById("scoreResult");
  scoreResult.textContent=score+" / "+questions.length;
  const roadmap=document.getElementById("roadmap");
  roadmap.innerHTML="";
  const levelDetails={
-  A1:{focus:"Build basic sentences, everyday vocabulary, be-verbs, pronouns and present simple.",next:"Move towards A2 by describing routines, people and familiar situations.",review:"Start with the foundations: basic word order, be-verbs and essential everyday words."},
-  A2:{focus:"Strengthen past and future forms, comparatives, countable nouns and everyday communication.",next:"Move towards B1 by connecting ideas, narrating experiences and understanding longer texts.",review:"Review A1 foundations such as basic sentence structure, pronouns and present simple."},
-  B1:{focus:"Develop tense control, conditionals, relative clauses, collocations and reading/listening for detail.",next:"Move towards B2 by explaining opinions, supporting arguments and understanding more complex texts.",review:"Revisit A2 grammar and vocabulary where errors still appear."},
-  B2:{focus:"Improve complex sentence control, precise vocabulary, argument structure and inference skills.",next:"Move towards C1 with nuanced expression, academic vocabulary and critical reading/listening.",review:"Review B1 structures and practise using them accurately in longer responses."},
-  C1:{focus:"Refine advanced grammar, register, collocations, cohesion and nuanced comprehension.",next:"Move towards C2 by developing precision, flexibility and understanding of subtle meaning.",review:"Review B2 accuracy and identify recurring gaps in advanced language use."},
-  C2:{focus:"Maintain precision, flexibility, register awareness and sophisticated comprehension across contexts.",next:"Continue refining language for academic, professional and specialised communication.",review:"Review C1-level nuance and polish any remaining weaknesses."}
+  A1:{focus:"Xây dựng câu cơ bản; củng cố từ vựng giao tiếp hằng ngày, động từ to be, đại từ và thì hiện tại đơn.",next:"Hướng tới A2 bằng cách luyện mô tả thói quen, con người và những tình huống quen thuộc.",review:"Ôn lại nền tảng: trật tự từ trong câu, động từ to be và những từ vựng thiết yếu."},
+  A2:{focus:"Củng cố các thì quá khứ, tương lai, cấu trúc so sánh, danh từ đếm được và giao tiếp thường ngày.",next:"Hướng tới B1 bằng cách liên kết ý, kể lại trải nghiệm và đọc hiểu văn bản dài hơn.",review:"Ôn lại kiến thức A1 như cấu trúc câu cơ bản, đại từ và thì hiện tại đơn."},
+  B1:{focus:"Phát triển khả năng sử dụng các thì, câu điều kiện, mệnh đề quan hệ, cụm từ cố định và kỹ năng đọc/nghe tìm chi tiết.",next:"Hướng tới B2 bằng cách trình bày quan điểm, bảo vệ lập luận và hiểu các văn bản phức tạp hơn.",review:"Ôn lại ngữ pháp và từ vựng A2 ở những nội dung bạn vẫn thường mắc lỗi."},
+  B2:{focus:"Nâng cao khả năng sử dụng câu phức, lựa chọn từ chính xác, xây dựng lập luận và suy luận thông tin.",next:"Hướng tới C1 với cách diễn đạt tinh tế, từ vựng học thuật và kỹ năng đọc/nghe phản biện.",review:"Ôn lại cấu trúc B1 và luyện sử dụng chính xác trong những câu trả lời dài hơn."},
+  C1:{focus:"Hoàn thiện ngữ pháp nâng cao, văn phong, cụm từ cố định, tính liên kết và khả năng hiểu sắc thái ý nghĩa.",next:"Hướng tới C2 bằng cách phát triển độ chính xác, tính linh hoạt và khả năng nắm bắt sắc thái ý nghĩa.",review:"Ôn lại độ chính xác ở trình độ B2 và xác định những điểm yếu lặp lại khi sử dụng ngôn ngữ nâng cao."},
+  C2:{focus:"Duy trì độ chính xác, tính linh hoạt, khả năng lựa chọn văn phong và năng lực hiểu sâu trong nhiều ngữ cảnh.",next:"Tiếp tục hoàn thiện khả năng sử dụng tiếng Anh trong học thuật, công việc và các lĩnh vực chuyên môn.",review:"Ôn lại những sắc thái ngôn ngữ ở trình độ C1 và khắc phục các điểm còn hạn chế."}
  };
  const detail=levelDetails[level];
- document.getElementById("roadmapSummary").textContent="Your result suggests "+level+" as a starting point. Use the stages below as a flexible guide, not a fixed or official placement.";
+ document.getElementById("roadmapSummary").textContent="Kết quả gợi ý bạn có thể bắt đầu từ trình độ "+level+". Hãy xem lộ trình dưới đây như tài liệu tham khảo linh hoạt, không phải kết luận xếp loại chính thức.";
  const cards=[
   {level:index>0?levels[index-1]:"A1 foundations",label:"Foundation review",text:detail.review,cls:""},
   {level:level,label:"Your current focus",text:detail.focus,cls:"current"},
@@ -269,9 +269,9 @@ function showResult(){
  });
  const plan=[
   {title:"Week 1 · Review foundations",desc:detail.review},
-  {title:"Week 2 · Build vocabulary",desc:"Learn 15–20 useful words from one familiar topic and review them with flashcards."},
-  {title:"Week 3 · Practise actively",desc:"Complete two grammar or vocabulary practice sets and read or listen to a short English text."},
-  {title:"Week 4 · Check your progress",desc:"Review mistakes, repeat activities you found difficult and take a short progress check."}
+  {title:"Week 2 · Build vocabulary",desc:"Học 15–20 từ hữu ích theo một chủ đề quen thuộc và ôn tập bằng thẻ ghi nhớ."},
+  {title:"Week 3 · Practise actively",desc:"Hoàn thành hai phần luyện tập ngữ pháp hoặc từ vựng, sau đó đọc hoặc nghe một văn bản tiếng Anh ngắn."},
+  {title:"Week 4 · Check your progress",desc:"Xem lại lỗi sai, luyện lại những phần còn khó và thực hiện một bài kiểm tra tiến độ ngắn."}
  ];
  const planList=document.getElementById("planList");planList.innerHTML="";
  const planKey="oopsRoadmapPlan_"+level;
