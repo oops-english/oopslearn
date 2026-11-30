@@ -197,7 +197,7 @@ body.ielts-running #practiceScreen>.panel{padding:0!important;margin:0!important
 .ielts-header-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
 .ielts-header-tools button{background:#fff;border:1px solid #bbb;border-radius:18px;padding:4px 12px;font:inherit;color:#111}
 .ielts-header-tools #modeLabel{font-size:10px;color:#666}.ielts-header-tools #testTimer{font-weight:700;font-size:15px}
-.ielts-header-tools #timerHint{font-size:12px;color:#555}.ielts-header-tools #audioState,.ielts-volume,.ielts-header-tools input{display:none}
+.ielts-header-tools #timerHint{font-size:12px;color:#555}.ielts-header-tools #audioState,.ielts-volume,.ielts-header-tools input,#startAudio{display:none!important}
 .ielts-header-icons{display:flex;gap:22px;font-size:25px;color:#111;padding:0 10px}
 #testWorkspace #listeningAudio{display:block!important;position:relative!important;width:min(620px,calc(100% - 32px))!important;height:48px!important;opacity:1!important;pointer-events:auto!important;margin:10px 16px 14px!important;background:#fff!important;border-radius:6px!important}
 #testWorkspace .section-tabs{display:none!important}
@@ -283,7 +283,7 @@ body.ielts-running #practiceScreen>.panel{padding:0!important;margin:0!important
   </div><div class="ielts-header-icons" aria-hidden="true"><span>◉</span><span>♧</span><span>☰</span></div>
  </div>
  <div id="audioNotice" class="notice hidden"><p id="audioNoticeText"></p></div>
- <audio id="listeningAudio" preload="metadata" src="https://drive.google.com/uc?export=download&id=1jJ8CtX4RFt5bCVWU5ydy0P_ztAKdB28P" aria-label="VOL 9 Listening Test 1 recording"></audio>
+ <audio id="listeningAudio" preload="auto" controls src="https://drive.google.com/uc?export=download&id=1jJ8CtX4RFt5bCVWU5ydy0P_ztAKdB28P" aria-label="VOL 9 Listening Test 1 recording"></audio>
  <div class="section-tabs" id="sectionTabs" aria-label="Listening sections"><button type="button" data-section="1" class="active">Section 1 · Q1–10</button><button type="button" data-section="2">Section 2 · Q11–20</button><button type="button" data-section="3">Section 3 · Q21–30</button><button type="button" data-section="4">Section 4 · Q31–40</button></div>
  <div class="ielts-part-banner"><strong id="realPartLabel">Part 1</strong><span id="realPartInstruction">Listen to the recording and answer questions 1–10.</span></div>
  <div class="ielts-instruction" id="questionInstruction"></div>
@@ -318,7 +318,7 @@ const listeningAudioFiles={
  8:"1VNafDhF4knb8kgIncrDVsSb95_Mk312n",
  9:"17p5l-hAIegNxwqQ0bAJEodz9GBg12c3h"
 };
-function listeningAudioUrl(test){const id=listeningAudioFiles[test];return id?"https://drive.google.com/uc?export=download&id="+id:"";}
+function listeningAudioUrl(test){const id=listeningAudioFiles[test];return id?"https://drive.usercontent.google.com/download?id="+id+"&export=download&authuser=0&confirm=t":"";}
 const keys={
  listening:["80","garage","kitchen","heater","toaster","friday evening","supermarket","petrol","1st of june|1st june|1 june|june 1st|june 1","exam","8:55|8.55|8:55 a.m.|8.55 a.m.","hot meal","15 minutes","sports","poster","month","clubs","e head's office|head's office|e","a music room|music room|a","g gym|gym|g","b","a","b","a","b","e","a","d","c","e","resources","stressful","competition","light","reduction","mud","starvation","evaporation","nest","heart"],
  reading:["false","not given","false","true","true","false","water","cyclones","farming","logging","animals","maps","book","vii|vii an uncertain future","xi|xi significant records of past societies","v|v a simpler more efficient way of trading","iv|iv calculating what a coin was worth","ii|ii a form of regional promotion","ix|ix unchanging coins signalled trustworthiness","vi|vi putting a face to famous historical names","a","c","civilisation","barter","silver","inflation","b","h","e","f","c","h","d","naringin","poisonous","genetic","supertasters","top","a","c"]
@@ -373,7 +373,7 @@ function start(mode){
  $("startAudio").classList.toggle("hidden",state.skill!=="listening");
  $("startAudio").disabled=false;$("startAudio").textContent="▶ Play audio";
  const audio=$("listeningAudio");audio.pause();audio.removeAttribute("src");if(state.skill==="listening"){audio.src=listeningAudioUrl(state.test);audio.load();}audio.currentTime=0;
- audio.controls=state.skill==="listening";audio.style.display=state.skill==="listening"?"block":"none";audio.volume=Number($("audioVolume").value||1);audio.onerror=()=>{$("audioState").textContent="Audio source error";$("audioNoticeText").textContent="Không tải được file MP3 từ Google Drive. Kiểm tra quyền chia sẻ hoặc đường dẫn file."; $("audioNotice").classList.remove("hidden");};$("audioState").textContent="Audio ready";audio.onplay=()=>{$("audioState").textContent="Audio playing";};audio.onpause=()=>{if(!audio.ended)$("audioState").textContent="Audio paused";};audio.onended=()=>{$("audioState").textContent="Recording finished";if(mode==="mock"){$("audioNoticeText").textContent="The Listening recording has finished. Continue answering until the exam timer ends."; $("audioNotice").classList.remove("hidden");}};
+ audio.controls=state.skill==="listening";audio.preload="auto";audio.style.display=state.skill==="listening"?"block":"none";audio.volume=Number($("audioVolume").value||1);audio.onerror=()=>{$("audioState").textContent="Audio unavailable";$("audioNoticeText").textContent="Không tải được bản ghi âm từ Google Drive. Hãy kiểm tra quyền chia sẻ của tệp âm thanh."; $("audioNotice").classList.remove("hidden");};$("audioState").textContent="Audio ready";audio.onplay=()=>{$("audioState").textContent="Audio playing";};audio.onpause=()=>{if(!audio.ended)$("audioState").textContent="Audio paused";};audio.onended=()=>{$("audioState").textContent="Recording finished";if(mode==="mock"){$("audioNoticeText").textContent="The Listening recording has finished. Continue answering until the exam timer ends."; $("audioNotice").classList.remove("hidden");}};
  if(state.skill==="listening") {$("audioNotice").classList.add("hidden");$("audioState").textContent="Ready · Press Play to start the recording";}
  renderQuestion();renderNav();updateTimer();clearInterval(state.interval);state.interval=setInterval(tick,1000);
 }
