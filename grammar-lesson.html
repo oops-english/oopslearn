@@ -125,7 +125,24 @@ body.accessible .practice-tab.active{background:#ffeb3b!important;color:#000!imp
 body.accessible .study-block>h3,body.accessible .rich-study-text .study-subheading{color:#ffeb3b!important}
 body.accessible .rich-study-text,body.accessible .lesson-intro{color:#fff!important}
 body.accessible .practice-content,body.accessible .rich-study-text .study-question{background:#111!important;color:#fff!important;border:1px solid #ffeb3b!important}
-</style>
+#practiceMount{margin-top:18px}.grammar-exam{width:100%;background:#243431;color:#e9f5f1;border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.13)}
+.grammar-exam-top{height:88px;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;padding:14px clamp(16px,3vw,42px);border-bottom:1px solid rgba(255,255,255,.1)}
+.grammar-exam-exit{justify-self:start;color:#c3d5cf;text-decoration:none;border:1px solid #40534d;border-radius:28px;padding:8px 15px;font-weight:800}
+.grammar-exam-clock{text-align:center;min-width:220px;display:grid;gap:1px}.grammar-exam-clock span{color:#ff9298;font-size:13px;font-weight:900;letter-spacing:1px}.grammar-exam-clock strong{font-size:32px;line-height:1.1;color:#ff9298;font-variant-numeric:tabular-nums}
+.grammar-exam-progress{height:7px;width:100%;background:#16443e;border-radius:9px;overflow:hidden;margin-top:6px}.grammar-exam-progress span{display:block;height:100%;width:0;background:#49c6b7;transition:width .2s}
+.grammar-exam-score{justify-self:end;color:#d0e1dc;font-weight:800;padding:8px 0}.grammar-exam-main{padding:clamp(22px,4vw,48px);min-height:390px}
+.grammar-exam-main h4{font-size:clamp(27px,3.4vw,44px);line-height:1.18;color:#d8eae5;margin:0 0 26px}.grammar-exam-question{background:#192724;border-left:4px solid #49c6b7;border-radius:0 17px 17px 0;padding:23px 25px;font-size:clamp(20px,2.1vw,28px);font-weight:800;line-height:1.55;color:#f4fbf8;margin-bottom:26px;white-space:pre-wrap}
+.grammar-exam-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grammar-exam-option{display:flex;align-items:center;gap:18px;min-height:98px;padding:18px 22px;text-align:left;border:1px solid #3b504a;border-radius:19px;background:transparent;color:#c4d7d0;font-size:20px;font-weight:800}
+.grammar-exam-option:hover:not(:disabled){border-color:#49c6b7;background:#1b3b35}.grammar-exam-option .letter{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border:1px solid #40564f;border-radius:14px;color:#b4c9c1}
+.grammar-exam-option.correct{border:2px solid #49c6b7;background:#193d38;color:#f6fffc}.grammar-exam-option.correct .letter{background:#49c6b7;border-color:#49c6b7;color:#073d3b}.grammar-exam-option.wrong{border:2px solid #ff858c;background:#422d30;color:#fff}.grammar-exam-option:disabled{opacity:1;cursor:default}
+.grammar-exam-input-wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.grammar-exam-input{flex:1 1 320px;min-height:62px;border:1px solid #52665f;border-radius:12px;background:#f7fbf8;color:#162d28;padding:12px 18px;font:inherit;font-size:19px}
+.grammar-exam-check{min-height:60px;padding:0 25px;border-radius:13px;background:#49c6b7;color:#073d3b;font-weight:900}
+.grammar-exam-feedback{display:none;margin-top:27px;padding:19px 23px;border-left:5px solid #ff9298;border-radius:0 16px 16px 0;background:#192724;color:#d8eae5;font-size:17px;line-height:1.8}.grammar-exam-feedback.visible{display:block}.grammar-exam-feedback strong{display:block;color:#ff9ba0;font-size:13px;letter-spacing:.8px;margin-bottom:5px}
+.grammar-exam-actions{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:0 clamp(18px,3vw,42px) 24px}.grammar-exam-actions .hint{color:#b3c8c0;font-size:14px}.grammar-exam-next{min-width:230px;min-height:60px;padding:0 25px;border-radius:14px;background:#0c514a;color:white;font-size:17px;font-weight:900}.grammar-exam-next:disabled{opacity:.5;cursor:not-allowed}
+.grammar-exam-nav{display:flex;align-items:center;gap:7px;padding:13px clamp(14px,3vw,42px);background:#f4f5f4;color:#182b27;overflow-x:auto;white-space:nowrap}.grammar-exam-nav-label{font-weight:900;margin-right:9px;color:#253a34}.grammar-exam-nav button{flex:0 0 32px;width:32px;height:34px;border:1px solid transparent;border-radius:7px;background:transparent;color:#172c27;font-weight:800}.grammar-exam-nav button.current{border:2px solid #1686d9;color:#1269a7}.grammar-exam-nav button.done{background:#d5eee5}
+.grammar-exam-summary{padding:30px;background:#192724;color:#e9f5f1;border-radius:16px}.grammar-exam-summary h4{font-size:30px;margin:0 0 12px;color:#e9f5f1}.grammar-exam-summary strong{font-size:48px;color:#49c6b7}
+body.accessible .grammar-exam{background:#000!important;border:2px solid #ffeb3b}body.accessible .grammar-exam-question,body.accessible .grammar-exam-feedback{background:#111!important;color:#fff!important;border-color:#ffeb3b!important}body.accessible .grammar-exam-option{color:#fff!important;border-color:#ffeb3b!important}body.accessible .grammar-exam-option.correct{background:#102e18!important;border-color:#7dff8a!important}body.accessible .grammar-exam-option.wrong{background:#3a1010!important;border-color:#ff8a8a!important}body.accessible .grammar-exam-nav{background:#000;color:#fff;border-top:2px solid #ffeb3b}body.accessible .grammar-exam-nav button,body.accessible .grammar-exam-nav-label{color:#fff}body.accessible .grammar-exam-input{background:#000;color:#fff;border:2px solid #ffeb3b}body.accessible .grammar-exam-next{background:#ffeb3b;color:#000}
+@media(max-width:700px){.grammar-exam{border-radius:14px}.grammar-exam-top{height:78px;grid-template-columns:auto 1fr auto;padding:12px}.grammar-exam-clock{min-width:0}.grammar-exam-clock strong{font-size:26px}.grammar-exam-score{font-size:12px}.grammar-exam-options{grid-template-columns:1fr}.grammar-exam-option{min-height:76px;font-size:17px}.grammar-exam-actions{align-items:stretch;flex-direction:column}.grammar-exam-next{width:100%;min-width:0}.grammar-exam-nav{gap:3px;padding:10px}.grammar-exam-main{padding:20px 15px}}</style>
 
   <link rel="stylesheet" href="theme-fix.css?v=20261129">
 </head>
@@ -162,21 +179,7 @@ body.accessible .practice-content,body.accessible .rich-study-text .study-questi
 <h3 id="theoryHeading">1. Lý thuyết và cách dùng</h3>
 <div id="sourceTheory" class="rich-study-text"></div>
 </section>
-<section class="study-block" aria-labelledby="practiceHeading">
-<h3 id="practiceHeading">2. Luyện tập theo cấp độ</h3>
-<p class="muted">Làm lần lượt từ dễ đến khó. Đọc kỹ yêu cầu của từng dạng bài trước khi trả lời.</p>
-<div class="practice-tabs" role="group" aria-label="Chọn mức độ bài tập">
-<button type="button" class="practice-tab active" data-practice-level="easy">Dễ</button>
-<button type="button" class="practice-tab" data-practice-level="medium">Trung bình</button>
-<button type="button" class="practice-tab" data-practice-level="hard">Khó</button>
-</div>
-<div id="sourcePractice" class="rich-study-text practice-content"></div>
-</section>
-<section class="study-block answer-block">
-<h3>3. Đáp án và giải thích chi tiết</h3>
-<p class="muted">Chỉ mở phần này sau khi bạn đã tự hoàn thành bài tập.</p>
-<details class="source-panel"><summary>Xem đáp án và lời giải</summary><div id="sourceAnswers" class="rich-study-text answer-content"></div></details>
-</section>
+<section class="study-block" aria-labelledby="practiceHeading"><h3 id="practiceHeading">2. Luyện tập tương tác</h3><p class="muted">Câu hỏi, đáp án và lời giải lấy từ tài liệu của chuyên đề. Chọn phương án hoặc nhập câu trả lời theo yêu cầu.</p><div id="practiceMount"></div></section>
 <button class="primary" id="completeLesson" type="button">Đánh dấu hoàn thành bài học</button>
 <p class="muted" id="completeFeedback" aria-live="polite"></p>
 </section>
@@ -198,140 +201,55 @@ body.accessible .practice-content,body.accessible .rich-study-text .study-questi
 const data = window.OOPS_GRAMMAR_DATA || [];
 const params = new URLSearchParams(window.location.search);
 const lesson = data.find(item=>item.id===params.get("id"));
-const questions = lesson ? lesson.questions : [];
-let correctCount = 0;
-if(lesson){
- document.title=lesson.title+" | Grammar | Oops!";
- document.getElementById("lessonTitle").textContent=lesson.title;
- document.getElementById("lessonMeta").textContent="Trình độ "+lesson.level+" · "+lesson.topic+" · "+(lesson.questionCount||40)+" câu hỏi";
- document.getElementById("formula").textContent=lesson.formula;
- document.getElementById("example").textContent=lesson.ex;
- document.getElementById("mistake").textContent=lesson.mistake;
- document.getElementById("explanation").textContent=lesson.note;
- if(lesson.sourceSections){
-  document.querySelector(".content-card").hidden=true;
-  document.querySelector(".quiz").hidden=true;
-  const source=document.getElementById("sourceMaterial");source.hidden=false;
-  document.getElementById("sourceMeta").textContent="Học lý thuyết, quan sát ví dụ, nhận diện lỗi thường gặp và luyện tập theo ba mức độ.";
-  document.getElementById("sourceLevel").textContent="Trình độ "+lesson.level+" · "+lesson.topic;
-  document.getElementById("sourceCount").textContent=(lesson.questionCount||40)+" câu luyện tập";
-  function renderStudyText(raw,target){
-   target.innerHTML="";
-   const lines=String(raw||"").replace(/<PARSED TEXT FOR PAGE:\s*\d+\s*\/\s*\d+>/gi,"").split(/\r?\n/);
-   let list=null;
-   const flushList=()=>{if(list){target.append(list);list=null;}};
-   for(const original of lines){
-    const line=original.trim();
-    if(!line){flushList();continue;}
-    if(/^(?:|•|▪|o)\s*/.test(line)){
-     if(!list){list=document.createElement("ul");}
-     const li=document.createElement("li");li.textContent=line.replace(/^(?:|•|▪|o)\s*/,"");list.append(li);continue;
-    }
-    flushList();
-    const p=document.createElement("p");
-    p.textContent=line;
-    if(/^(?:PHẦN\s+[A-Z]|Phần\s+[A-Z]|Cấp độ\s+\d+|Mức độ\s+(?:Dễ|Trung bình|Khó)|\d+\.\s+[^\d])/.test(line)&&line.length<180){
-      p.className="study-subheading";
-    }
-    target.append(p);
-   }
-   flushList();
-  }
-  renderStudyText(lesson.sourceSections.theory,document.getElementById("sourceTheory"));
-  const practiceRaw=lesson.sourceSections.practice;
-  const practiceGroups={easy:"",medium:"",hard:""};
-  const lines=practiceRaw.split(/\r?\n/);let active="easy",hasLabels=false;
-  for(const line of lines){
-   if(/(?:Mức độ\s+Dễ|Cấp độ\s+1\s*[:–-]\s*Dễ|Phần\s+A\s*[:–-]\s*Mức độ Dễ|Cấp độ\s+1\s*[:–-])/i.test(line)){active="easy";hasLabels=true;}
-   else if(/(?:Mức độ\s+Trung bình|Cấp độ\s+2\s*[:–-]\s*Trung bình|Phần\s+B\s*[:–-]\s*Mức độ Trung bình|Cấp độ\s+2\s*[:–-])/i.test(line)){active="medium";hasLabels=true;}
-   else if(/(?:Mức độ\s+Khó|Cấp độ\s+3\s*[:–-]\s*Khó|Phần\s+C\s*[:–-]\s*Mức độ Khó|Cấp độ\s+3\s*[:–-])/i.test(line)){active="hard";hasLabels=true;}
-   practiceGroups[active]+=(practiceGroups[active]?"\n":"")+line;
-  }
-  if(!hasLabels){
-   const numbered=practiceRaw.split(/\r?\n/);
-   const maxQuestion=numbered.reduce((m,line)=>{const hit=line.match(/^\s*(\d{1,2})[.)]\s*/);return hit?Math.max(m,Number(hit[1])):m;},0);
-   if(maxQuestion>=3){
-    const first=Math.ceil(maxQuestion/3),second=Math.ceil(maxQuestion*2/3);
-    let active="easy";
-    for(const line of numbered){
-     const hit=line.match(/^\s*(\d{1,2})[.)]\s*/);
-     if(hit){const n=Number(hit[1]);active=n<=first?"easy":n<=second?"medium":"hard";}
-     practiceGroups[active]+=(practiceGroups[active]?"\n":"")+line;
-    }
-    hasLabels=true;
-   }
-  }
-  const practiceTarget=document.getElementById("sourcePractice");
-  function showPractice(level){
-   document.querySelectorAll(".practice-tab").forEach(b=>b.classList.toggle("active",b.dataset.practiceLevel===level));
-   let content=practiceGroups[level];
-   if(!content.trim())content="Tài liệu gốc không có câu hỏi riêng ở mức độ này.";
-   renderStudyText(content,practiceTarget);
-  }
-  document.querySelectorAll(".practice-tab").forEach(b=>b.addEventListener("click",()=>showPractice(b.dataset.practiceLevel)));
-  showPractice("easy");
-  renderStudyText(lesson.sourceSections.answers,document.getElementById("sourceAnswers"));
-  document.getElementById("completeLesson").addEventListener("click",()=>{
-   if(window.OopsTracker)window.OopsTracker.recordStudyDay();
-   document.getElementById("completeFeedback").textContent="Đã ghi nhận hoàn thành bài học. Tiếp tục duy trì chuỗi ngày học nhé!";
-   document.getElementById("completeLesson").textContent="Đã hoàn thành ✓";
-   document.getElementById("completeLesson").disabled=true;
-  });
+
+function normalizeSourceText(value){return String(value||"").replace(/<PARSED TEXT FOR PAGE:\s*\d+\s*\/\s*\d+>/gi,"\n").replace(/\r/g,"").replace(/[ \t]+/g," ").replace(/\n+/g,"\n").trim();}
+function parseGrammarSource(lesson){
+ const practice=normalizeSourceText(lesson.sourceSections.practice),answerText=normalizeSourceText(lesson.sourceSections.answers),answerMap=new Map();
+ answerText.split(/(?=^\s*\d{1,2}\s*\.\s*)/m).forEach(chunk=>{const m=chunk.trim().match(/^(\d{1,2})\s*\.\s*([\s\S]*)$/);if(!m)return;const value=m[2].replace(/\n/g," ").trim(),dash=value.search(/\s[–—]\s/);if(dash>=0)answerMap.set(+m[1],{answer:value.slice(0,dash).trim(),explanation:value.slice(dash).replace(/^\s*[–—]\s*/,"").trim()});});
+ const questions=[];
+ practice.split(/(?=^\s*\d{1,2}\s*\.\s*)/m).forEach(chunk=>{
+  const m=chunk.trim().match(/^(\d{1,2})\s*\.\s*([\s\S]*)$/);if(!m)return;const number=+m[1],key=answerMap.get(number);if(!key)return;
+  const body=m[2].replace(/\n/g," ").replace(/\s+/g," ").trim(),rx=/(?:^|\s)([A-E])\.\s*/g,found=[...body.matchAll(rx)];
+  let prompt=body,options=[];if(found.length>=4&&found.length<=5&&found.map(x=>x[1]).join("")==="ABCDE".slice(0,found.length)){prompt=body.slice(0,found[0].index).trim();options=found.map((x,i)=>body.slice(x.index+x[0].length,i+1<found.length?found[i+1].index:body.length).replace(/\s*\|\s*$/,"").trim());}
+  const isChoice=options.length>=4;let correctIndex=-1,accepted=[];
+  if(isChoice){const letter=key.answer.match(/^([A-E])(?:\b|$)/i);if(letter)correctIndex=letter[1].toUpperCase().charCodeAt(0)-65;}
+  else accepted=key.answer.split(/\s*\/\s*/).flatMap(v=>[v.trim(),v.replace(/\(([^)]+)\)/g,"$1").trim(),v.replace(/\([^)]*\)/g,"").trim()]).filter(Boolean);
+  if(isChoice&&correctIndex<0)return;if(!isChoice&&!accepted.length)return;
+  let difficulty="Dễ";const before=practice.slice(0,practice.indexOf(m[0]));const headers=[...before.matchAll(/(?:Phần\s+[ABC]\s*:\s*Mức độ\s*[^ (\n]*|Cấp độ\s*[123]\s*:\s*[^ (\n]*)/gi)];
+  if(headers.length){const h=headers[headers.length-1][0].toLowerCase();difficulty=/trung bình|cấp độ\s*2/.test(h)?"Trung bình":/khó|cấp độ\s*3/.test(h)?"Khó":"Dễ";}
+  else if(lesson.questionCount>=40)difficulty=number<=Math.ceil(lesson.questionCount/3)?"Dễ":number<=Math.ceil(lesson.questionCount*2/3)?"Trung bình":"Khó";
+  questions.push({number,prompt,options,isChoice,correctIndex,accepted,answerText:key.answer,explanation:key.explanation,difficulty});
+ });
+ return questions.sort((a,b)=>a.number-b.number);
+}
+function buildGrammarPractice(lesson){
+ const mount=document.getElementById("practiceMount");if(!mount)return;const questions=parseGrammarSource(lesson);
+ if(!questions.length){mount.textContent="Chưa thể tự chấm bài này vì tài liệu nguồn chưa có cấu trúc đáp án phù hợp.";return;}
+ mount.innerHTML='<div class="grammar-exam" aria-label="Bài luyện tập ngữ pháp"><div class="grammar-exam-top"><a class="grammar-exam-exit" href="#sourceTheory">← Lý thuyết</a><div class="grammar-exam-clock"><span id="gxCounter">CÂU 1/'+questions.length+'</span><strong id="gxTimer">0:00</strong><div class="grammar-exam-progress"><span id="gxProgress"></span></div></div><div class="grammar-exam-score" id="gxScore">0 / '+questions.length+' đúng</div></div><div class="grammar-exam-main"><h4>Chọn phương án đúng.</h4><div class="grammar-exam-question" id="gxQuestion"></div><div id="gxAnswers"></div><div class="grammar-exam-feedback" id="gxFeedback" aria-live="polite"></div></div><div class="grammar-exam-actions"><span class="hint" id="gxHint">Chọn đáp án hoặc nhập câu trả lời.</span><button class="grammar-exam-next" id="gxNext" type="button" disabled>Câu tiếp theo →</button></div><nav class="grammar-exam-nav" id="gxNav" aria-label="Điều hướng câu hỏi"><span class="grammar-exam-nav-label">Câu</span></nav></div>';
+ let current=0,correct=0,seconds=0,clock=null;const answered={},$=id=>document.getElementById(id);
+ function startClock(){if(clock)return;clock=setInterval(()=>{seconds++;$("gxTimer").textContent=Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");},1000);}
+ questions.forEach((q,i)=>{const b=document.createElement("button");b.type="button";b.textContent=q.number;b.setAttribute("aria-label","Đi tới câu "+q.number);b.addEventListener("click",()=>renderQuestion(i));$("gxNav").append(b);});
+ const nav=()=>[...$("gxNav").querySelectorAll("button")];
+ function feedback(q,ok){const box=$("gxFeedback");box.innerHTML="";const h=document.createElement("strong");h.textContent=ok?"CHÍNH XÁC":"CHƯA CHÍNH XÁC · ĐÁP ÁN: "+q.answerText;const p=document.createElement("div");p.textContent=q.explanation||"Tài liệu nguồn không kèm lời giải cho câu này.";box.append(h,p);box.className="grammar-exam-feedback visible";}
+ function renderQuestion(index){
+  current=index;const q=questions[index];$("gxCounter").textContent="CÂU "+q.number+"/"+questions.length;$("gxProgress").style.width=(Object.keys(answered).length/questions.length*100)+"%";$("gxScore").textContent=correct+" / "+questions.length+" đúng";$("gxQuestion").textContent=q.prompt;$("gxFeedback").className="grammar-exam-feedback";$("gxFeedback").textContent="";$("gxHint").textContent=q.isChoice?"Chọn một phương án phù hợp nhất.":"Nhập đáp án rồi nhấn Kiểm tra.";
+  const area=$("gxAnswers");area.innerHTML="";
+  if(q.isChoice){area.className="grammar-exam-options";q.options.forEach((option,i)=>{const b=document.createElement("button");b.type="button";b.className="grammar-exam-option";const l=document.createElement("span");l.className="letter";l.textContent="ABCDE"[i];const t=document.createElement("span");t.textContent=option;b.append(l,t);b.disabled=!!answered[index];if(answered[index]){if(i===q.correctIndex)b.classList.add("correct");else if(answered[index].selected===i)b.classList.add("wrong");}b.addEventListener("click",()=>checkAnswer(i,""));area.append(b);});}
+  else{area.className="grammar-exam-input-wrap";const input=document.createElement("input");input.className="grammar-exam-input";input.type="text";input.id="gxTextAnswer";input.placeholder="Nhập câu trả lời của bạn...";input.setAttribute("aria-label","Câu trả lời cho câu "+q.number);input.disabled=!!answered[index];if(answered[index])input.value=answered[index].value||"";const check=document.createElement("button");check.type="button";check.className="grammar-exam-check";check.textContent="Kiểm tra đáp án";check.disabled=!!answered[index];check.addEventListener("click",()=>checkAnswer(-1,input.value));input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!check.disabled)check.click();});area.append(input,check);}
+  if(answered[index])feedback(q,answered[index].correct);$("gxNext").disabled=!answered[index];$("gxNext").textContent=index===questions.length-1?"Hoàn thành bài":"Câu tiếp theo →";nav().forEach((b,i)=>{b.classList.toggle("current",i===index);b.classList.toggle("done",!!answered[i]);});
  }
- const theoryBox=document.getElementById("theorySections");
- theoryBox.innerHTML="";
- (lesson.theory||[]).forEach(([heading,body],index)=>{
-  const section=document.createElement("section");section.className="theory-section";
-  const h=document.createElement("h3");h.textContent=(index+1)+". "+heading;
-  const p=document.createElement("p");p.textContent=body;
-  section.append(h,p);theoryBox.append(section);
- });
-}else{
- document.getElementById("lessonTitle").textContent="Không tìm thấy bài học";
- document.getElementById("lessonMeta").textContent="Vui lòng quay lại Ngữ pháp và chọn một chuyên đề.";
- document.querySelector(".content-card").hidden=true;
- document.querySelector(".quiz").hidden=true;
+ function cleanAnswer(value){return String(value||"").toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?;:]/g," ").replace(/\s+/g," ").trim();}
+ function isCorrect(value,q){const typed=cleanAnswer(value);return q.accepted.some(candidate=>{const c=cleanAnswer(candidate);if(c.includes("...")||c.includes("…")){const parts=c.split("...");if(parts.length===1)return typed===c;return typed.startsWith(parts[0].trim())&&typed.endsWith(parts[1].trim())&&typed.length>parts[0].trim().length+parts[1].trim().length;}return typed===c;});}
+ function checkAnswer(optionIndex,textValue){if(answered[current])return;const q=questions[current];startClock();const ok=q.isChoice?optionIndex===q.correctIndex:isCorrect(textValue,q);answered[current]={correct:ok,selected:optionIndex,value:textValue};if(ok)correct++;
+  if(window.OopsTracker)window.OopsTracker.recordStudyDay();
+  if(!ok&&window.OopsTracker)window.OopsTracker.recordMistake(lesson.id+"-source-q"+q.number,"Grammar",q.prompt,q.isChoice?q.options[optionIndex]:textValue,q.isChoice?q.options[q.correctIndex]:q.answerText);
+  if(q.isChoice)[...$("gxAnswers").children].forEach((b,i)=>{b.disabled=true;if(i===q.correctIndex)b.classList.add("correct");else if(i===optionIndex)b.classList.add("wrong");});else{$("gxTextAnswer").disabled=true;$("gxAnswers").querySelector("button").disabled=true;}
+  $("gxScore").textContent=correct+" / "+questions.length+" đúng";feedback(q,ok);$("gxNext").disabled=false;$("gxHint").textContent=ok?"Bạn đã trả lời đúng.":"Đọc lời giải tiếng Việt trước khi chuyển câu.";nav()[current].classList.add("done");
+ }
+ $("gxNext").addEventListener("click",()=>{if(!answered[current])return;if(current<questions.length-1){renderQuestion(current+1);return;}if(clock)clearInterval(clock);if(window.OopsTracker)window.OopsTracker.recordQuizResult(correct,questions.length,"Grammar · "+lesson.title);$("gxProgress").style.width="100%";$("gxCounter").textContent="HOÀN THÀNH · "+questions.length+" CÂU";$("gxQuestion").textContent="Bạn đã hoàn thành bài luyện tập!";$("gxAnswers").innerHTML='<div class="grammar-exam-summary"><h4>Kết quả bài luyện tập</h4><strong>'+correct+'/'+questions.length+'</strong><p>Thời gian: '+Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0")+'</p><p>Hãy xem lại những câu trả lời chưa chính xác và ôn lại lý thuyết tương ứng.</p></div>';$("gxFeedback").className="grammar-exam-feedback";$("gxHint").textContent="Kết quả đã được lưu vào tiến độ học tập.";$("gxNext").textContent="Làm lại bài";$("gxNext").disabled=false;$("gxNext").onclick=()=>{current=0;correct=0;seconds=0;Object.keys(answered).forEach(k=>delete answered[k]);if(clock)clearInterval(clock);clock=null;$("gxTimer").textContent="0:00";$("gxNext").onclick=null;renderQuestion(0);};});
+ renderQuestion(0);
 }
-let current=0,answered=false;
-function showQuestion(){
- answered=false;
- document.getElementById("feedback").textContent="";
- const q=questions[current];
- document.getElementById("question").textContent=(current+1)+". "+q[0];
- document.getElementById("quizProgress").textContent="Câu "+(current+1)+" / "+questions.length+" · Hãy chọn đáp án phù hợp nhất.";
- document.getElementById("quizScore").textContent="Số câu đúng: "+correctCount+" / "+questions.length;
- const box=document.getElementById("options");box.innerHTML="";
- q[1].forEach((option,index)=>{
-  const button=document.createElement("button");button.type="button";button.className="option";
-  button.textContent=String.fromCharCode(65+index)+". "+option;
-  button.addEventListener("click",()=>{
-   if(answered)return;answered=true;
-   if(window.OopsTracker)window.OopsTracker.recordStudyDay();
-   if(index===q[2]){
-    correctCount++;
-    document.getElementById("feedback").textContent="Chính xác! "+q[3];
-   }else{
-    document.getElementById("feedback").textContent="Chưa chính xác. Đáp án đúng là: "+q[1][q[2]]+". "+q[3];
-    if(window.OopsTracker)window.OopsTracker.recordMistake(lesson.id+"-q"+(current+1),"Grammar",q[0],option,q[1][q[2]]);
-   }
-   document.getElementById("quizScore").textContent="Score: "+correctCount+" / "+questions.length;
-  });
-  box.append(button);
- });
-}
-document.getElementById("next").addEventListener("click",()=>{
- if(!lesson||!questions.length)return;
- if(!answered){document.getElementById("feedback").textContent="Bạn hãy chọn đáp án trước khi chuyển sang câu tiếp theo.";return;}
- if(current<questions.length-1){current++;showQuestion();return;}
- if(window.OopsTracker)window.OopsTracker.recordQuizResult(correctCount,questions.length,"Grammar · "+lesson.title);
- document.getElementById("question").textContent="Bạn đã hoàn thành phần luyện tập!";
- document.getElementById("options").innerHTML="";
- document.getElementById("feedback").textContent="Kết quả: "+correctCount+" / "+questions.length+" câu đúng. Hãy xem lại phần giải thích và luyện tập thêm để cải thiện kết quả.";
- document.getElementById("quizProgress").textContent="Completed · "+questions.length+" questions";
- document.getElementById("next").textContent="Try again";
- document.getElementById("next").onclick=()=>{current=0;correctCount=0;document.getElementById("next").textContent="Câu tiếp theo →";document.getElementById("next").onclick=null;showQuestion();};
-});
-if(lesson&&questions.length)showQuestion();
+
 </script>
 <script src="accessibility.js"></script><script src="settings.js"></script>
 </body></html>
