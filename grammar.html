@@ -158,18 +158,18 @@ body.accessible .gmodal-choice { background: #000 !important; border: 2px solid 
   .lesson-grid, .gmodal-actions { grid-template-columns: 1fr; }
   .cefr-grid { grid-template-columns: repeat(2, 1fr); }
 }
-</style>
+</style> 
 </head>
 <body>
 <header class="topbar">
   <a class="logo" href="index.html">Oops<span>!</span></a>
   <div class="top-actions">
     <a class="pill-btn" href="index.html">← Trang chủ</a>
-    <button class="pill-btn" id="modeBtn" type="button">Accessible Mode</button>
+    <button class="pill-btn" id="modeBtn" type="button" aria-pressed="false">Accessible Mode</button>
   </div>
 </header>
 
-<main id="main-content">
+<main id="main-content" tabindex="-1">
   <section class="hero-card">
     <span class="hero-badge">Lộ trình Ngữ pháp CEFR A1 – C2</span>
     <h1>Grammar Lab</h1>
@@ -177,18 +177,18 @@ body.accessible .gmodal-choice { background: #000 !important; border: 2px solid 
   </section>
 
   <h2 class="section-title">1. Chọn chặng trình độ CEFR</h2>
-  <div class="cefr-grid" id="cefrGrid"></div>
+  <div class="cefr-grid" id="cefrGrid" aria-label="Chọn trình độ CEFR"></div>
 
   <div class="filter-bar">
-    <div class="topic-pills" id="topicPills"></div>
+    <div class="topic-pills" id="topicPills" aria-label="Lọc theo chủ đề"></div>
     <input type="search" id="grammarSearch" class="search-box" placeholder="Tìm chuyên đề (VD: Thì, Bị động, Đảo ngữ...)" aria-label="Tìm chuyên đề ngữ pháp">
   </div>
 
   <h2 class="section-title" id="listHeading">Danh sách chuyên đề</h2>
-  <div class="lesson-grid" id="lessonGrid"></div>
+  <div class="lesson-grid" id="lessonGrid" aria-live="polite"></div>
+  <p id="grammarEmpty" hidden>Không tìm thấy chuyên đề phù hợp. Hãy thử từ khóa hoặc bộ lọc khác.</p>
 </main>
 
-<!-- Modal chọn Lý thuyết / Bài tập -->
 <div id="grammarChoiceModal" class="gmodal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gModalTitle">
   <div class="gmodal-box">
     <button type="button" class="gmodal-close" id="gModalClose" aria-label="Đóng hộp thoại">✕</button>
@@ -196,122 +196,236 @@ body.accessible .gmodal-choice { background: #000 !important; border: 2px solid 
       <div class="gmodal-num" id="gModalNum">01</div>
       <div>
         <div class="gmodal-meta" id="gModalMeta">A1 · Ngữ pháp</div>
+        <h2 class="gmodal-title" id="gModalTitle">Tên chuyên đề</h2>
+      </div>
+    </div>
+    <div class="gmodal-status">
+      <strong id="gModalStatusTitle">Chưa làm bài</strong>
+      <span id="gModalStatusDesc">Chọn nội dung muốn học.</span>
+    </div>
+    <div class="gmodal-actions">
+      <button type="button" class="gmodal-choice" id="gModalTheoryBtn">
+        <strong>📘 Học lý thuyết</strong>
+        <span>Nắm kiến thức và ví dụ trước khi luyện tập</span>
+      </button>
+      <button type="button" class="gmodal-choice primary-choice" id="gModalPracticeBtn">
+        <strong>✍️ Luyện tập</strong>
+        <span>Làm bài, kiểm tra đáp án và xem giải thích</span>
+      </button>
+    </div>
+    <p id="gModalQuestionCount" style="margin:16px 0 0;color:#b7d6d0;font-size:13px"></p>
+  </div>
+</div>
+
+<footer style="text-align:center;padding:24px;color:#b9cbc5">Oops! — Make mistakes. Make progress.</footer>
+
+<style>
+/* Tăng độ tương phản trên nền tối chung của Oops! */
+.section-title { color:#55d8c7 !important; }
+body:not(.accessible) .cefr-card,
+body:not(.accessible) .filter-bar,
+body:not(.accessible) .lesson-card {
+  background:#fffdf5 !important;
+  color:#103f3d !important;
+}
+body:not(.accessible) .cefr-name,
+body:not(.accessible) .cefr-progress,
+body:not(.accessible) .lesson-title,
+body:not(.accessible) .lesson-meta { color:#103f3d !important; }
+body:not(.accessible) .cefr-card.active { background:#073d3b !important; color:#fff !important; }
+body:not(.accessible) .cefr-card.active .cefr-name,
+body:not(.accessible) .cefr-card.active .cefr-progress { color:#e7f6f1 !important; }
+body:not(.accessible) .search-box { color:#103f3d !important; background:#fff !important; }
+body:not(.accessible) .topic-pill { color:#103f3d !important; background:#eef6f2 !important; }
+body:not(.accessible) .topic-pill.active { color:#fff !important; background:#175c57 !important; }
+body.accessible .section-title { color:#ffeb3b !important; }
+body.accessible .cefr-name,
+body.accessible .cefr-progress,
+body.accessible .lesson-meta,
+body.accessible #grammarEmpty { color:#fff !important; }
+body.accessible .search-box { background:#000 !important; color:#fff !important; border:2px solid #ffeb3b !important; }
+body.accessible .topic-pill { background:#000 !important; color:#ffeb3b !important; border:2px solid #ffeb3b !important; }
+body.accessible .topic-pill.active { background:#ffeb3b !important; color:#000 !important; }
+#grammarEmpty { padding:22px; color:#e6f3ef; }
+</style>
+
+<script src="grammar-data.js"></script>
+<script src="accessibility.js"></script>
+<script src="settings.js"></script>
+<script>
 (function () {
-"use strict";
-const lessons = Array.isArray(window.OOPS_GRAMMAR_DATA) ? window.OOPS_GRAMMAR_DATA : [];
-const CEFR_META = [
-{ level: "ALL", name: "Tất cả chặng" },
-{ level: "A1", name: "Căn bản" },
-{ level: "A2", name: "Sơ cấp" },
-{ level: "B1", name: "Trung cấp" },
-{ level: "B2", name: "Trung cao cấp" },
-{ level: "C1", name: "Cao cấp" },
-{ level: "C2", name: "Thành thạo" }
-];
-let activeLevel = "ALL";
-let activeTopic = "ALL";
-let searchQuery = "";
-let selectedLesson = null;
-function getCompletedMap() {
-try { return JSON.parse(localStorage.getItem("oopsGrammarCompleted") || "{}"); }
-catch { return {}; }
-}
-function renderCefrStages() {
-const grid = document.getElementById("cefrGrid");
-const completed = getCompletedMap();
-grid.innerHTML = "";
-CEFR_META.forEach(item => {
-const subset = item.level === "ALL" ? lessons : lessons.filter(l => l.level === item.level);
-const doneCount = subset.filter(l => completed[l.id]).length;
-const pct = subset.length ? Math.round((doneCount / subset.length) * 100) : 0;
-const btn = document.createElement("button");
-btn.type = "button";
-btn.className = "cefr-card" + (activeLevel === item.level ? " active" : "");
-btn.innerHTML = <div class="cefr-level">${item.level === "ALL" ? "A1–C2" : item.level}</div> <div class="cefr-name">${item.name}</div> <div class="cefr-progress">${doneCount}/${subset.length} bài hoàn thành</div> <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>;
-btn.addEventListener("click", () => {
-activeLevel = item.level;
-renderCefrStages();
-renderLessons();
-});
-grid.appendChild(btn);
-});
-}
-function renderTopics() {
-const wrap = document.getElementById("topicPills");
-const topics = ["ALL", ...new Set(lessons.map(l => l.topic).filter(Boolean))];
-wrap.innerHTML = "";
-topics.forEach(tp => {
-const btn = document.createElement("button");
-btn.type = "button";
-btn.className = "topic-pill" + (activeTopic === tp ? " active" : "");
-btn.textContent = tp === "ALL" ? "Tất cả chủ đề" : tp;
-btn.addEventListener("click", () => {
-activeTopic = tp;
-renderTopics();
-renderLessons();
-});
-wrap.appendChild(btn);
-});
-}
-function renderLessons() {
-const grid = document.getElementById("lessonGrid");
-const completed = getCompletedMap();
-const filtered = lessons.filter(l => {
-if (activeLevel !== "ALL" && l.level !== activeLevel) return false;
-if (activeTopic !== "ALL" && l.topic !== activeTopic) return false;
-if (searchQuery && !l.title.toLowerCase().includes(searchQuery)) return false;
-return true;
-});
-document.getElementById("listHeading").textContent = Chuyên đề ngữ pháp (${filtered.length} bài);
-grid.innerHTML = "";
-filtered.forEach(lesson => {
-const globalIdx = lessons.indexOf(lesson) + 1;
-const doneInfo = completed[lesson.id];
-const card = document.createElement("button");
-card.type = "button";
-card.className = "lesson-card" + (doneInfo ? " completed" : "");
-card.innerHTML = <div class="lesson-num">${String(globalIdx).padStart(2, "0")}</div> <div class="lesson-body"> <div class="lesson-tags"> <span class="tag-lvl">${lesson.level}</span> <span class="tag-topic">${lesson.topic}</span> ${doneInfo ?✓ Đã đạt ${doneInfo.score}/${doneInfo.total}: ""} </div> <h3 class="lesson-title">${lesson.title}</h3> <div class="lesson-meta">Lý thuyết trọng tâm · ${lesson.questionCount || 40} câu bài tập & giải thích</div> </div>;
-card.addEventListener("click", () => openModal(lesson, globalIdx, doneInfo));
-grid.appendChild(card);
-});
-}
-function openModal(lesson, indexNum, doneInfo) {
-selectedLesson = lesson;
-document.getElementById("gModalNum").textContent = String(indexNum).padStart(2, "0");
-document.getElementById("gModalMeta").textContent = ${lesson.level} · ${lesson.topic};
-document.getElementById("gModalTitle").textContent = lesson.title;
-document.getElementById("gModalQuestionCount").textContent = ${lesson.questionCount || 40} câu;
-if (doneInfo) {
-document.getElementById("gModalStatusTitle").textContent = Đã hoàn thành (${doneInfo.score}/${doneInfo.total} câu);
-document.getElementById("gModalStatusDesc").textContent = "Bạn có thể ôn lại toàn bộ lý thuyết hoặc làm lại bài tập để củng cố.";
-} else {
-document.getElementById("gModalStatusTitle").textContent = "Chưa làm bài";
-document.getElementById("gModalStatusDesc").textContent = "Bắt đầu phần học, sau đó hoàn thành bài kiểm tra để lưu điểm.";
-}
-document.getElementById("grammarChoiceModal").classList.remove("hidden");
-document.getElementById("gModalTheoryBtn").focus();
-}
-function closeModal() {
-document.getElementById("grammarChoiceModal").classList.add("hidden");
-}
-document.getElementById("gModalClose").addEventListener("click", closeModal);
-document.getElementById("grammarChoiceModal").addEventListener("click", e => {
-if (e.target.id === "grammarChoiceModal") closeModal();
-});
-document.addEventListener("keydown", e => {
-if (e.key === "Escape") closeModal();
-});
-document.getElementById("gModalTheoryBtn").addEventListener("click", () => {
-if (selectedLesson) window.location.href = grammar-lesson.html?id=${encodeURIComponent(selectedLesson.id)}&tab=theory;
-});
-document.getElementById("gModalPracticeBtn").addEventListener("click", () => {
-if (selectedLesson) window.location.href = grammar-lesson.html?id=${encodeURIComponent(selectedLesson.id)}&tab=practice;
-});
-document.getElementById("grammarSearch").addEventListener("input", e => {
-searchQuery = e.target.value.trim().toLowerCase();
-renderLessons();
-});
-renderCefrStages();
-renderTopics();
-renderLessons();
+  "use strict";
+  const lessons = Array.isArray(window.OOPS_GRAMMAR_DATA) ? window.OOPS_GRAMMAR_DATA : [];
+  const CEFR_META = [
+    {level:"ALL",name:"Tất cả chặng"},
+    {level:"A1",name:"Căn bản"},
+    {level:"A2",name:"Sơ cấp"},
+    {level:"B1",name:"Trung cấp"},
+    {level:"B2",name:"Trung cao cấp"},
+    {level:"C1",name:"Cao cấp"},
+    {level:"C2",name:"Thành thạo"}
+  ];
+  let activeLevel="ALL", activeTopic="ALL", searchQuery="", selectedLesson=null;
+  const $=id=>document.getElementById(id);
+
+  function getCompletedMap(){
+    try { return JSON.parse(localStorage.getItem("oopsGrammarCompleted")||"{}"); }
+    catch (_) { return {}; }
+  }
+  function makeButton(className,label){
+    const b=document.createElement("button");
+    b.type="button";
+    b.className=className;
+    b.textContent=label;
+    return b;
+  }
+  function renderCefrStages(){
+    const grid=$("cefrGrid"), completed=getCompletedMap();
+    grid.innerHTML="";
+    CEFR_META.forEach(item=>{
+      const subset=item.level==="ALL"?lessons:lessons.filter(l=>l.level===item.level);
+      const doneCount=subset.filter(l=>completed[l.id]).length;
+      const pct=subset.length?Math.round(doneCount/subset.length*100):0;
+      const btn=document.createElement("button");
+      btn.type="button";
+      btn.className="cefr-card"+(activeLevel===item.level?" active":"");
+      btn.setAttribute("aria-pressed",String(activeLevel===item.level));
+      const level=document.createElement("div");
+      level.className="cefr-level";
+      level.textContent=item.level==="ALL"?"A1–C2":item.level;
+      const name=document.createElement("div");
+      name.className="cefr-name";
+      name.textContent=item.name;
+      const progress=document.createElement("div");
+      progress.className="cefr-progress";
+      progress.textContent=doneCount+"/"+subset.length+" bài hoàn thành";
+      const track=document.createElement("div");
+      track.className="bar-track";
+      const fill=document.createElement("div");
+      fill.className="bar-fill";
+      fill.style.width=pct+"%";
+      track.appendChild(fill);
+      btn.append(level,name,progress,track);
+      btn.addEventListener("click",()=>{
+        activeLevel=item.level;
+        renderCefrStages();
+        renderLessons();
+      });
+      grid.appendChild(btn);
+    });
+  }
+  function renderTopics(){
+    const wrap=$("topicPills");
+    const topics=["ALL",...new Set(lessons.map(l=>l.topic).filter(Boolean))];
+    wrap.innerHTML="";
+    topics.forEach(topic=>{
+      const btn=makeButton("topic-pill"+(activeTopic===topic?" active":""),topic==="ALL"?"Tất cả chủ đề":topic);
+      btn.setAttribute("aria-pressed",String(activeTopic===topic));
+      btn.addEventListener("click",()=>{
+        activeTopic=topic;
+        renderTopics();
+        renderLessons();
+      });
+      wrap.appendChild(btn);
+    });
+  }
+  function renderLessons(){
+    const grid=$("lessonGrid"), completed=getCompletedMap();
+    const filtered=lessons.filter(l=>{
+      if(activeLevel!=="ALL"&&l.level!==activeLevel)return false;
+      if(activeTopic!=="ALL"&&l.topic!==activeTopic)return false;
+      const haystack=(String(l.title||"")+" "+String(l.topic||"")+" "+String(l.level||"")).toLocaleLowerCase("vi");
+      if(searchQuery&&!haystack.includes(searchQuery))return false;
+      return true;
+    });
+    $("listHeading").textContent="Danh sách chuyên đề ("+filtered.length+" bài)";
+    $("grammarEmpty").hidden=filtered.length!==0;
+    grid.innerHTML="";
+    filtered.forEach(lesson=>{
+      const globalIdx=lessons.indexOf(lesson)+1;
+      const doneInfo=completed[lesson.id];
+      const card=document.createElement("button");
+      card.type="button";
+      card.className="lesson-card"+(doneInfo?" completed":"");
+      card.setAttribute("aria-label","Mở chuyên đề "+lesson.title);
+      const num=document.createElement("div");
+      num.className="lesson-num";
+      num.textContent=String(globalIdx).padStart(2,"0");
+      const body=document.createElement("div");
+      body.className="lesson-body";
+      const tags=document.createElement("div");
+      tags.className="lesson-tags";
+      const lvl=document.createElement("span");
+      lvl.className="tag-lvl";
+      lvl.textContent=lesson.level||"";
+      const topic=document.createElement("span");
+      topic.className="tag-topic";
+      topic.textContent=lesson.topic||"";
+      tags.append(lvl,topic);
+      if(doneInfo){
+        const done=document.createElement("span");
+        done.className="tag-done";
+        done.textContent="✓ Đã đạt "+doneInfo.score+"/"+doneInfo.total;
+        tags.appendChild(done);
+      }
+      const title=document.createElement("h3");
+      title.className="lesson-title";
+      title.textContent=lesson.title||"Chuyên đề ngữ pháp";
+      const meta=document.createElement("div");
+      meta.className="lesson-meta";
+      meta.textContent="Lý thuyết trọng tâm · "+(lesson.questionCount||40)+" câu bài tập";
+      body.append(tags,title,meta);
+      card.append(num,body);
+      card.addEventListener("click",()=>openModal(lesson,globalIdx,doneInfo));
+      grid.appendChild(card);
+    });
+  }
+  function openModal(lesson,indexNum,doneInfo){
+    selectedLesson=lesson;
+    $("gModalNum").textContent=String(indexNum).padStart(2,"0");
+    $("gModalMeta").textContent=(lesson.level||"")+" · "+(lesson.topic||"Ngữ pháp");
+    $("gModalTitle").textContent=lesson.title||"Chuyên đề ngữ pháp";
+    $("gModalQuestionCount").textContent=(lesson.questionCount||40)+" câu luyện tập";
+    if(doneInfo){
+      $("gModalStatusTitle").textContent="Đã hoàn thành ("+doneInfo.score+"/"+doneInfo.total+" câu)";
+      $("gModalStatusDesc").textContent="Bạn có thể ôn lại lý thuyết hoặc làm lại bài tập để củng cố.";
+    }else{
+      $("gModalStatusTitle").textContent="Chưa hoàn thành";
+      $("gModalStatusDesc").textContent="Chọn phần lý thuyết hoặc luyện tập để bắt đầu.";
+    }
+    $("grammarChoiceModal").classList.remove("hidden");
+    $("gModalTheoryBtn").focus();
+  }
+  function closeModal(){
+    $("grammarChoiceModal").classList.add("hidden");
+  }
+  $("gModalClose").addEventListener("click",closeModal);
+  $("grammarChoiceModal").addEventListener("click",e=>{
+    if(e.target.id==="grammarChoiceModal")closeModal();
+  });
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape")closeModal();
+  });
+  $("gModalTheoryBtn").addEventListener("click",()=>{
+    if(selectedLesson)window.location.href="grammar-lesson.html?id="+encodeURIComponent(selectedLesson.id)+"&tab=theory";
+  });
+  $("gModalPracticeBtn").addEventListener("click",()=>{
+    if(selectedLesson)window.location.href="grammar-lesson.html?id="+encodeURIComponent(selectedLesson.id)+"&tab=practice";
+  });
+  $("grammarSearch").addEventListener("input",e=>{
+    searchQuery=e.target.value.trim().toLocaleLowerCase("vi");
+    renderLessons();
+  });
+  if(!lessons.length){
+    $("listHeading").textContent="Không tải được dữ liệu ngữ pháp";
+    $("grammarEmpty").hidden=false;
+    $("grammarEmpty").textContent="Không tìm thấy dữ liệu Grammar. Hãy kiểm tra grammar-data.js.";
+  }else{
+    renderCefrStages();
+    renderTopics();
+    renderLessons();
+  }
 })();
+</script>
+</body>
+</html>
