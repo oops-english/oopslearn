@@ -355,8 +355,8 @@ function renderTests(){
   const reading=readingReady&&[1,2,3,4,5,6,7,8,9].includes(test);
   const st=document.createElement("span");st.className="status";st.textContent=ready||reading?"Available":"Coming soon";
   const h=document.createElement("h3");h.textContent="Test "+test;
-  const p=document.createElement("p");p.textContent=reading?"40 câu hỏi · 3 passages · đề bài và đáp án":ready?"40 câu hỏi · đề, đáp án và giải thích tiếng Việt · timed exam":"The source materials for this test have not been added yet.";
-  const btn=document.createElement("button");btn.className="primary";btn.type="button";btn.textContent=reading?"Open Reading test":ready?"Start test":"Not available";btn.disabled=!(ready||reading);
+  const p=document.createElement("p");p.textContent=reading?"40 câu hỏi · 3 passages · luyện tập có thời gian 60 phút":ready?"40 câu hỏi · đề, đáp án và giải thích tiếng Việt · timed exam":"The source materials for this test have not been added yet.";
+  const btn=document.createElement("button");btn.className="primary";btn.type="button";btn.textContent=reading?"Start timed practice":ready?"Start test":"Not available";btn.disabled=!(ready||reading);
   if(ready)btn.addEventListener("click",()=>openTest(test));
   if(reading)btn.addEventListener("click",()=>{window.location.href="./reading-vol9-test"+test+".html";});
   c.append(st,h,p,btn);grid.append(c);
