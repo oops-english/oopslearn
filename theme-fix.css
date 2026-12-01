@@ -1,3 +1,13 @@
+/* Oops! unified typography: one font family across every page and component. */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap');
+:root {
+  --oops-font: "Be Vietnam Pro", Arial, sans-serif;
+}
+html, body, body *,
+button, input, textarea, select, option {
+  font-family: var(--oops-font) !important;
+}
+
 /* Oops! — fixed single-theme system, matched to the original Home design */
 :root {
   --oops-bg: #0d1d1b;
