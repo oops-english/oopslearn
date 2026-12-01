@@ -3,317 +3,214 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ngữ pháp CEFR A1–C2 | Oops!</title>
+<title>Ngữ pháp CEFR A1-C2 | Oops!</title>
 <link rel="stylesheet" href="theme-fix.css">
 <style>
-:root {
-  --ff-bg: #f6f8f7;
-  --ff-surface: #ffffff;
-  --ff-deep: #0b3b38;
-  --ff-teal: #175c57;
-  --ff-accent: #2cb5a3;
-  --ff-mint: #e3f5f1;
-  --ff-ink: #112e2c;
-  --ff-muted: #5a7370;
-  --ff-line: #dce7e4;
-  --ff-gold: #f4bd32;
-}
-* { box-sizing: border-box; }
-body { margin: 0; font-family: "Be Vietnam Pro", system-ui, sans-serif; background: var(--ff-bg); color: var(--ff-ink); line-height: 1.6; }
-.topbar {
-  position: sticky; top: 0; z-index: 30;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 14px clamp(18px, 5vw, 64px);
-  background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--ff-line);
-}
-.logo { font-weight: 900; font-size: 26px; color: var(--ff-deep); text-decoration: none; letter-spacing: -1px; }
-.logo span { color: var(--ff-accent); }
-.top-actions { display: flex; gap: 10px; align-items: center; }
-.pill-btn {
-  border: 1px solid var(--ff-line); background: var(--ff-surface); color: var(--ff-deep);
-  padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: none;
-}
-.pill-btn:hover { border-color: var(--ff-accent); background: var(--ff-mint); }
-
-main { width: min(1120px, 92%); margin: 32px auto 72px; }
-
-.hero-card {
-  background: linear-gradient(135deg, #0b3b38 0%, #155954 100%);
-  color: #fff; border-radius: 26px; padding: clamp(24px, 4vw, 40px);
-  margin-bottom: 28px; box-shadow: 0 14px 34px rgba(11, 59, 56, 0.14);
-}
-.hero-badge {
-  display: inline-block; background: rgba(44, 181, 163, 0.22); color: #7ef2e2;
-  padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase;
-}
-.hero-card h1 { margin: 10px 0 8px; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.8px; }
-.hero-card p { margin: 0; color: #cde6e1; max-width: 680px; font-size: 15px; }
-
-.section-title { font-size: 18px; font-weight: 800; color: var(--ff-deep); margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
-.cefr-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin-bottom: 28px; }
-.cefr-card {
-  background: var(--ff-surface); border: 2px solid var(--ff-line); border-radius: 18px;
-  padding: 14px 12px; text-align: left; cursor: pointer; transition: 0.18s;
-}
-.cefr-card:hover { transform: translateY(-2px); border-color: var(--ff-accent); }
-.cefr-card.active { background: var(--ff-deep); color: #fff; border-color: var(--ff-deep); }
-.cefr-level { font-size: 18px; font-weight: 900; color: var(--ff-accent); }
-.cefr-card.active .cefr-level { color: var(--ff-gold); }
-.cefr-name { font-size: 12px; font-weight: 700; margin: 2px 0 6px; }
-.cefr-progress { font-size: 11px; color: var(--ff-muted); }
-.cefr-card.active .cefr-progress { color: #bfe0da; }
-.bar-track { height: 6px; background: #e3ecea; border-radius: 99px; overflow: hidden; margin-top: 6px; }
-.cefr-card.active .bar-track { background: rgba(255,255,255,0.18); }
-.bar-fill { height: 100%; background: var(--ff-accent); border-radius: 99px; transition: width 0.3s; }
-.cefr-card.active .bar-fill { background: var(--ff-gold); }
-
-.filter-bar {
-  display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
-  background: var(--ff-surface); border: 1px solid var(--ff-line); border-radius: 18px;
-  padding: 14px 18px; margin-bottom: 22px;
-}
-.topic-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-.topic-pill {
-  border: 1px solid var(--ff-line); background: var(--ff-bg); color: var(--ff-ink);
-  padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
-}
-.topic-pill.active { background: var(--ff-teal); color: #fff; border-color: var(--ff-teal); }
-.search-box {
-  min-width: 240px; padding: 9px 14px; border-radius: 12px;
-  border: 1px solid var(--ff-line); font: inherit; font-size: 14px; background: var(--ff-bg);
-}
-
-.lesson-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.lesson-card {
-  display: flex; align-items: flex-start; gap: 16px;
-  background: var(--ff-surface); border: 1.5px solid var(--ff-line); border-radius: 20px;
-  padding: 20px; text-align: left; cursor: pointer; transition: 0.18s; width: 100%;
-}
-.lesson-card:hover { border-color: var(--ff-accent); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(11, 59, 56, 0.06); }
-.lesson-num {
-  width: 52px; height: 52px; border-radius: 15px; flex: none;
-  background: var(--ff-mint); color: var(--ff-deep); font-weight: 900; font-size: 18px;
-  display: grid; place-items: center;
-}
-.lesson-card.completed .lesson-num { background: #d1fae5; color: #065f46; }
-.lesson-body { flex: 1; min-width: 0; }
-.lesson-tags { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 5px; }
-.tag-lvl { background: var(--ff-deep); color: #fff; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px; }
-.tag-topic { font-size: 12px; font-weight: 700; color: var(--ff-teal); }
-.tag-done { background: #d1fae5; color: #065f46; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px; }
-.lesson-title { margin: 0 0 6px; font-size: 16px; font-weight: 800; color: var(--ff-ink); line-height: 1.4; }
-.lesson-meta { font-size: 13px; color: var(--ff-muted); }
-
-/* Hộp thoại Modal chọn Lý thuyết / Bài tập */
-.gmodal-backdrop {
-  position: fixed; inset: 0; z-index: 9999;
-  background: rgba(6, 26, 25, 0.75); backdrop-filter: blur(6px);
-  display: flex; align-items: center; justify-content: center; padding: 16px;
-}
-.gmodal-backdrop.hidden { display: none !important; }
-.gmodal-box {
-  width: 100%; max-width: 560px; border-radius: 26px;
-  background: #112b29; color: #f2fbf9; border: 1px solid rgba(255,255,255,0.14);
-  padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,0.5); position: relative;
-}
-.gmodal-close {
-  position: absolute; top: 18px; right: 18px; width: 38px; height: 38px;
-  border-radius: 50%; border: 1px solid rgba(255,255,255,0.2);
-  background: rgba(255,255,255,0.08); color: #fff; font-size: 16px; cursor: pointer;
-}
-.gmodal-top { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; padding-right: 36px; }
-.gmodal-num {
-  width: 60px; height: 60px; border-radius: 18px; flex: none;
-  background: #1b4743; color: #5ce1cf; font-weight: 900; font-size: 22px;
-  display: grid; place-items: center;
-}
-.gmodal-meta { font-size: 12px; font-weight: 700; color: #8ad3c8; text-transform: uppercase; letter-spacing: 0.7px; }
-.gmodal-title { margin: 4px 0 0; font-size: 19px; line-height: 1.35; color: #ffffff; }
-.gmodal-status {
-  background: #183b38; border: 1px solid rgba(92, 225, 207, 0.22);
-  border-radius: 15px; padding: 14px 16px; margin-bottom: 22px;
-}
-.gmodal-status strong { display: block; font-size: 14px; color: #fff; margin-bottom: 3px; }
-.gmodal-status span { font-size: 13px; color: #b7d6d0; }
-.gmodal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.gmodal-choice {
-  padding: 18px 14px; border-radius: 18px; text-align: center; cursor: pointer;
-  border: 2px solid #356e68; background: #183a37; color: #fff; transition: 0.15s;
-}
-.gmodal-choice:hover, .gmodal-choice.primary-choice { background: #20544f; border-color: #43c7b6; }
-.gmodal-choice strong { display: block; font-size: 16px; margin-bottom: 4px; }
-.gmodal-choice span { font-size: 12px; color: #a9ccc5; }
-
-/* Accessible Mode */
-body.accessible { background: #000; color: #fff; }
-body.accessible .topbar, body.accessible .cefr-card, body.accessible .filter-bar, body.accessible .lesson-card, body.accessible .gmodal-box {
-  background: #111 !important; color: #fff !important; border: 2px solid #fff !important;
-}
-body.accessible .lesson-title, body.accessible .cefr-level, body.accessible .gmodal-title { color: #ffeb3b !important; }
-body.accessible .gmodal-choice { background: #000 !important; border: 2px solid #ffeb3b !important; color: #ffeb3b !important; }
-
-@media (max-width: 960px) { .cefr-grid { grid-template-columns: repeat(4, 1fr); } }
-@media (max-width: 680px) {
-  .lesson-grid, .gmodal-actions { grid-template-columns: 1fr; }
-  .cefr-grid { grid-template-columns: repeat(2, 1fr); }
-}
+:root{--bg:#f4f7f6;--card:#fff;--deep:#0b3b38;--teal:#175c57;--accent:#2cb5a3;--mint:#e3f5f1;--ink:#112e2c;--muted:#5a7370;--line:#d5e2df;--gold:#f4bd32}
+*{box-sizing:border-box}
+body:not(.accessible){margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg)!important;color:var(--ink)!important;line-height:1.6}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(18px,5vw,64px);background:#fff!important;border-bottom:1px solid var(--line)}
+.logo{font-weight:900;font-size:26px;color:var(--deep)!important;text-decoration:none;letter-spacing:-1px}
+.logo span{color:var(--accent)}
+.pill-btn{border:1px solid var(--line);background:#fff!important;color:var(--deep)!important;padding:8px 14px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none}
+main{width:min(1120px,92%);margin:32px auto 72px}
+.hero-card{background:linear-gradient(135deg,#0b3b38,#155954);color:#fff;border-radius:26px;padding:clamp(24px,4vw,40px);margin-bottom:28px}
+.hero-badge{display:inline-block;background:rgba(44,181,163,.22);color:#7ef2e2;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:800;text-transform:uppercase}
+.hero-card h1{margin:10px 0 8px;font-size:clamp(28px,4vw,40px);color:#fff!important}
+.hero-card p{margin:0;color:#cde6e1!important;max-width:680px;font-size:15px}
+.section-title{font-size:19px;font-weight:800;color:var(--deep)!important;margin:0 0 14px}
+.cefr-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-bottom:28px}
+.cefr-card{background:#fff!important;color:var(--ink)!important;border:2px solid var(--line);border-radius:18px;padding:14px 12px;text-align:left;cursor:pointer;transition:.18s}
+.cefr-card.active{background:var(--deep)!important;color:#fff!important;border-color:var(--deep)}
+.cefr-level{font-size:18px;font-weight:900;color:var(--accent)}
+.cefr-card.active .cefr-level{color:var(--gold)}
+.cefr-name{font-size:12px;font-weight:700;margin:2px 0 6px}
+.cefr-progress{font-size:11px;color:var(--muted)}
+.cefr-card.active .cefr-progress{color:#bfe0da}
+.bar-track{height:6px;background:#e3ecea;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar-fill{height:100%;background:var(--accent);border-radius:99px}
+.cefr-card.active .bar-fill{background:var(--gold)}
+.filter-bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;background:#fff!important;border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-bottom:22px}
+.topic-pills{display:flex;flex-wrap:wrap;gap:8px}
+.topic-pill{border:1px solid var(--line);background:var(--bg)!important;color:var(--ink)!important;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer}
+.topic-pill.active{background:var(--teal)!important;color:#fff!important;border-color:var(--teal)}
+.search-box{min-width:250px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);font:inherit;font-size:14px;background:var(--bg)!important;color:var(--ink)!important}
+.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lesson-card{display:flex;align-items:flex-start;gap:16px;background:#fff!important;color:var(--ink)!important;border:1.5px solid var(--line);border-radius:20px;padding:20px;text-align:left;cursor:pointer;width:100%}
+.lesson-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.lesson-num{width:52px;height:52px;border-radius:15px;flex:none;background:var(--mint);color:var(--deep);font-weight:900;font-size:18px;display:grid;place-items:center}
+.lesson-card.completed .lesson-num{background:#d1fae5;color:#065f46}
+.lesson-body{flex:1;min-width:0}
+.lesson-tags{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:5px}
+.tag-lvl{background:var(--deep);color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:6px}
+.tag-topic{font-size:12px;font-weight:700;color:var(--teal)}
+.tag-done{background:#d1fae5;color:#065f46;font-size:11px;font-weight:800;padding:2px 8px;border-radius:6px}
+.lesson-title{margin:0 0 6px;font-size:16px;font-weight:800;color:var(--ink)!important;line-height:1.4}
+.lesson-meta{font-size:13px;color:var(--muted)!important}
+.gmodal-backdrop{position:fixed;inset:0;z-index:9999;background:rgba(6,26,25,.78);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px}
+.gmodal-backdrop.hidden{display:none!important}
+.gmodal-box{width:100%;max-width:560px;border-radius:26px;background:#112b29;color:#f2fbf9;border:1px solid rgba(255,255,255,.16);padding:28px;position:relative}
+.gmodal-close{position:absolute;top:18px;right:18px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:16px;cursor:pointer}
+.gmodal-top{display:flex;align-items:center;gap:16px;margin-bottom:18px;padding-right:36px}
+.gmodal-num{width:60px;height:60px;border-radius:18px;flex:none;background:#1b4743;color:#5ce1cf;font-weight:900;font-size:22px;display:grid;place-items:center}
+.gmodal-meta{font-size:12px;font-weight:700;color:#8ad3c8;text-transform:uppercase}
+.gmodal-title{margin:4px 0 0;font-size:19px;font-weight:800;line-height:1.35;color:#fff!important}
+.gmodal-status{background:#183b38;border:1px solid rgba(92,225,207,.25);border-radius:15px;padding:14px 16px;margin-bottom:22px}
+.gmodal-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gmodal-choice{padding:18px 14px;border-radius:18px;text-align:center;cursor:pointer;border:2px solid #356e68;background:#183a37;color:#fff}
+.gmodal-choice:hover,.gmodal-choice.primary-choice{background:#20544f;border-color:#43c7b6}
+.gmodal-choice span{font-size:12px;color:#a9ccc5}
+@media(max-width:960px){.cefr-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:680px){.lesson-grid,.gmodal-actions{grid-template-columns:1fr}.cefr-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
 <header class="topbar">
   <a class="logo" href="index.html">Oops<span>!</span></a>
-  <div class="top-actions">
-    <a class="pill-btn" href="index.html">← Trang chủ</a>
+  <div style="display:flex;gap:10px">
+    <a class="pill-btn" href="index.html">Trang chủ</a>
     <button class="pill-btn" id="modeBtn" type="button">Accessible Mode</button>
   </div>
 </header>
-
 <main id="main-content">
   <section class="hero-card">
-    <span class="hero-badge">Lộ trình Ngữ pháp CEFR A1 – C2</span>
+    <span class="hero-badge">Lộ trình Ngữ pháp CEFR A1 - C2</span>
     <h1>Grammar Lab</h1>
     <p>Học theo từng chặng từ cơ bản đến nâng cao. Mỗi chuyên đề đều có phần lý thuyết cô đọng và hệ thống bài tập tự chấm kèm giải thích chi tiết.</p>
   </section>
-
   <h2 class="section-title">1. Chọn chặng trình độ CEFR</h2>
   <div class="cefr-grid" id="cefrGrid"></div>
-
   <div class="filter-bar">
     <div class="topic-pills" id="topicPills"></div>
-    <input type="search" id="grammarSearch" class="search-box" placeholder="Tìm chuyên đề (VD: Thì, Bị động, Đảo ngữ...)" aria-label="Tìm chuyên đề ngữ pháp">
+    <input type="search" id="grammarSearch" class="search-box" placeholder="Tìm chuyên đề...">
   </div>
-
   <h2 class="section-title" id="listHeading">Danh sách chuyên đề</h2>
   <div class="lesson-grid" id="lessonGrid"></div>
 </main>
-
-<!-- Modal chọn Lý thuyết / Bài tập -->
-<div id="grammarChoiceModal" class="gmodal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gModalTitle">
+<div id="grammarChoiceModal" class="gmodal-backdrop hidden" role="dialog" aria-modal="true">
   <div class="gmodal-box">
-    <button type="button" class="gmodal-close" id="gModalClose" aria-label="Đóng hộp thoại">✕</button>
+    <button type="button" class="gmodal-close" id="gModalClose">X</button>
     <div class="gmodal-top">
       <div class="gmodal-num" id="gModalNum">01</div>
       <div>
-        <div class="gmodal-meta" id="gModalMeta">A1 · Ngữ pháp</div>
+        <div class="gmodal-meta" id="gModalMeta">A1</div>
+        <div class="gmodal-title" id="gModalTitle">Tên chuyên đề</div>
+      </div>
+    </div>
+    <div class="gmodal-status">
+      <div id="gModalStatusTitle" style="font-weight:700;color:#fff;margin-bottom:3px">Chưa làm bài</div>
+      <span id="gModalStatusDesc" style="font-size:13px;color:#b7d6d0">Bắt đầu phần học hoặc luyện tập ngay.</span>
+    </div>
+    <div class="gmodal-actions">
+      <button type="button" class="gmodal-choice primary-choice" id="gModalTheoryBtn">
+        <div style="font-weight:800;font-size:16px;margin-bottom:4px">Lý thuyết</div>
+        <span>Toàn bộ lý thuyết và ví dụ</span>
+      </button>
+      <button type="button" class="gmodal-choice" id="gModalPracticeBtn">
+        <div style="font-weight:800;font-size:16px;margin-bottom:4px">Bài tập</div>
+        <span id="gModalQuestionCount">40 câu luyện tập</span>
+      </button>
+    </div>
+  </div>
+</div>
+<script src="accessibility.js"></script>
+<script src="settings.js"></script>
+<script src="tracker.js"></script>
 <script src="grammar-data.js"></script>
 <script>
 (function () {
-"use strict";
-const lessons = Array.isArray(window.OOPS_GRAMMAR_DATA) ? window.OOPS_GRAMMAR_DATA : [];
-const CEFR_META = [
-{ level: "ALL", name: "Tất cả chặng" },
-{ level: "A1", name: "Căn bản" },
-{ level: "A2", name: "Sơ cấp" },
-{ level: "B1", name: "Trung cấp" },
-{ level: "B2", name: "Trung cao cấp" },
-{ level: "C1", name: "Cao cấp" },
-{ level: "C2", name: "Thành thạo" }
-];
-let activeLevel = "ALL", activeTopic = "ALL", searchQuery = "", selectedLesson = null;
-const $ = id => document.getElementById(id);
-function getCompletedMap() {
- try { return JSON.parse(localStorage.getItem("oopsGrammarCompleted") || "{}"); }
- catch (_) { return {}; }
-}
-function renderCefrStages() {
- const grid = $("cefrGrid"), completed = getCompletedMap();
- grid.innerHTML = "";
- CEFR_META.forEach(item => {
-  const subset = item.level === "ALL" ? lessons : lessons.filter(l => l.level === item.level);
-  const doneCount = subset.filter(l => completed[l.id]).length;
-  const pct = subset.length ? Math.round(doneCount / subset.length * 100) : 0;
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "cefr-card" + (activeLevel === item.level ? " active" : "");
-  btn.innerHTML = `<div class="cefr-level">${item.level === "ALL" ? "A1–C2" : item.level}</div>
-   <div class="cefr-name">${item.name}</div>
-   <div class="cefr-progress">${doneCount}/${subset.length} bài hoàn thành</div>
-   <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>`;
-  btn.addEventListener("click", () => { activeLevel = item.level; renderCefrStages(); renderLessons(); });
-  grid.appendChild(btn);
- });
-}
-function renderTopics() {
- const wrap = $("topicPills");
- const topics = ["ALL", ...new Set(lessons.map(l => l.topic).filter(Boolean))];
- wrap.innerHTML = "";
- topics.forEach(tp => {
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "topic-pill" + (activeTopic === tp ? " active" : "");
-  btn.textContent = tp === "ALL" ? "Tất cả chủ đề" : tp;
-  btn.addEventListener("click", () => { activeTopic = tp; renderTopics(); renderLessons(); });
-  wrap.appendChild(btn);
- });
-}
-function renderLessons() {
- const grid = $("lessonGrid"), completed = getCompletedMap();
- const filtered = lessons.filter(l => {
-  if (activeLevel !== "ALL" && l.level !== activeLevel) return false;
-  if (activeTopic !== "ALL" && l.topic !== activeTopic) return false;
-  if (searchQuery && !String(l.title || "").toLowerCase().includes(searchQuery)) return false;
-  return true;
- });
- $("listHeading").textContent = `Danh sách chuyên đề (${filtered.length} bài)`;
- grid.innerHTML = "";
- $("grammarEmpty")?.toggleAttribute("hidden", filtered.length !== 0);
- filtered.forEach(lesson => {
-  const globalIdx = lessons.indexOf(lesson) + 1, doneInfo = completed[lesson.id];
-  const card = document.createElement("button");
-  card.type = "button";
-  card.className = "lesson-card" + (doneInfo ? " completed" : "");
-  card.innerHTML = `<div class="lesson-num">${String(globalIdx).padStart(2, "0")}</div>
-   <div class="lesson-body">
-    <div class="lesson-tags"><span class="tag-lvl">${lesson.level}</span><span class="tag-topic">${lesson.topic || "Ngữ pháp"}</span>${doneInfo ? `<span class="tag-done">✓ Đã đạt ${doneInfo.score}/${doneInfo.total}</span>` : ""}</div>
-    <h3 class="lesson-title">${lesson.title}</h3>
-    <div class="lesson-meta">Lý thuyết trọng tâm · ${lesson.questionCount || 40} câu bài tập & giải thích</div>
-   </div>`;
-  card.addEventListener("click", () => openModal(lesson, globalIdx, doneInfo));
-  grid.appendChild(card);
- });
-}
-function openModal(lesson, indexNum, doneInfo) {
- selectedLesson = lesson;
- $("gModalNum").textContent = String(indexNum).padStart(2, "0");
- $("gModalMeta").textContent = `${lesson.level} · ${lesson.topic || "Ngữ pháp"}`;
- $("gModalTitle").textContent = lesson.title;
- $("gModalQuestionCount").textContent = `${lesson.questionCount || 40} câu`;
- if (doneInfo) {
-  $("gModalStatusTitle").textContent = `Đã hoàn thành (${doneInfo.score}/${doneInfo.total} câu)`;
-  $("gModalStatusDesc").textContent = "Bạn có thể ôn lại toàn bộ lý thuyết hoặc làm lại bài tập để củng cố.";
- } else {
-  $("gModalStatusTitle").textContent = "Chưa làm bài";
-  $("gModalStatusDesc").textContent = "Bắt đầu phần học, sau đó hoàn thành bài kiểm tra để lưu điểm.";
- }
- $("grammarChoiceModal").classList.remove("hidden");
- $("gModalTheoryBtn").focus();
-}
-function closeModal() { $("grammarChoiceModal").classList.add("hidden"); }
-$("gModalClose").addEventListener("click", closeModal);
-$("grammarChoiceModal").addEventListener("click", e => { if (e.target.id === "grammarChoiceModal") closeModal(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
-$("gModalTheoryBtn").addEventListener("click", () => {
- if (selectedLesson) location.href = `grammar-lesson.html?id=${encodeURIComponent(selectedLesson.id)}&tab=theory`;
-});
-$("gModalPracticeBtn").addEventListener("click", () => {
- if (selectedLesson) location.href = `grammar-lesson.html?id=${encodeURIComponent(selectedLesson.id)}&tab=practice`;
-});
-$("grammarSearch").addEventListener("input", e => { searchQuery = e.target.value.trim().toLowerCase(); renderLessons(); });
-const modeBtn = $("modeBtn");
-function setAccessible(on) {
- document.body.classList.toggle("accessible", on);
- modeBtn.setAttribute("aria-pressed", String(on));
- modeBtn.textContent = on ? "Normal Mode" : "Accessible Mode";
- try { localStorage.setItem("oopsAccessibleMode", on ? "1" : "0"); } catch (_) {}
-}
-modeBtn.addEventListener("click", () => setAccessible(!document.body.classList.contains("accessible")));
-try { setAccessible(localStorage.getItem("oopsAccessibleMode") === "1"); } catch (_) { setAccessible(false); }
-if (!lessons.length) {
- $("grammarEmpty").hidden = false;
- $("grammarEmpty").textContent = "Chưa tải được dữ liệu ngữ pháp. Hãy tải lại trang.";
-} else {
- renderCefrStages(); renderTopics(); renderLessons();
-}
+  "use strict";
+  const lessons = Array.isArray(window.OOPS_GRAMMAR_DATA) ? window.OOPS_GRAMMAR_DATA : [];
+  const CEFR_META = [
+    { level: "ALL", name: "Tất cả" },
+    { level: "A1", name: "Căn bản" },
+    { level: "A2", name: "Sơ cấp" },
+    { level: "B1", name: "Trung cấp" },
+    { level: "B2", name: "Trung cao" },
+    { level: "C1", name: "Cao cấp" },
+    { level: "C2", name: "Thành thạo" }
+  ];
+  let activeLevel = "ALL", activeTopic = "ALL", searchQuery = "", selectedLesson = null;
+
+  function getCompletedMap() {
+    try { return JSON.parse(localStorage.getItem("oopsGrammarCompleted") || "{}"); } catch (e) { return {}; }
+  }
+
+  function renderCefrStages() {
+    const grid = document.getElementById("cefrGrid");
+    const completed = getCompletedMap();
+    grid.innerHTML = "";
+    CEFR_META.forEach(function (item) {
+      const subset = item.level === "ALL" ? lessons : lessons.filter(function (l) { return l.level === item.level; });
+      const doneCount = subset.filter(function (l) { return completed[l.id]; }).length;
+      const pct = subset.length ? Math.round((doneCount / subset.length) * 100) : 0;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cefr-card" + (activeLevel === item.level ? " active" : "");
+      btn.innerHTML = '<div class="cefr-level">' + (item.level === "ALL" ? "A1-C2" : item.level) + '</div><div class="cefr-name">' + item.name + '</div><div class="cefr-progress">' + doneCount + '/' + subset.length + ' bài</div><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div>';
+      btn.addEventListener("click", function () { activeLevel = item.level; renderCefrStages(); renderLessons(); });
+      grid.appendChild(btn);
+    });
+  }
+
+  function renderTopics() {
+    const wrap = document.getElementById("topicPills");
+    const topics = ["ALL"].concat(Array.from(new Set(lessons.map(function (l) { return l.topic; }).filter(Boolean))));
+    wrap.innerHTML = "";
+    topics.forEach(function (tp) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "topic-pill" + (activeTopic === tp ? " active" : "");
+      btn.textContent = tp === "ALL" ? "Tất cả chủ đề" : tp;
+      btn.addEventListener("click", function () { activeTopic = tp; renderTopics(); renderLessons(); });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function renderLessons() {
+    const grid = document.getElementById("lessonGrid");
+    const completed = getCompletedMap();
+    const filtered = lessons.filter(function (l) {
+      if (activeLevel !== "ALL" && l.level !== activeLevel) return false;
+      if (activeTopic !== "ALL" && l.topic !== activeTopic) return false;
+      if (searchQuery && l.title.toLowerCase().indexOf(searchQuery) === -1) return false;
+      return true;
+    });
+    document.getElementById("listHeading").textContent = "Chuyên đề ngữ pháp (" + filtered.length + " bài)";
+    grid.innerHTML = "";
+    filtered.forEach(function (lesson) {
+      const globalIdx = lessons.indexOf(lesson) + 1;
+      const doneInfo = completed[lesson.id];
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "lesson-card" + (doneInfo ? " completed" : "");
+      card.innerHTML = '<div class="lesson-num">' + String(globalIdx).padStart(2, "0") + '</div><div class="lesson-body"><div class="lesson-tags"><span class="tag-lvl">' + lesson.level + '</span><span class="tag-topic">' + lesson.topic + '</span>' + (doneInfo ? '<span class="tag-done">Đã đạt ' + doneInfo.score + '/' + doneInfo.total + '</span>' : '') + '</div><div class="lesson-title">' + lesson.title + '</div><div class="lesson-meta">Lý thuyết trọng tâm · ' + (lesson.questionCount || 40) + ' câu bài tập</div></div>';
+      card.addEventListener("click", function () { openModal(lesson, globalIdx, doneInfo); });
+      grid.appendChild(card);
+    });
+  }
+
+  function openModal(lesson, indexNum, doneInfo) {
+    selectedLesson = lesson;
+    document.getElementById("gModalNum").textContent = String(indexNum).padStart(2, "0");
+    document.getElementById("gModalMeta").textContent = lesson.level + " · " + lesson.topic;
+    document.getElementById("gModalTitle").textContent = lesson.title;
+    document.getElementById("gModalQuestionCount").textContent = (lesson.questionCount || 40) + " câu";
+    document.getElementById("gModalStatusTitle").textContent = doneInfo ? ("Đã hoàn thành (" + doneInfo.score + "/" + doneInfo.total + " câu)") : "Chưa làm bài";
+    document.getElementById("grammarChoiceModal").classList.remove("hidden");
+  }
+
+  function closeModal() { document.getElementById("grammarChoiceModal").classList.add("hidden"); }
+  document.getElementById("gModalClose").addEventListener("click", closeModal);
+  document.getElementById("grammarChoiceModal").addEventListener("click", function (e) { if (e.target.id === "grammarChoiceModal") closeModal(); });
+  document.getElementById("gModalTheoryBtn").addEventListener("click", function () { if (selectedLesson) window.location.href = "grammar-lesson.html?id=" + encodeURIComponent(selectedLesson.id) + "&tab=theory"; });
+  document.getElementById("gModalPracticeBtn").addEventListener("click", function () { if (selectedLesson) window.location.href = "grammar-lesson.html?id=" + encodeURIComponent(selectedLesson.id) + "&tab=practice"; });
+  document.getElementById("grammarSearch").addEventListener("input", function (e) { searchQuery = e.target.value.trim().toLowerCase(); renderLessons(); });
+
+  renderCefrStages();
+  renderTopics();
+  renderLessons();
 })();
 </script>
+</body>
+</html>
