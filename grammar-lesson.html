@@ -180,7 +180,7 @@ body.accessible .opt-btn, body.accessible .text-input { background: #000 !import
 
   function cleanText(value) {
     return String(value || "")
-      .replace(/<PARSED TEXT PAGE:[^>]*>/gi, "")
+      .replace(/<PARSED TEXT FOR PAGE:[^>]*>/gi, "")
       .replace(/\r/g, "")
       .replace(/[ \t]+/g, " ")
       .trim();
