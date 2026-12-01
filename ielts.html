@@ -332,7 +332,7 @@ const state={skill:"listening",test:null,part:1,mode:null,current:1,answers:{},f
 function show(screen){["hubScreen","libraryScreen","practiceScreen"].forEach(id=>$(id).classList.toggle("hidden",id!==screen));}
 function setHeading(title,subtitle){$("pageTitle").textContent=title;$("pageSubtitle").textContent=subtitle;}
 function openSkill(skill){
- if(skill==="writing"||skill==="speaking"){setHeading(skill.charAt(0).toUpperCase()+skill.slice(1)+" practice","This skill has its own development space planned. Listening and Reading are being integrated first.");show("hubScreen");return;}
+ if(skill==="writing"){window.location.href="./writing.html";return;} if(skill==="speaking"){setHeading("Speaking practice","Speaking practice is being developed.");show("hubScreen");return;}
  state.skill=skill;state.test=null;
  const listening=skill==="listening";$("skillHeading").textContent=listening?"Listening":"Reading";
  $("libraryIntro").textContent=listening?"Choose a source, volume and Listening test.":"Choose a source, volume and Reading test.";
