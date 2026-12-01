@@ -511,3 +511,34 @@ body.accessible option{background:#000!important;color:#fff!important}
 body.accessible :is(button,a,input,textarea,select,summary,[tabindex]):focus-visible{outline:4px solid #ffeb3b!important;outline-offset:4px!important;box-shadow:0 0 0 2px #000!important}
 body.accessible main:focus{outline:none!important}
 body.accessible .oops-skip-link:focus{background:#ffeb3b!important;color:#000!important}
+
+
+/* Global contrast repair: header navigation/back pills must never inherit
+   the pale muted text reserved for navigation links on dark backgrounds. */
+body:not(.accessible) header:not(.site-header) > a:not(.logo),
+body:not(.accessible) header:not(.site-header) a.back,
+body:not(.accessible) header:not(.site-header) a.back-home,
+body:not(.accessible) header:not(.site-header) a.back-link,
+body:not(.accessible) header:not(.site-header) a.pill-btn {
+  color: #173e39 !important;
+  background: #e9f4e9 !important;
+  border: 1px solid #b9d9cc !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+  font-weight: 800 !important;
+}
+body:not(.accessible) header:not(.site-header) > a:not(.logo):hover,
+body:not(.accessible) header:not(.site-header) a.back:hover,
+body:not(.accessible) header:not(.site-header) a.back-home:hover,
+body:not(.accessible) header:not(.site-header) a.back-link:hover,
+body:not(.accessible) header:not(.site-header) a.pill-btn:hover {
+  color: #073d3b !important;
+  background: #cce9dc !important;
+  border-color: #43c7b6 !important;
+}
+body:not(.accessible) header:not(.site-header) > a:not(.logo):focus-visible,
+body:not(.accessible) header:not(.site-header) a.back-home:focus-visible,
+body:not(.accessible) header:not(.site-header) a.pill-btn:focus-visible {
+  outline: 3px solid #f4bd36 !important;
+  outline-offset: 3px !important;
+}
