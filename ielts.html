@@ -346,13 +346,21 @@ function renderTests(){
  const source=$("sourceSelect").value,volume=$("volumeSelect").value,tests=source==="VOL"&&volume==="9"?data[state.skill]:[];
  const grid=$("testGrid");grid.innerHTML="";
  const listeningReady=state.skill==="listening"&&source==="VOL"&&volume==="9";
- const readingReady=false;
- $("testDescription").textContent=listeningReady?"VOL 9 · Listening · Test 1–6 đã có đề, đáp án và giải thích tiếng Việt. Audio được phát từ GitHub.":state.skill==="reading"?"VOL 9 · Reading · Chưa kết nối đúng đề Reading Test 1; đề đang được khóa để tránh hiển thị nhầm nội dung Listening.":"No test data has been imported for this selection yet.";
- if(state.skill==="reading"){
-  const c=document.createElement("article");c.className="test-card";const st=document.createElement("span");st.className="status";st.textContent="Not available";const h=document.createElement("h3");h.textContent="Reading · VOL 9 · Test 1";const p=document.createElement("p");p.textContent="Đề Reading gốc chưa được liên kết vào giao diện. Bài thi được tạm khóa để không mở nhầm câu hỏi Listening.";const b=document.createElement("button");b.className="primary";b.type="button";b.textContent="Đang cập nhật đề Reading";b.disabled=true;c.append(st,h,p,b);grid.append(c);return;
- }
+ const readingReady=state.skill==="reading"&&source==="VOL"&&volume==="9";
+ $("testDescription").textContent=listeningReady?"VOL 9 · Listening · Test 1–6 đã có đề, đáp án và giải thích tiếng Việt. Audio được phát từ GitHub.":readingReady?"VOL 9 · Reading · Đã bổ sung đề và đáp án Test 1–9. Chọn một bài để mở tài liệu.":"No test data has been imported for this selection yet.";
  if(!tests.length){const b=document.createElement("article");b.className="test-card";b.innerHTML="<h3>Materials not added yet</h3><p>Choose VOL 9 to view the currently identified test list.</p>";grid.append(b);return;}
- tests.forEach(test=>{const c=document.createElement("article");c.className="test-card";const ready=state.skill==="listening"&&[1,2,3,4,5,6].includes(test);const st=document.createElement("span");st.className="status";st.textContent=ready?"Available":"Coming soon";const h=document.createElement("h3");h.textContent="Test "+test;const p=document.createElement("p");p.textContent=ready?"40 câu hỏi · đề, đáp án và giải thích tiếng Việt · timed exam":"The source materials for this test have not been added yet.";const b=document.createElement("button");b.className="primary";b.type="button";b.textContent=ready?"Start test":"Not available";b.disabled=!ready;if(ready)b.addEventListener("click",()=>openTest(test));c.append(st,h,p,b);grid.append(c);});
+ tests.forEach(test=>{
+  const c=document.createElement("article");c.className="test-card";
+  const ready=listeningReady&&[1,2,3,4,5,6].includes(test);
+  const reading=readingReady&&[1,2,3,4,5,6,7,8,9].includes(test);
+  const st=document.createElement("span");st.className="status";st.textContent=ready||reading?"Available":"Coming soon";
+  const h=document.createElement("h3");h.textContent="Test "+test;
+  const p=document.createElement("p");p.textContent=reading?"40 câu hỏi · 3 passages · đề bài và đáp án":ready?"40 câu hỏi · đề, đáp án và giải thích tiếng Việt · timed exam":"The source materials for this test have not been added yet.";
+  const btn=document.createElement("button");btn.className="primary";btn.type="button";btn.textContent=reading?"Open Reading test":ready?"Start test":"Not available";btn.disabled=!(ready||reading);
+  if(ready)btn.addEventListener("click",()=>openTest(test));
+  if(reading)btn.addEventListener("click",()=>{window.location.href="./reading-vol9-test"+test+".html";});
+  c.append(st,h,p,btn);grid.append(c);
+ });
 }
 function openTest(test){
  state.test=test;const source=$("sourceSelect").value,volume=$("volumeSelect").value;
