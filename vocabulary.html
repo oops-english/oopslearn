@@ -21435,6 +21435,7 @@ function renderDictionaryEntry(entries, query, vietnameseMeaning = "") {
     section.append(safeText("h3", meaning.partOfSpeech || "Meaning"));
     (meaning.definitions || []).slice(0, 4).forEach(def => {
       section.append(safeText("p", "• " + def.definition, "dictionary-definition"));
+      if (def.translation) section.append(safeText("p", "Nghĩa: " + def.translation, "dictionary-translation"));
       if (def.example) section.append(safeText("p", "“" + def.example + "”", "dictionary-example"));
       if (def.synonyms?.length) section.append(safeText("p", "Synonyms: " + def.synonyms.slice(0, 6).join(", "), "dictionary-extra"));
       if (def.antonyms?.length) section.append(safeText("p", "Antonyms: " + def.antonyms.slice(0, 6).join(", "), "dictionary-extra"));
@@ -21489,57 +21490,92 @@ if (entries.length) return entries;
 } catch (_) {}
 return null;
 }
+const CURATED_VIETNAMESE = {
+  documentary: {
+    summary: "Danh từ: phim tài liệu; chương trình tài liệu. Tính từ: thuộc về tài liệu; có tính chất tư liệu hoặc dựa trên tài liệu.",
+    meanings: {
+      noun: "Phim tài liệu; chương trình truyền hình hoặc phát thanh cung cấp thông tin, sự kiện có thật về một chủ đề.",
+      adjective: "Thuộc về tài liệu; được ghi nhận hoặc chứng minh bằng văn bản, hồ sơ."
+    }
+  }
+};
+
 async function searchDictionary(event) {
-event?.preventDefault();
-const query = $("dictionarySearch").value.trim();
-if (!query) return;
-const status = $("dictionaryStatus");
-const result = $("dictionaryResult");
-const cacheKey = `${dictionaryDirection}:${query.toLowerCase()}`;
-const cached = getDictCache()[cacheKey];
-if (cached) {
-status.textContent = "Loaded from offline cache.";
-renderDictionaryEntry(cached.entries, cached.english, cached.vietnameseMeaning);
-return;
-}
-result.hidden = true;
-result.innerHTML = "";
-status.textContent = "Searching across dictionary sources…";
-$("dictionarySubmit").disabled = true;
-try {
-let english = query;
-let vietnameseMeaning = "";
-if (dictionaryDirection === "vi-en") {
-vietnameseMeaning = query;
-const translated = await translateDictionaryText(query, "vi", "en");
-english = translated.replace(/[.!?]+$/, "").trim();
-} else {
-vietnameseMeaning = await translateDictionaryText(query, "en", "vi").catch(() => "");
-}
-let entries = await fetchOpenDictionaryEntry(english);
-if (!entries) {
-entries = [{
-word: english,
-phonetics: [],
-meanings: [{
-partOfSpeech: "Bilingual Translation",
-definitions: [{
-definition: dictionaryDirection === "vi-en"
-? `English expression for "${query}": ${english}`
-: (vietnameseMeaning || "No detailed English definition found."),
-example: "", synonyms: [], antonyms: []
-}]
-}]
-}];
-}
-saveDictCache(cacheKey, { entries, english, vietnameseMeaning });
-status.textContent = `Showing results for "${english}".`;
-renderDictionaryEntry(entries, english, vietnameseMeaning);
-} catch (err) {
-status.textContent = "Could not fetch dictionary data. Please check your connection.";
-} finally {
-$("dictionarySubmit").disabled = false;
-}
+  event?.preventDefault();
+  const query = $("dictionarySearch").value.trim();
+  if (!query) return;
+  const status = $("dictionaryStatus");
+  const result = $("dictionaryResult");
+  // Versioned cache prevents old, inaccurate machine translations from reappearing.
+  const cacheKey = `v2:${dictionaryDirection}:${query.toLowerCase()}`;
+  const cached = getDictCache()[cacheKey];
+  if (cached) {
+    status.textContent = "Loaded dictionary result.";
+    renderDictionaryEntry(cached.entries, cached.english, cached.vietnameseMeaning);
+    return;
+  }
+
+  result.hidden = true;
+  result.innerHTML = "";
+  status.textContent = "Looking up dictionary definitions…";
+  $("dictionarySubmit").disabled = true;
+
+  try {
+    let english = query;
+    let vietnameseMeaning = "";
+    let entries = null;
+
+    if (dictionaryDirection === "vi-en") {
+      vietnameseMeaning = query;
+      const translated = await translateDictionaryText(query, "vi", "en");
+      english = translated.replace(/[.!?]+$/, "").trim();
+      entries = await fetchOpenDictionaryEntry(english);
+    } else {
+      // Do not translate an isolated English word: that was causing context errors.
+      entries = await fetchOpenDictionaryEntry(english);
+      const curated = CURATED_VIETNAMESE[english.toLowerCase()];
+      if (curated) {
+        vietnameseMeaning = curated.summary;
+        (entries || []).forEach(entry => (entry.meanings || []).forEach(meaning => {
+          const pos = (meaning.partOfSpeech || "").toLowerCase();
+          const translated = pos.includes("noun") ? curated.meanings.noun
+            : pos.includes("adj") ? curated.meanings.adjective : "";
+          if (translated && meaning.definitions?.[0]) meaning.definitions[0].translation = translated;
+        }));
+      } else if (entries) {
+        // Translate full dictionary definitions rather than the ambiguous headword.
+        const tasks = [];
+        entries.forEach(entry => (entry.meanings || []).forEach(meaning => {
+          (meaning.definitions || []).slice(0, 3).forEach(def => {
+            tasks.push((async () => {
+              try { def.translation = await translateDictionaryText(def.definition, "en", "vi"); }
+              catch (_) { def.translation = ""; }
+            })());
+          });
+        }));
+        await Promise.all(tasks);
+        const firstTranslation = entries.flatMap(entry => entry.meanings || [])
+          .flatMap(meaning => meaning.definitions || [])
+          .map(def => def.translation).find(Boolean);
+        vietnameseMeaning = firstTranslation || "Chưa có bản dịch tiếng Việt đáng tin cậy cho từ này.";
+      }
+    }
+
+    if (!entries || !entries.length) {
+      status.textContent = dictionaryDirection === "vi-en"
+        ? `No English dictionary entry found for "${english}". Try another expression.`
+        : `No reliable dictionary entry found for "${query}".`;
+      return;
+    }
+
+    saveDictCache(cacheKey, { entries, english, vietnameseMeaning });
+    status.textContent = `Dictionary results for "${english}".`;
+    renderDictionaryEntry(entries, english, vietnameseMeaning);
+  } catch (err) {
+    status.textContent = "Could not fetch dictionary data. Please check your connection.";
+  } finally {
+    $("dictionarySubmit").disabled = false;
+  }
 }
 
 $("dictionaryForm").addEventListener("submit", searchDictionary);
