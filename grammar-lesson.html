@@ -159,35 +159,46 @@ body.accessible .opt-btn, body.accessible .text-input { background: #000 !import
 <script>
 (function () {
   "use strict";
-  const params = new URLSearchParams(window.location.search);
+  const params = new URLSearchParams(location.search);
   const lessonId = params.get("id");
-  const initialTab = params.get("tab") || "theory";
-  const lessons = Array.isArray(window.OOPS_GRAMMAR_DATA) ? window.OOPS_GRAMMAR_DATA : [];
-  const lesson = lessons.find(l => l.id === lessonId) || lessons;
+  const initialTab = params.get("tab") === "practice" ? "practice" : "theory";
+  const allLessons = Array.isArray(window.OOPS_GRAMMAR_DATA) ? window.OOPS_GRAMMAR_DATA : [];
+  const lesson = allLessons.find(item => item.id === lessonId);
+  const $ = id => document.getElementById(id);
 
   if (!lesson) {
-    document.getElementById("lessonTitle").textContent = "Không tìm thấy bài học.";
+    $("lessonTitle").textContent = "Không tìm thấy chuyên đề";
+    $("lessonMeta").textContent = "Dữ liệu bài học chưa được tải đúng";
+    $("theoryContent").textContent = "Hãy quay lại danh sách chuyên đề và mở bài học lại.";
+    $("goPracticeBtn").disabled = true;
+    $("tabPractice").disabled = true;
     return;
   }
 
-  document.getElementById("lessonMeta").textContent = `${lesson.level} · ${lesson.topic}`;
-  document.getElementById("lessonTitle").textContent = lesson.title;
+  $("lessonMeta").textContent = lesson.level + " · " + (lesson.topic || "Ngữ pháp");
+  $("lessonTitle").textContent = lesson.title;
 
-  function cleanText(raw) {
-    return String(raw || "").replace(/<PARSED TEXT FOR PAGE:[^>]*>/g, "").trim();
+  function cleanText(value) {
+    return String(value || "")
+      .replace(/<PARSED TEXT PAGE:[^>]*>/gi, "")
+      .replace(/\r/g, "")
+      .replace(/[ \t]+/g, " ")
+      .trim();
   }
 
   function renderTheory() {
-    const rawTheory = cleanText(lesson.sourceSections?.theory || "");
-    const container = document.getElementById("theoryContent");
-    const lines = rawTheory.split(/\n+/).map(s => s.trim()).filter(Boolean);
+    const raw = cleanText(lesson.sourceSections && lesson.sourceSections.theory || lesson.theory || "");
+    const container = $("theoryContent");
     container.innerHTML = "";
-
-    lines.forEach(line => {
+    if (!raw) {
+      container.textContent = "Tài liệu lý thuyết của chuyên đề này hiện chưa có nội dung.";
+      return;
+    }
+    raw.split(/\n+/).map(line => line.trim()).filter(Boolean).forEach(line => {
       const div = document.createElement("div");
-      if (/^(\d+\.|)/.test(line)) {
+      if (/^(?:\d+\.||•)/.test(line)) {
         div.className = "theory-block" + (/^\d+\./.test(line) ? " heading" : "");
-        div.textContent = line.replace(/^\s*/, "• ");
+        div.textContent = line.replace(/^[•]\s*/, "• ");
       } else {
         div.className = "theory-sub";
         div.textContent = line.replace(/^o\s*/, "◦ ");
@@ -196,161 +207,181 @@ body.accessible .opt-btn, body.accessible .text-input { background: #000 !import
     });
   }
 
+  function splitNumbered(text) {
+    const chunks = [];
+    const re = /(?:^|\n)\s*(\d{1,2})\s*\.\s*/g;
+    let match, starts = [];
+    while ((match = re.exec(text)) !== null) starts.push({ num: Number(match[1]), start: match.index + (match[0].startsWith("\n") ? 1 : 0), bodyStart: re.lastIndex });
+    starts.forEach((item, i) => {
+      const end = i + 1 < starts.length ? starts[i + 1].start : text.length;
+      chunks.push({ num: item.num, body: text.slice(item.bodyStart, end).trim() });
+    });
+    return chunks;
+  }
+
   function parseQuestionsAndAnswers() {
-    const rawPractice = cleanText(lesson.sourceSections?.practice || "");
-    const rawAnswers = cleanText(lesson.sourceSections?.answers || "");
+    const sections = lesson.sourceSections || {};
+    const practice = cleanText(sections.practice || "");
+    const answers = cleanText(sections.answers || "");
+    const answerMap = new Map();
+    splitNumbered(answers).forEach(item => {
+      const full = item.body.replace(/\s+/g, " ").trim();
+      const sep = full.search(/\s[–—-]\s/);
+      const short = (sep >= 0 ? full.slice(0, sep) : full).trim();
+      answerMap.set(item.num, { shortKey: short, fullExp: full });
+    });
 
-    const answerMap = {};
-    const ansRegex = /(?:^|\n)\s*(\d{1,2})\.\s*([^\n]+(?:\n(?!\s*\d{1,2}\.)[^\n]+)*)/g;
-    let m;
-    while ((m = ansRegex.exec(rawAnswers)) !== null) {
-      const num = Number(m);
-      const fullExp = m.replace(/\s+/g, " ").trim();
-      const shortKey = fullExp.split(/–|—|-/).trim();
-      answerMap[num] = { shortKey, fullExp };
+    return splitNumbered(practice).map(item => {
+      const body = item.body.replace(/\s+/g, " ").trim();
+      const matches = [...body.matchAll(/(?:^|\s)([A-D])\.\s*/g)];
+      const labels = matches.map(m => m[1]);
+      const options = [];
+      if (labels.length >= 2 && labels[0] === "A" && labels.every((label, i) => label === "ABCD"[i])) {
+        const prompt = body.slice(0, matches[0].index).trim();
+        matches.forEach((match, i) => {
+          const from = match.index + match[0].length;
+          const to = i + 1 < matches.length ? matches[i + 1].index : body.length;
+          options.push({ key: match[1], text: body.slice(from, to).replace(/\s*\|\s*$/, "").trim() });
+        });
+        return { num: item.num, type: "mcq", prompt, options, answer: answerMap.get(item.num) || { shortKey: "", fullExp: "" } };
+      }
+      return { num: item.num, type: "text", prompt: body, options: [], answer: answerMap.get(item.num) || { shortKey: "", fullExp: "" } };
+    });
+  }
+
+  const questions = parseQuestionsAndAnswers();
+  let score = 0;
+  let answeredCount = 0;
+  const completed = new Set();
+
+  function updateProgress() {
+    $("scoreCounter").textContent = "Điểm: " + score + " / " + questions.length;
+    $("answeredCounter").textContent = "Đã làm: " + answeredCount + " / " + questions.length;
+    $("progressBar").style.width = (questions.length ? Math.round(answeredCount / questions.length * 100) : 0) + "%";
+    if (answeredCount === questions.length && questions.length) {
+      $("summaryCard").classList.remove("hidden");
+      $("summaryTitle").textContent = "Hoàn thành! Bạn đạt " + score + "/" + questions.length + " điểm";
+      $("summaryDesc").textContent = "Bạn đã hoàn thành phần luyện tập của chuyên đề.";
+      try {
+        const map = JSON.parse(localStorage.getItem("oopsGrammarCompleted") || "{}");
+        map[lesson.id] = { score: score, total: questions.length, date: new Date().toISOString() };
+        localStorage.setItem("oopsGrammarCompleted", JSON.stringify(map));
+      } catch (_) {}
+      if (window.OopsTracker && typeof window.OopsTracker.recordQuizResult === "function") {
+        window.OopsTracker.recordQuizResult(score, questions.length, "Grammar: " + lesson.id);
+      }
     }
+  }
 
-    const qList = [];
-    const qRegex = /(?:^|\n)\s*(\d{1,2})\.\s*([^\n]+(?:\n(?!\s*\d{1,2}\.)[^\n]+)*)/g;
-    while ((m = qRegex.exec(rawPractice)) !== null) {
-      const num = Number(m);
-      let body = m.replace(/\s+/g, " ").trim();
-const optMatch = body.match(/^(.?)\s+A.\s(.?)\s|\sB.\s(.?)\s|\sC.\s(.?)\s|\sD.\s(.*)$/);
-if (optMatch) {
-qList.push({
-num,
-type: "mcq",
-prompt: optMatch.trim(),
-options: [
-{ key: "A", text: optMatch.trim() },
-{ key: "B", text: optMatch.trim() },
-{ key: "C", text: optMatch.trim() },
-{ key: "D", text: optMatch.trim() }
-],
-answer: answerMap[num] || { shortKey: "", fullExp: "" }
-});
-} else {
-qList.push({
-num,
-type: "text",
-prompt: body,
-answer: answerMap[num] || { shortKey: "", fullExp: "" }
-});
-}
-}
-return qList;
-}
-const questions = parseQuestionsAndAnswers();
-let score = 0;
-let answeredCount = 0;
-function updateProgress() {
-document.getElementById("scoreCounter").textContent = Điểm: ${score} / ${questions.length};
-document.getElementById("answeredCounter").textContent = Đã làm: ${answeredCount} / ${questions.length};
-const pct = questions.length ? Math.round((answeredCount / questions.length) * 100) : 0;
-document.getElementById("progressBar").style.width = pct + "%";
-if (answeredCount === questions.length && questions.length > 0) {
-const card = document.getElementById("summaryCard");
-card.classList.remove("hidden");
-document.getElementById("summaryTitle").textContent = Hoàn thành! Bạn đạt ${score}/${questions.length} điểm;
-document.getElementById("summaryDesc").textContent = "Tiến độ đã được lưu vào lộ trình CEFR của bạn.";
-try {
-const map = JSON.parse(localStorage.getItem("oopsGrammarCompleted") || "{}");
-map[lesson.id] = { score, total: questions.length, date: new Date().toISOString() };
-localStorage.setItem("oopsGrammarCompleted", JSON.stringify(map));
-} catch (_) {}
-if (window.OopsTracker) window.OopsTracker.recordQuizResult(score, questions.length, "Grammar: " + lesson.id);
-}
-}
-function renderPractice() {
-const wrap = document.getElementById("questionsContainer");
-wrap.innerHTML = "";
-updateProgress();
-questions.forEach(q => {
-const card = document.createElement("article");
-card.className = "q-card";
-card.innerHTML = <span class="q-num">Câu ${q.num}</span><p class="q-prompt">${q.prompt}</p>;
-const expBox = document.createElement("div");
-expBox.className = "explanation-box hidden";
-function handleResult(isCorrect, userAns) {
-answeredCount++;
-if (isCorrect) score++;
-else if (window.OopsTracker && window.OopsTracker.recordMistake) {
-window.OopsTracker.recordMistake(${lesson.id}_q${q.num}, "Grammar", q.prompt, userAns, q.answer.shortKey);
-}
-expBox.classList.remove("hidden");
-expBox.classList.toggle("is-wrong", !isCorrect);
-expBox.innerHTML = <strong>${isCorrect ? "✅ Chính xác!" : "❌ Chưa đúng."}</strong> ${q.answer.fullExp};
-updateProgress();
-}
-if (q.type === "mcq") {
-const grid = document.createElement("div");
-grid.className = "options-grid";
-const correctLetter = q.answer.shortKey.charAt(0).toUpperCase();
-q.options.forEach(opt => {
-const btn = document.createElement("button");
-btn.type = "button";
-btn.className = "opt-btn";
-btn.innerHTML = <strong>${opt.key}.</strong> ${opt.text};
-btn.addEventListener("click", () => {
-grid.querySelectorAll("button").forEach(b => b.disabled = true);
-const isCorrect = opt.key === correctLetter;
-btn.classList.add(isCorrect ? "correct" : "wrong");
-if (!isCorrect) {
-const rightBtn = [...grid.querySelectorAll("button")].find(b => b.textContent.trim().startsWith(correctLetter + "."));
-if (rightBtn) rightBtn.classList.add("correct");
-}
-handleResult(isCorrect, opt.key);
-});
-grid.appendChild(btn);
-});
-card.appendChild(grid);
-} else {
-const row = document.createElement("div");
-row.className = "text-answer-row";
-const input = document.createElement("input");
-input.type = "text";
-input.className = "text-input";
-input.placeholder = "Nhập đáp án của bạn...";
-const btn = document.createElement("button");
-btn.type = "button";
-btn.className = "check-btn";
-btn.textContent = "Kiểm tra";
-btn.addEventListener("click", () => {
-const val = input.value.trim();
-if (!val) return;
-input.disabled = true;
-btn.disabled = true;
-const accepted = q.answer.shortKey.toLowerCase().split("/").map(s => s.trim());
-const isCorrect = accepted.some(ans => ans && val.toLowerCase() === ans.toLowerCase());
-handleResult(isCorrect, val);
-});
-row.append(input, btn);
-card.appendChild(row);
-}
-card.appendChild(expBox);
-wrap.appendChild(card);
-});
-}
-function switchTab(tab) {
-const isTheory = tab === "theory";
-document.getElementById("tabTheory").classList.toggle("active", isTheory);
-document.getElementById("tabPractice").classList.toggle("active", !isTheory);
-document.getElementById("theoryView").classList.toggle("hidden", !isTheory);
-document.getElementById("practiceView").classList.toggle("hidden", isTheory);
-}
-document.getElementById("tabTheory").addEventListener("click", () => switchTab("theory"));
-document.getElementById("tabPractice").addEventListener("click", () => switchTab("practice"));
-document.getElementById("goPracticeBtn").addEventListener("click", () => {
-switchTab("practice");
-window.scrollTo({ top: 0, behavior: "smooth" });
-});
-document.getElementById("readLessonBtn").addEventListener("click", () => {
-const text = document.getElementById("theoryContent").innerText;
-if (window.OopsAccessibility && window.OopsAccessibility.speakText) {
-window.OopsAccessibility.speakText(text.slice(0, 1200), "vi-VN");
-}
-});
-renderTheory();
-renderPractice();
-switchTab(initialTab);
+  function handleResult(q, isCorrect, userAnswer, explanation) {
+    if (completed.has(q.num)) return;
+    completed.add(q.num);
+    answeredCount++;
+    if (isCorrect) score++;
+    const box = explanation;
+    box.classList.remove("hidden");
+    box.classList.toggle("is-wrong", !isCorrect);
+    const status = document.createElement("strong");
+    status.textContent = isCorrect ? "✓ Chính xác! " : "✗ Chưa chính xác. ";
+    box.appendChild(status);
+    box.appendChild(document.createTextNode(q.answer.fullExp || ("Đáp án: " + (q.answer.shortKey || "Chưa có đáp án trong tài liệu."))));
+    updateProgress();
+  }
+
+  function renderPractice() {
+    const wrap = $("questionsContainer");
+    wrap.innerHTML = "";
+    if (!questions.length) {
+      wrap.textContent = "Chuyên đề này chưa có dữ liệu câu hỏi được nhận diện. Vui lòng kiểm tra lại tài liệu nguồn.";
+      updateProgress();
+      return;
+    }
+    questions.forEach(q => {
+      const card = document.createElement("article");
+      card.className = "q-card";
+      const number = document.createElement("span");
+      number.className = "q-num";
+      number.textContent = "Câu " + q.num;
+      const prompt = document.createElement("p");
+      prompt.className = "q-prompt";
+      prompt.textContent = q.prompt || "(Câu hỏi chưa có nội dung)";
+      card.append(number, prompt);
+      const exp = document.createElement("div");
+      exp.className = "explanation-box hidden";
+
+      if (q.type === "mcq" && q.options.length >= 2) {
+        const grid = document.createElement("div");
+        grid.className = "options-grid";
+        q.options.forEach(opt => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "opt-btn";
+          button.textContent = opt.key + ". " + opt.text;
+          button.addEventListener("click", () => {
+            if (completed.has(q.num)) return;
+            grid.querySelectorAll("button").forEach(b => b.disabled = true);
+            const right = q.answer.shortKey.trim().charAt(0).toUpperCase();
+            const correct = right === opt.key;
+            button.classList.add(correct ? "correct" : "wrong");
+            if (!correct) {
+              const rightButton = [...grid.querySelectorAll("button")].find(b => b.textContent.trim().startsWith(right + "."));
+              if (rightButton) rightButton.classList.add("correct");
+            }
+            handleResult(q, correct, opt.key, exp);
+          });
+          grid.appendChild(button);
+        });
+        card.appendChild(grid);
+      } else {
+        const row = document.createElement("div");
+        row.className = "text-answer-row";
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "text-input";
+        input.placeholder = "Nhập đáp án của bạn...";
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "check-btn";
+        button.textContent = "Kiểm tra";
+        button.addEventListener("click", () => {
+          const value = input.value.trim();
+          if (!value || completed.has(q.num)) return;
+          input.disabled = true;
+          button.disabled = true;
+          const accepted = q.answer.shortKey.toLowerCase().split(/[\/,;]/).map(s => s.trim()).filter(Boolean);
+          const correct = accepted.includes(value.toLowerCase());
+          handleResult(q, correct, value, exp);
+        });
+        row.append(input, button);
+        card.appendChild(row);
+      }
+      card.appendChild(exp);
+      wrap.appendChild(card);
+    });
+    updateProgress();
+  }
+
+  function switchTab(tab) {
+    const theory = tab === "theory";
+    $("tabTheory").classList.toggle("active", theory);
+    $("tabPractice").classList.toggle("active", !theory);
+    $("theoryView").classList.toggle("hidden", !theory);
+    $("practiceView").classList.toggle("hidden", theory);
+  }
+
+  $("tabTheory").addEventListener("click", () => switchTab("theory"));
+  $("tabPractice").addEventListener("click", () => switchTab("practice"));
+  $("goPracticeBtn").addEventListener("click", () => { switchTab("practice"); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  $("readLessonBtn").addEventListener("click", () => {
+    const content = $("theoryContent").innerText;
+    if (window.OopsAccessibility && typeof window.OopsAccessibility.speakText === "function") window.OopsAccessibility.speakText(content.slice(0, 1200), "vi-VN");
+    else if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(new SpeechSynthesisUtterance(content.slice(0, 1200)));
+    }
+  });
+  renderTheory();
+  renderPractice();
+  switchTab(initialTab);
 })();
+</script>
