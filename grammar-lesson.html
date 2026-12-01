@@ -297,9 +297,16 @@ body.accessible #theoryContent .theory-item,body.accessible #theoryContent .theo
 
   function splitNumbered(text) {
     const chunks = [];
-    const re = /(?:^|\n)[ \t]*(\d{1,2})[ \t]*\.[ \t]+/g;
-    let match, starts = [];
-    while ((match = re.exec(text)) !== null) starts.push({ num: Number(match[1]), start: match.index + (match[0].startsWith("\n") ? 1 : 0), bodyStart: re.lastIndex });
+    const starts = [];
+    const re = /^[ \t]*(\d{1,2})\.[ \t]*/gm;
+    let match;
+    let expected = 1;
+    while ((match = re.exec(text)) !== null) {
+      const num = Number(match[1]);
+      if (num !== expected) continue;
+      starts.push({ num, start: match.index, bodyStart: re.lastIndex });
+      expected += 1;
+    }
     starts.forEach((item, i) => {
       const end = i + 1 < starts.length ? starts[i + 1].start : text.length;
       chunks.push({ num: item.num, body: text.slice(item.bodyStart, end).trim() });
