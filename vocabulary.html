@@ -21255,7 +21255,7 @@ function saveDictCache(key, payload) {
     const cache = getDictCache();
     cache[key] = payload;
     const keys = Object.keys(cache);
-    if (keys.length > 100) delete cache[keys];
+    if (keys.length > 100) delete cache[keys[0]];
     localStorage.setItem(DICT_CACHE_KEY, JSON.stringify(cache));
   } catch (_) {}
 }
@@ -21340,7 +21340,7 @@ function renderDictionaryEntry(entries, query, vietnameseMeaning = "") {
   result.setAttribute("role", "region");
   result.setAttribute("aria-live", "polite");
 
-  const first = entries;
+  const first = entries[0] || {};
   const word = first.word || query;
   const head = document.createElement("div");
   head.className = "dictionary-word-head";
@@ -21389,7 +21389,7 @@ function renderDictionaryEntry(entries, query, vietnameseMeaning = "") {
   practiceBtn.setAttribute("aria-label", `Add ${word} to spaced repetition review`);
   practiceBtn.addEventListener("click", () => {
     if (window.OopsTracker && typeof window.OopsTracker.recordMistake === "function") {
-      const defText = vietnameseMeaning || (entries?.meanings?.?.definitions?.?.definition || "");
+      const defText = vietnameseMeaning || (entries[0]?.meanings?.[0]?.definitions?.[0]?.definition || "");
       window.OopsTracker.recordMistake("dict_" + word.toLowerCase(), "Vocabulary", `Meaning of "${word}"`, "", defText);
       practiceBtn.textContent = "✓ Added to Review";
       practiceBtn.disabled = true;
@@ -21411,8 +21411,8 @@ function renderDictionaryEntry(entries, query, vietnameseMeaning = "") {
   const pron = document.createElement("div");
   pron.className = "dictionary-pronunciations";
   [
-    { label: "UK · British English", item: uk || allText, accent: "uk" },
-    { label: "US · American English", item: us || allText.find(x => x !== allText) || allText, accent: "us" }
+    { label: "UK · British English", item: uk || allText[0], accent: "uk" },
+{ label: "US · American English", item: us || allText.find(x => x !== allText[0]) || allText[0], accent: "us" }
   ].forEach(item => {
     const card = document.createElement("div");
     card.className = "dictionary-pron-card";
