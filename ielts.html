@@ -717,7 +717,7 @@ function renderQuestion(){
  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  let html="";
  for(let n=first;n<=last;n++){
-  const paper=state.skill==="listening"?(state.test===2?listeningPaper2:state.test===3?listeningPaper3:state.test===4?listeningPaper4:state.test===5?listeningPaper5:state.test===6?listeningPaper6:listeningPaper):listeningPaper;const q=paper[n];if(!q){html+='<div style="padding:12px 0">Question '+n+' content is not available.</div>';continue;}
+  const paper=state.skill==="listening"?(state.test===2?listeningPaper2:state.test===3?listeningPaper3:state.test===4?listeningPaper4:state.test===5?listeningPaper5:state.test===6?listeningPaper6:listeningPaper):listeningPaper;if(n===15&&(state.test===5||state.test===6)){const mapFile=state.test===5?"./assets/ielts/vol9-test5-map.svg":"./assets/ielts/vol9-test6-map.svg";html+='<figure style="margin:8px 0 18px;padding:8px;border:1px solid #ccc;background:#fff;border-radius:8px"><img alt="Map for questions 15 to 20" src="'+mapFile+'" style="display:block;width:100%;height:auto;max-height:440px;object-fit:contain"></figure>';}const q=paper[n];if(!q){html+='<div style="padding:12px 0">Question '+n+' content is not available.</div>';continue;}
   html+='<article class="exam-question" id="question-'+n+'" style="display:block!important;visibility:visible!important;color:#111!important;padding:10px 0;border-bottom:1px solid #ddd;font:18px Arial,sans-serif"><div class="exam-q-body" style="display:block!important;visibility:visible!important;color:#111!important">';
   if(q.type==="pair"){
    if(n===q.pair){
