@@ -318,7 +318,7 @@ const listeningAudioFiles={
  8:"1VNafDhF4knb8kgIncrDVsSb95_Mk312n",
  9:"17p5l-hAIegNxwqQ0bAJEodz9GBg12c3h"
 };
-function listeningAudioUrl(test){if(test===1||test===2)return "./audio/listening/vol-09/TEST%20"+test+"-compressed.mp3";const id=listeningAudioFiles[test];return id?"https://drive.usercontent.google.com/download?id="+id+"&export=download&authuser=0&confirm=t":"";}
+function listeningAudioUrl(test){if(test===1||test===2||test===3)return "./audio/listening/vol-09/TEST%20"+test+"-compressed.mp3";const id=listeningAudioFiles[test];return id?"https://drive.usercontent.google.com/download?id="+id+"&export=download&authuser=0&confirm=t":"";}
 const keys={
  listening:["80","garage","kitchen","heater","toaster","friday evening","supermarket","petrol","1st of june|1st june|1 june|june 1st|june 1","exam","8:55|8.55|8:55 a.m.|8.55 a.m.","hot meal","15 minutes","sports","poster","month","clubs","e head's office|head's office|e","a music room|music room|a","g gym|gym|g","b","a","b","a","b","e","a","d","c","e","resources","stressful","competition","light","reduction","mud","starvation","evaporation","nest","heart"],
  reading:["false","not given","false","true","true","false","water","cyclones","farming","logging","animals","maps","book","vii|vii an uncertain future","xi|xi significant records of past societies","v|v a simpler more efficient way of trading","iv|iv calculating what a coin was worth","ii|ii a form of regional promotion","ix|ix unchanging coins signalled trustworthiness","vi|vi putting a face to famous historical names","a","c","civilisation","barter","silver","inflation","b","h","e","f","c","h","d","naringin","poisonous","genetic","supertasters","top","a","c"]
@@ -347,16 +347,16 @@ function renderTests(){
  const grid=$("testGrid");grid.innerHTML="";
  const listeningReady=state.skill==="listening"&&source==="VOL"&&volume==="9";
  const readingReady=false;
- $("testDescription").textContent=listeningReady?"VOL 9 · Listening · Test 1 đã được kết nối audio và đáp án.":state.skill==="reading"?"VOL 9 · Reading · Chưa kết nối đúng đề Reading Test 1; đề đang được khóa để tránh hiển thị nhầm nội dung Listening.":"No test data has been imported for this selection yet.";
+ $("testDescription").textContent=listeningReady?"VOL 9 · Listening · Test 1 và Test 3 đã có đề, đáp án, giải thích và audio.":state.skill==="reading"?"VOL 9 · Reading · Chưa kết nối đúng đề Reading Test 1; đề đang được khóa để tránh hiển thị nhầm nội dung Listening.":"No test data has been imported for this selection yet.";
  if(state.skill==="reading"){
   const c=document.createElement("article");c.className="test-card";const st=document.createElement("span");st.className="status";st.textContent="Not available";const h=document.createElement("h3");h.textContent="Reading · VOL 9 · Test 1";const p=document.createElement("p");p.textContent="Đề Reading gốc chưa được liên kết vào giao diện. Bài thi được tạm khóa để không mở nhầm câu hỏi Listening.";const b=document.createElement("button");b.className="primary";b.type="button";b.textContent="Đang cập nhật đề Reading";b.disabled=true;c.append(st,h,p,b);grid.append(c);return;
  }
  if(!tests.length){const b=document.createElement("article");b.className="test-card";b.innerHTML="<h3>Materials not added yet</h3><p>Choose VOL 9 to view the currently identified test list.</p>";grid.append(b);return;}
- tests.forEach(test=>{const c=document.createElement("article");c.className="test-card";const st=document.createElement("span");st.className="status";st.textContent=test===1?"Available":"Coming soon";const h=document.createElement("h3");h.textContent="Test "+test;const p=document.createElement("p");p.textContent=test===1?"40 questions · audio VOL 9 Test 1 · timed exam":state.skill==="listening"?"Audio đã được kết nối · đề câu hỏi và đáp án đang chờ cập nhật.":"The source materials for this test have not been added yet.";const b=document.createElement("button");b.className="primary";b.type="button";b.textContent=test===1?"Start test":"Not available";b.disabled=test!==1;if(test===1)b.addEventListener("click",()=>openTest(test));c.append(st,h,p,b);grid.append(c);});
+ tests.forEach(test=>{const c=document.createElement("article");c.className="test-card";const ready=state.skill==="listening"&&(test===1||test===3);const st=document.createElement("span");st.className="status";st.textContent=ready?"Available":"Coming soon";const h=document.createElement("h3");h.textContent="Test "+test;const p=document.createElement("p");p.textContent=ready?"40 questions · audio, đề, đáp án và giải thích tiếng Việt · timed exam":state.skill==="listening"&&test===2?"Audio đã có; đề và đáp án đang chờ tích hợp.":"The source materials for this test have not been added yet.";const b=document.createElement("button");b.className="primary";b.type="button";b.textContent=ready?"Start test":"Not available";b.disabled=!ready;if(ready)b.addEventListener("click",()=>openTest(test));c.append(st,h,p,b);grid.append(c);});
 }
 function openTest(test){
  state.test=test;const source=$("sourceSelect").value,volume=$("volumeSelect").value;
- if(test!==1||source!=="VOL"||volume!=="9"||state.skill!=="listening"){return;}
+ if(![1,3].includes(test)||source!=="VOL"||volume!=="9"||state.skill!=="listening"){return;}
  $("practiceHeading").textContent=(state.skill==="listening"?"Listening":"Reading")+" · "+source+" "+volume+" · Test "+test;
  $("modePicker").classList.add("hidden");$("testWorkspace").classList.remove("hidden");$("resultScreen").classList.add("hidden");
  setHeading("IELTS examination in progress","Complete the test and submit your answers when finished.");
@@ -471,6 +471,84 @@ const listeningPaper = {
 39:{text:"The Arctic ground squirrel hibernates in an insulated, underground {{39}}."},
 40:{text:"When it wakes up, the first part of the body to heat up is the {{40}}."}
 };
+
+const listeningPaper3={
+1:{text:"The centre has enough accommodation for how many people?",type:"mc",options:["18 people","20 people","38 people"]},
+2:{text:"The meeting room is currently",type:"mc",options:["unavailable","flooded","booked"]},
+3:{text:"Visitors must tell the centre in advance if they want to",type:"mc",options:["use the centre’s kitchen","have meals cooked for them","eat at restaurants outside"]},
+4:{text:"All visitors on the farm can",type:"mc",options:["get information about organic farming","help to feed the animals","watch a tractor demonstration"]},
+5:{text:"On the survival course, people have to",type:"mc",options:["learn to use a map","find their own food","run through woodland"]},
+6:{text:"From the centre, it is easy to walk to",type:"mc",options:["Exmoor National Park","the beach","a cycling route"]},
+7:{text:"If the weather is bad, visitors can go to a",type:"mc",options:["cinema","theatre","museum"]},
+8:{text:"Groups who wish to stay at the centre must pay",type:"mc",options:["part of the cost in advance","all of the cost in advance","all of the cost on arrival"]},
+9:{text:"Address: Winsham Farm, Cotehele {{9}}."},10:{text:"The postcode is {{10}}."},
+11:{text:"Stocktaking · Main advantage: {{11}}."},12:{text:"Stocktaking · Recommendation: {{12}}."},
+13:{text:"Office work · Main disadvantage: {{13}}."},14:{text:"Office work · Recommendation: choose a {{14}}."},
+15:{text:"Theme park attendant · Main advantage: {{15}}."},16:{text:"Theme park attendant · Recommendation: {{16}}."},
+17:{text:"Peter learned about the zoo job",type:"mc",options:["from a college friend","on the computer","from a student job centre"]},
+18:{text:"Peter mainly enjoyed the job because it was",type:"mc",options:["easy","challenging","unusual"]},
+19:{text:"The job’s most interesting aspect was",type:"mc",options:["learning about the environment","working with children","caring for the animals"]},
+20:{text:"Peter has decided that next vacation he",type:"mc",options:["won’t take a job","will work at the zoo","will work elsewhere"]},
+21:{text:"Ed is giving the voice coaching workshop in order to get",type:"mc",options:["a new job","a qualification","a promotion"]},
+22:{text:"According to Fiona, the seating pattern that Ed chooses",type:"mc",options:["should be illustrated visually","has to be explained in detail","is not particularly important"]},
+23:{text:"Fiona and Ed agree that in the first activity, the students",type:"mc",options:["may feel uncomfortable","like to make group contact","must focus on themselves"]},
+24:{text:"Fiona and Ed agree that in the second activity, Ed should",type:"mc",options:["insist which students work together","tell students to prepare a speech","include a focus on breath control"]},
+25:{text:"What does Fiona suggest about working in a big space?",type:"mc",options:["It could be outside or inside","It is best to go somewhere like a park","It is useful for getting actors to shout"]},
+26:{text:"What does Fiona think of Ed’s selection of texts?",type:"mc",options:["It should include more classical texts","It needs to focus on a single emotion","It has to cover a wider range"]},
+27:{text:"Vocal Instruction · Disadvantage (A–G): {{27}}."},28:{text:"Improve Your Accent · Disadvantage (A–G): {{28}}."},
+29:{text:"Actors’ Handbook · Disadvantage (A–G): {{29}}."},30:{text:"Confident Voice Delivery · Disadvantage (A–G): {{30}}."},
+31:{text:"Food Safety Standards · The product’s {{31}} could attract harmful bacteria."},
+32:{text:"Products are {{32}} and distributed."},33:{text:"Changes in {{33}} can affect frozen food."},
+34:{text:"Dislike of additives has increased the {{34}} food market in Australia."},
+35:{text:"For some supermarkets, {{35}} is an important selling strategy."},
+36:{text:"The mass media is the main source of {{36}} for many people."},
+37:{text:"The media’s motivation is often {{37}}."},38:{text:"News is treated as a form of {{38}}."},
+39:{text:"Few programmes deal with food safety or {{39}}."},40:{text:"Children can influence their {{40}}."}
+};
+const listeningKeys3=["c","a","b","a","b","c","c","a","cotehele road|cotehele","sh121lq|sh 12 1 lq","travelling|traveling","get good shoes|good shoes","wearing formal clothes|formal clothes","large office","good pay","live nearby","b","c","b","a","b","c","c","c","a","c","e","b","g","d","ingredients","stored","temperature","organic","image","information","sales","entertainment","nutrition|nutritions","parents"];
+const listeningExplanations3={
+1:"Đáp án C. Trung tâm có 8 phòng và có thể phục vụ tổng cộng 38 người cùng lúc.",
+2:"Đáp án A. Phòng họp từng bị ngập, sàn bị hư hại nên hiện không thể sử dụng; bài nghe không nói phòng vẫn đang ngập.",
+3:"Đáp án B. Trung tâm có thể chuẩn bị bữa ăn nếu khách báo trước đủ thời gian.",
+4:"Đáp án A. Trong chuyến tham quan trang trại, người quản lý giải thích các nguyên tắc của nông nghiệp hữu cơ.",
+5:"Đáp án B. Khóa sinh tồn tập trung vào việc tự tìm thức ăn và nước uống trong khu rừng.",
+6:"Đáp án C. Đường xe đạp bắt đầu cách trung tâm khoảng 10 phút đi bộ; công viên và bờ biển xa hơn.",
+7:"Đáp án C. Đáp án trong bộ đề là museum. Bài nghe nhắc đến bảo tàng ở thị trấn Sherbourne như một địa điểm tham quan.",
+8:"Đáp án A. Khách phải nộp tiền đặt cọc trong vòng năm ngày sau khi đặt chỗ, tức chỉ thanh toán một phần trước.",
+9:"Đáp án Cotehele Road. Người gọi được cung cấp địa chỉ F Farm, Cotehele Road.",
+10:"Đáp án SH121LQ. Mã bưu chính được đánh vần là S-H-12-1-L-Q.",
+11:"Đáp án travelling. Sinh viên thích việc được đi đến nhiều chi nhánh siêu thị để thực hiện kiểm kê.",
+12:"Đáp án get good shoes. Công việc phải đứng lâu và leo kệ cao nên lời khuyên là chuẩn bị giày tốt.",
+13:"Đáp án wearing formal clothes. Người làm văn phòng không thích phải mặc trang phục trang trọng.",
+14:"Đáp án large office. Văn phòng lớn tạo cơ hội tiếp xúc với nhiều người hơn, tránh công việc nhàm chán.",
+15:"Đáp án good pay. Mức lương tốt là ưu điểm lớn nhất được sinh viên nhắc đến ở công việc tại công viên giải trí.",
+16:"Đáp án live nearby. Công việc có nhiều ca khác nhau nên sống gần nơi làm việc giúp thuận tiện đi lại.",
+17:"Đáp án B. Peter đọc thông tin tuyển dụng trên website của sở thú, tức là tìm hiểu qua máy tính.",
+18:"Đáp án C. Peter thích công việc vì nó mới lạ, khác hẳn công việc bán hàng đơn điệu trước đây.",
+19:"Đáp án B. Peter yêu thích việc giúp trẻ nhỏ hiểu về động vật trong môi trường tự nhiên.",
+20:"Đáp án A. Peter không thể đi làm vào kỳ nghỉ tới vì phải chuẩn bị cho kỳ thi cuối kỳ.",
+21:"Đáp án B. Nếu hoàn thành tốt buổi thực hành, Ed sẽ hoàn tất giai đoạn cuối của chứng chỉ huấn luyện giọng nói.",
+22:"Đáp án C. Fiona nói Ed có thể chọn kiểu sắp xếp chỗ ngồi khiến mình thoải mái; điều quan trọng là trình bày sơ đồ rõ ràng thay vì giải thích dài.",
+23:"Đáp án C. Học viên cần nhận thức về người khác nhưng chủ yếu tập trung vào suy nghĩ của bản thân trong hoạt động đầu tiên.",
+24:"Đáp án C. Fiona yêu cầu thêm hoạt động theo cặp và nhấn mạnh tư thế, dung tích phổi cũng như việc kiểm soát hơi thở.",
+25:"Đáp án A. Không gian luyện tập có thể ở trong nhà hoặc ngoài trời; Fiona chỉ khuyên tránh nơi công cộng quá đông.",
+26:"Đáp án C. Các trích đoạn cần thể hiện phạm vi cảm xúc rộng, từ buồn bã đến hân hoan, đồng thời bổ sung văn bản đương đại.",
+27:"Đáp án E – out of date (lỗi thời). Cuốn Vocal Instruction được viết cách đây 30 năm nên nội dung không còn cập nhật.",
+28:"Đáp án B – too limited (quá hạn hẹp). Improve Your Accent có phạm vi nội dung quá hẹp.",
+29:"Đáp án G – unavailable (không có sẵn). Actor’s Handbook đã hết bản in và không có bản cũ để mua.",
+30:"Đáp án D – unrealistic (phi thực tế). Confident Voice Delivery phóng đại mức độ thành công mà sách hứa hẹn.",
+31:"Đáp án ingredients. Các thành phần của sản phẩm có thể khiến thực phẩm dễ bị vi khuẩn có hại phát triển.",
+32:"Đáp án stored. Các nhà khoa học phải xem xét cách sản phẩm được lưu trữ và phân phối.",
+33:"Đáp án temperature. Nhiệt độ thay đổi có thể khiến thực phẩm đông lạnh bị rã đông rồi cấp đông lại.",
+34:"Đáp án organic. Sự không ưa chất phụ gia góp phần làm thị trường thực phẩm hữu cơ phát triển.",
+35:"Đáp án image. Một số nhà bán lẻ cao cấp dùng hình ảnh thương hiệu làm chiến lược thu hút khách hàng.",
+36:"Đáp án information. Truyền thông đại chúng là nguồn cung cấp thông tin quan trọng đối với nhiều người.",
+37:"Đáp án sales. Bài nghe cho biết động cơ của truyền thông thường gắn với doanh số bán hàng.",
+38:"Đáp án entertainment. Tin tức đôi khi được xem như một hình thức giải trí, khiến nội dung giật gân được ưu tiên.",
+39:"Đáp án nutrition. Cụm từ trong bài nghe là food safety and nutrition; danh từ nutrition phù hợp với câu.",
+40:"Đáp án parents. Người nói cho rằng trẻ em có thể tác động đến cha mẹ bằng những kiến thức đã học."
+};
+
 function sectionFor(n){return Math.ceil(n/10);}
 function renderQuestion(){
  const section=sectionFor(state.current),first=(section-1)*10+1,last=first+9;
@@ -478,15 +556,15 @@ function renderQuestion(){
  set("questionGroup","Questions "+first+"–"+last);set("questionType","Listening · Section "+section);
  set("realPartLabel","Part "+section);set("bottomPartLabel","Part "+section);
  set("realPartInstruction","Listen to the recording and answer questions "+first+"–"+last+".");
- const titles=["","Volunteer vacancy at a community radio station","Springdown Junior School","Forensic Linguistics","Dormancy"];
- set("realExamTitle","[Oops! Practice] · Section "+section+": "+titles[section]);set("questionTitle",titles[section]);
- const instructions=["","Complete the sentences. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.","Complete the sentences. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. For Questions 18–20, label the plan.","Choose the correct answer for Questions 21–24. For Questions 25–30, choose TWO answers for each pair.","Complete the notes. Write ONE WORD ONLY for each answer."];
+ const titles=state.test===3?["","Winsham Farm","Vacation Jobs","Voice Training for Drama Students","Food Safety Standards"]:["","Volunteer vacancy at a community radio station","Springdown Junior School","Forensic Linguistics","Dormancy"];
+ set("realExamTitle","[Oops! Practice] · Test "+state.test+" · Section "+section+": "+titles[section]);set("questionTitle",titles[section]);
+ const instructions=state.test===3?["","Choose the correct answer for Questions 1–8. Complete Questions 9–10 using ONE WORD AND/OR NUMBERS.","Complete the table. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer; then choose the correct answer for Questions 17–20.","Choose the correct answer for Questions 21–26. For Questions 27–30, choose the correct disadvantage (A–G).","Complete the notes. Write ONE WORD ONLY for each answer."]:["","Complete the sentences. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.","Complete the sentences. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. For Questions 18–20, label the plan.","Choose the correct answer for Questions 21–24. For Questions 25–30, choose TWO answers for each pair.","Complete the notes. Write ONE WORD ONLY for each answer."];
  set("questionInstruction",instructions[section]);
  const box=$("answerControl");if(!box)throw new Error("Missing answerControl container");
  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  let html="";
  for(let n=first;n<=last;n++){
-  const q=listeningPaper[n];if(!q){html+='<div style="padding:12px 0">Question '+n+' content is not available.</div>';continue;}
+  const q=(state.skill==="listening"&&state.test===3?listeningPaper3:listeningPaper)[n];if(!q){html+='<div style="padding:12px 0">Question '+n+' content is not available.</div>';continue;}
   html+='<article class="exam-question" id="question-'+n+'" style="display:block!important;visibility:visible!important;color:#111!important;padding:10px 0;border-bottom:1px solid #ddd;font:18px Arial,sans-serif"><div class="exam-q-body" style="display:block!important;visibility:visible!important;color:#111!important">';
   if(q.type==="pair"){
    if(n===q.pair){
@@ -518,8 +596,9 @@ function renderNav(){
  $("answeredCount").textContent=Object.values(state.answers).filter(x=>String(x).trim()).length+" / 40 answered";
 }
 function normalize(s){return String(s||"").toLowerCase().trim().replace(/[’']/g,"").replace(/\s+/g," ").replace(/[.,;:]/g,"");}
+function activeKeys(){return state.skill==="listening"&&state.test===3?listeningKeys3:keys[state.skill];}
 function isCorrect(n,raw){
- const key=keys[state.skill][n-1];if(!key)return false;
+ const key=activeKeys()[n-1];if(!key)return false;
  const accepted=key.split("|").map(normalize);
  return accepted.includes(normalize(raw));
 }
@@ -528,6 +607,7 @@ function band(score){
  const hit=map.find(x=>score>=x[0]);return hit?hit[1]:0;
 }
 function explanationFor(n){
+ if(state.skill==="listening"&&state.test===3)return listeningExplanations3[n]||"Hãy nghe lại đoạn tương ứng trong audio và đối chiếu từ khóa với đáp án chuẩn.";
  const e={
  1:"Người nói cho biết tiền thuê phòng ngủ nhỏ là 80 đô la mỗi tuần.",
  2:"Người nói xác nhận chiếc ô tô có thể đỗ trong gara.",
@@ -574,11 +654,11 @@ function explanationFor(n){
 }
 function submit(){
  if(state.submitted)return;state.submitted=true;clearInterval(state.interval);$("listeningAudio").pause();
- let score=0;const review=[];
- for(let n=1;n<=40;n++){const raw=state.answers[n]||"";const ok=isCorrect(n,raw);if(ok)score++;review.push({n,raw,correct:ok,key:keys[state.skill][n-1]});}
+ let score=0;const review=[];const answerKey=activeKeys();
+ for(let n=1;n<=40;n++){const raw=state.answers[n]||"";const ok=isCorrect(n,raw);if(ok)score++;review.push({n,raw,correct:ok,key:answerKey[n-1]});}
  const b=band(score);const result={skill:state.skill,source:"VOL",volume:"9",test:state.test,mode:state.mode,score,total:40,band:b,completedAt:new Date().toISOString(),answers:state.answers,flags:[...state.flags]};
  try{const list=JSON.parse(localStorage.getItem("oopsIELTSResults")||"[]");list.push(result);localStorage.setItem("oopsIELTSResults",JSON.stringify(list));if(window.OopsTracker)window.OopsTracker.recordActivity();}catch(e){}
- $("testWorkspace").classList.add("hidden");$("resultScreen").classList.remove("hidden");$("resultTitle").textContent=state.skill==="listening"?"Nghe · Bài thi 1":"Đọc · Bài thi 1";$("resultScore").textContent=score+" / 40";$("resultBand").textContent="Band IELTS ước tính: "+b.toFixed(1);$("resultMode").textContent="Timed IELTS exam · "+new Date(result.completedAt).toLocaleString();
+ $("testWorkspace").classList.add("hidden");$("resultScreen").classList.remove("hidden");$("resultTitle").textContent=state.skill==="listening"?"Nghe · VOL 9 · Test "+state.test:"Đọc · Bài thi "+state.test;$("resultScore").textContent=score+" / 40";$("resultBand").textContent="Band IELTS ước tính: "+b.toFixed(1);$("resultMode").textContent="Timed IELTS exam · "+new Date(result.completedAt).toLocaleString();
  const list=$("reviewList");list.innerHTML="";review.forEach(item=>{const d=document.createElement("article");d.className="review-item "+(item.correct?"correct":"incorrect");const h=document.createElement("strong");h.textContent="Câu "+item.n+" · "+(item.correct?"Đúng":"Chưa đúng");const p=document.createElement("p");p.textContent="Câu trả lời của bạn: "+(item.raw||"Chưa trả lời");const a=document.createElement("p");a.textContent="Accepted answer: "+item.key.replace(/\|/g," / ");const why=document.createElement("p");why.textContent="Giải thích: "+explanationFor(item.n);d.append(h,p,a,why);list.append(d);});
 }
 document.querySelectorAll("[data-open-skill]").forEach(b=>b.addEventListener("click",()=>openSkill(b.dataset.openSkill)));
