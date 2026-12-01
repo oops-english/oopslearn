@@ -21287,7 +21287,7 @@ document.querySelectorAll(".dictionary-mode-btn").forEach(button => {
 async function translateDictionaryText(text, from, to) {
   if (!text) return "";
   const params = new URLSearchParams({ q: text, langpair: from + "|" + to });
-  const response = await fetch("https://translated.net?" + params.toString());
+  const response = await fetch("https://api.mymemory.translated.net/get?" + params.toString());
   if (!response.ok) throw new Error("Translation service unavailable");
   const data = await response.json();
   if (Number(data.responseStatus) !== 200) throw new Error(data.responseDetails || "Translation unavailable");
@@ -21459,7 +21459,7 @@ async function fetchOpenDictionaryEntry(word) {
   const encoded = encodeURIComponent(cleanWord);
 
   try {
-    const response = await fetch("https://dictionaryapi.dev" + encoded);
+    const response = await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encoded);
     if (response.ok) {
       const data = await response.json();
       if (Array.isArray(data) && data.length) return data;
@@ -21467,7 +21467,7 @@ async function fetchOpenDictionaryEntry(word) {
   } catch (_) {}
 
   try {
-    const response = await fetch("https://wiktionary.org" + encoded);
+    const response = await fetch("https://en.wiktionary.org/api/rest_v1/page/definition/" + encoded);
     if (response.ok) {
       const data = await response.json();
       const entries = [];
@@ -21495,7 +21495,7 @@ const query = $("dictionarySearch").value.trim();
 if (!query) return;
 const status = $("dictionaryStatus");
 const result = $("dictionaryResult");
-const cacheKey = ${dictionaryDirection}:${query.toLowerCase()};
+const cacheKey = `${dictionaryDirection}:${query.toLowerCase()}`;
 const cached = getDictCache()[cacheKey];
 if (cached) {
 status.textContent = "Loaded from offline cache.";
@@ -21525,7 +21525,7 @@ meanings: [{
 partOfSpeech: "Bilingual Translation",
 definitions: [{
 definition: dictionaryDirection === "vi-en"
-? English expression for "${query}": ${english}
+`English expression for "${query}": ${english}`
 : (vietnameseMeaning || "No detailed English definition found."),
 example: "", synonyms: [], antonyms: []
 }]
@@ -21533,7 +21533,7 @@ example: "", synonyms: [], antonyms: []
 }];
 }
 saveDictCache(cacheKey, { entries, english, vietnameseMeaning });
-status.textContent = Showing results for "${english}".;
+status.textContent = `Showing results for "${english}".`;
 renderDictionaryEntry(entries, english, vietnameseMeaning);
 } catch (err) {
 status.textContent = "Could not fetch dictionary data. Please check your connection.";
@@ -21541,6 +21541,8 @@ status.textContent = "Could not fetch dictionary data. Please check your connect
 $("dictionarySubmit").disabled = false;
 }
 }
+
+$("dictionaryForm").addEventListener("submit", searchDictionary);
 
 /* WORDBOOK */
 function renderWordbook(){
