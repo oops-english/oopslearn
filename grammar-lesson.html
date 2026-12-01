@@ -103,9 +103,7 @@ main { width: min(980px, 92%); margin: 26px auto 72px; }
 }
 
 body.accessible { background: #000; color: #fff; }
-body.accessible .topbar, body.accessible .card-panel, body.accessible .q-card, body.accessible .progress-header, body.accessible .theory-block {
-  background: #111 !important; color: #fff !important; border: 2px solid #fff !important;
-}
+body.accessible .topbar, body.accessible .card-panel, body.accessible .q-card, body.accessible .progress-header, body.accessible 
 body.accessible .opt-btn, body.accessible .text-input { background: #000 !important; color: #ffeb3b !important; border: 2px solid #ffeb3b !important; }
 @media (max-width: 640px) { .options-grid { grid-template-columns: 1fr; } }
 </style>
@@ -194,14 +192,28 @@ body.accessible .opt-btn, body.accessible .text-input { background: #000 !import
       container.textContent = "Tài liệu lý thuyết của chuyên đề này hiện chưa có nội dung.";
       return;
     }
-    raw.split(/\n+/).map(line => line.trim()).filter(Boolean).forEach(line => {
+    const lines = raw.split(/\n+/).map(line => line.trim()).filter(Boolean);
+    const blocks = [];
+    lines.forEach(line => {
+      const isMain = /^(?:\d+\.||•)\s*/.test(line);
+      const isSub = /^o\s*/.test(line);
+      if (isMain || isSub || !blocks.length) {
+        blocks.push({ type: isMain ? "main" : isSub ? "sub" : "text", text: line });
+      } else {
+        blocks[blocks.length - 1].text += " " + line;
+      }
+    });
+    blocks.forEach(block => {
       const div = document.createElement("div");
-      if (/^(?:\d+\.||•)/.test(line)) {
-        div.className = "theory-block" + (/^\d+\./.test(line) ? " heading" : "");
-        div.textContent = line.replace(/^[•]\s*/, "• ");
+      if (block.type === "main") {
+        div.className = "theory-block heading";
+        div.textContent = block.text.replace(/^(?:|•)\s*/, "• ");
+      } else if (block.type === "sub") {
+        div.className = "theory-sub";
+        div.textContent = block.text.replace(/^o\s*/, "◦ ");
       } else {
         div.className = "theory-sub";
-        div.textContent = line.replace(/^o\s*/, "◦ ");
+        div.textContent = block.text;
       }
       container.appendChild(div);
     });
