@@ -318,7 +318,7 @@ const listeningAudioFiles={
  8:"1VNafDhF4knb8kgIncrDVsSb95_Mk312n",
  9:"17p5l-hAIegNxwqQ0bAJEodz9GBg12c3h"
 };
-function listeningAudioUrl(test){const id=listeningAudioFiles[test];return id?"https://drive.usercontent.google.com/download?id="+id+"&export=download&authuser=0&confirm=t":"";}
+function listeningAudioUrl(test){if(test===1||test===2)return "./audio/listening/vol-09/TEST%20"+test+"-compressed.mp3";const id=listeningAudioFiles[test];return id?"https://drive.usercontent.google.com/download?id="+id+"&export=download&authuser=0&confirm=t":"";}
 const keys={
  listening:["80","garage","kitchen","heater","toaster","friday evening","supermarket","petrol","1st of june|1st june|1 june|june 1st|june 1","exam","8:55|8.55|8:55 a.m.|8.55 a.m.","hot meal","15 minutes","sports","poster","month","clubs","e head's office|head's office|e","a music room|music room|a","g gym|gym|g","b","a","b","a","b","e","a","d","c","e","resources","stressful","competition","light","reduction","mud","starvation","evaporation","nest","heart"],
  reading:["false","not given","false","true","true","false","water","cyclones","farming","logging","animals","maps","book","vii|vii an uncertain future","xi|xi significant records of past societies","v|v a simpler more efficient way of trading","iv|iv calculating what a coin was worth","ii|ii a form of regional promotion","ix|ix unchanging coins signalled trustworthiness","vi|vi putting a face to famous historical names","a","c","civilisation","barter","silver","inflation","b","h","e","f","c","h","d","naringin","poisonous","genetic","supertasters","top","a","c"]
