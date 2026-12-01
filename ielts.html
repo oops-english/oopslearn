@@ -356,7 +356,7 @@ function renderTests(){
 }
 function openTest(test){
  state.test=test;const source=$("sourceSelect").value,volume=$("volumeSelect").value;
- if(![1,2,3,4].includes(test)||source!=="VOL"||volume!=="9"||state.skill!=="listening"){return;}
+ if(![1,2,3,4,5,6].includes(test)||source!=="VOL"||volume!=="9"||state.skill!=="listening"){return;}
  $("practiceHeading").textContent=(state.skill==="listening"?"Listening":"Reading")+" · "+source+" "+volume+" · Test "+test;
  $("modePicker").classList.add("hidden");$("testWorkspace").classList.remove("hidden");$("resultScreen").classList.add("hidden");
  setHeading("IELTS examination in progress","Complete the test and submit your answers when finished.");
