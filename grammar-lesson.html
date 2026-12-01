@@ -103,8 +103,12 @@ main { width: min(980px, 92%); margin: 26px auto 72px; }
 }
 
 body.accessible { background: #000; color: #fff; }
-body.accessible .topbar, body.accessible .card-panel, body.accessible .q-card, body.accessible .progress-header, body.accessible 
-body.accessible .opt-btn, body.accessible .text-input { background: #000 !important; color: #ffeb3b !important; border: 2px solid #ffeb3b !important; }
+body.accessible .topbar,
+body.accessible .card-panel,
+body.accessible .q-card,
+body.accessible .progress-header,
+body.accessible .opt-btn,
+body.accessible .text-input { background: #000 !important; color: #ffeb3b !important; border: 2px solid #ffeb3b !important; }
 @media (max-width: 640px) { .options-grid { grid-template-columns: 1fr; } }
 
 /* Grammar lesson contrast repair: explicit colors override the shared dark-site theme. */
@@ -155,6 +159,47 @@ body.accessible #theoryContent .theory-block.heading {
   background: #111 !important;
   border: 2px solid #ffeb3b !important;
 }
+
+
+/* Final Grammar typography and contrast rules: local page must win over shared theme. */
+#theoryContent { display:block!important; color:#183d39!important; }
+#theoryContent .theory-heading {
+  display:block!important; min-height:0!important; height:auto!important;
+  margin:18px 0 10px!important; padding:13px 16px!important;
+  border-left:5px solid #175c57!important; border-radius:12px!important;
+  background:#e6f6f2!important; color:#073d3b!important;
+  font-size:16px!important; font-weight:800!important; line-height:1.55!important;
+  opacity:1!important; visibility:visible!important;
+}
+#theoryContent .theory-item {
+  display:block!important; margin:7px 0 7px 15px!important; padding:3px 0 3px 12px!important;
+  border-left:2px solid #cbe3de!important; background:transparent!important;
+  color:#264643!important; font-size:15px!important; line-height:1.75!important;
+  opacity:1!important; visibility:visible!important;
+}
+#theoryContent .theory-note {
+  display:block!important; margin:5px 0 5px 32px!important; color:#42615c!important;
+  font-size:14px!important; line-height:1.7!important;
+}
+#theoryContent .theory-paragraph,#theoryContent .theory-empty {
+  display:block!important; margin:10px 0!important; color:#264643!important;
+  font-size:15px!important; line-height:1.8!important;
+}
+body:not(.accessible) .progress-header,
+body:not(.accessible) .progress-header * { color:#103f3d!important; opacity:1!important; }
+body:not(.accessible) .theory-toolbar,
+body:not(.accessible) .theory-toolbar * { color:#183d39!important; opacity:1!important; }
+body:not(.accessible) .q-card,
+body:not(.accessible) .q-card * { opacity:1!important; }
+body.accessible #theoryContent,
+body.accessible #theoryContent * { color:#fff!important; }
+body.accessible #theoryContent .theory-heading {
+  background:#111!important; border:2px solid #ffeb3b!important;
+  border-left:6px solid #ffeb3b!important; color:#fff!important;
+}
+body.accessible #theoryContent .theory-item,
+body.accessible #theoryContent .theory-note,
+body.accessible #theoryContent .theory-paragraph { color:#fff!important; }
 
 </style>
 </head>
@@ -228,9 +273,11 @@ body.accessible #theoryContent .theory-block.heading {
 
   function cleanText(value) {
     return String(value || "")
-      .replace(/<PARSED TEXT FOR PAGE:[^>]*>/gi, "")
+      .replace(/<PARSED TEXT(?: FOR)? PAGE:[^>]*>/gi, " ")
+      .replace(/<PARSED TEXT PAGE[^>]*>/gi, " ")
       .replace(/\r/g, "")
       .replace(/[ \t]+/g, " ")
+      .replace(/\n[ \t]*\n[ \t]*\n+/g, "\n\n")
       .trim();
   }
 
@@ -239,28 +286,44 @@ body.accessible #theoryContent .theory-block.heading {
     const container = $("theoryContent");
     container.innerHTML = "";
     if (!raw) {
-      container.textContent = "Tài liệu lý thuyết của chuyên đề này hiện chưa có nội dung.";
+      const empty = document.createElement("p");
+      empty.className = "theory-empty";
+      empty.textContent = "Tài liệu lý thuyết của chuyên đề này hiện chưa có nội dung.";
+      container.appendChild(empty);
       return;
     }
+
     const lines = raw.split(/\n+/).map(line => line.trim()).filter(Boolean);
     const blocks = [];
     lines.forEach(line => {
-      const mainMatch = line.match(/^(?:\uF0B7|•|\*)\s*(.*)$/);
-      const subMatch = line.match(/^o\s+(.*)$/i);
-      if (mainMatch) {
-        blocks.push({type:"main",text:mainMatch[1]});
-      } else if (subMatch) {
-        blocks.push({type:"sub",text:subMatch[1]});
+      if (/^<PARSED TEXT(?: FOR)? PAGE:/i.test(line)) return;
+      const main = line.match(/^(?:\uF0B7|•|\*)\s*(.*)$/);
+      const sub = line.match(/^o\s+(.*)$/i);
+      const subSub = line.match(/^(?:\uF0A7|▪|▫|)\s*(.*)$/);
+      const numberedHeading = line.match(/^\d{1,2}[.)]\s+(.+)$/);
+
+      if (main) {
+        blocks.push({ type: "heading", text: main[1] || "" });
+      } else if (sub) {
+        blocks.push({ type: "item", text: sub[1] || "" });
+      } else if (subSub) {
+        blocks.push({ type: "note", text: subSub[1] || "" });
+      } else if (numberedHeading && (line.length < 150 || /:$/.test(line))) {
+        blocks.push({ type: "heading", text: numberedHeading[1] });
       } else if (blocks.length) {
-        blocks[blocks.length-1].text += " " + line;
+        blocks[blocks.length - 1].text = (blocks[blocks.length - 1].text + " " + line).trim();
       } else {
-        blocks.push({type:"main",text:line});
+        blocks.push({ type: "paragraph", text: line });
       }
     });
+
     blocks.filter(block => block.text.trim()).forEach(block => {
-      const el = document.createElement(block.type === "sub" ? "p" : "section");
-      el.className = block.type === "sub" ? "theory-sub" : "theory-block heading";
-      el.textContent = block.type === "sub" ? "◦ " + block.text : block.text;
+      const tag = block.type === "heading" ? "h3" : "p";
+      const el = document.createElement(tag);
+      el.className = "theory-" + block.type;
+      if (block.type === "item") el.textContent = "• " + block.text;
+      else if (block.type === "note") el.textContent = "– " + block.text;
+      else el.textContent = block.text;
       container.appendChild(el);
     });
   }
