@@ -144,11 +144,29 @@
   function textForTarget(el) {
     if (!el || el.closest("#oops-a11y-dock") || el.closest(".oops-skip-link")) return "";
     const tag = el.tagName;
-    if (/^(SCRIPT|STYLE|NOSCRIPT|SVG|PATH|INPUT|TEXTAREA|SELECT|OPTION)$/.test(tag)) return "";
+    if (/^(SCRIPT|STYLE|NOSCRIPT|SVG|PATH|OPTION)$/.test(tag)) return "";
     if (el.getAttribute("aria-hidden") === "true" || el.closest("[aria-hidden='true']")) return "";
+    const labelled = () => {
+      if (el.labels && el.labels.length) return Array.from(el.labels).map(x => x.innerText).join(" ");
+      const ids = (el.getAttribute("aria-labelledby") || "").split(/\s+/).filter(Boolean);
+      if (ids.length) return ids.map(id => $(id)?.innerText || "").join(" ");
+      return el.getAttribute("aria-label") || "";
+    };
     let value = "";
     if (tag === "IMG") value = el.getAttribute("alt") || "";
-    else value = el.getAttribute("aria-label") || el.innerText || el.textContent || "";
+    else if (tag === "INPUT") {
+      const type = (el.type || "text").toLowerCase();
+      if (["hidden","submit","reset","button","image","file"].includes(type)) return el.value || el.getAttribute("aria-label") || "";
+      value = labelled() || el.getAttribute("placeholder") || el.getAttribute("title") || t("Ô nhập liệu", "Input field");
+      if (["checkbox","radio"].includes(type)) value += el.checked ? t(", đã chọn", ", checked") : t(", chưa chọn", ", not checked");
+      else if (el.value) value += t(", nội dung hiện tại: ", ", current value: ") + el.value;
+    } else if (tag === "TEXTAREA") {
+      value = labelled() || el.getAttribute("placeholder") || t("Vùng nhập văn bản", "Text area");
+      if (el.value) value += t(", nội dung hiện tại: ", ", current value: ") + el.value;
+    } else if (tag === "SELECT") {
+      const selected = el.options?.[el.selectedIndex]?.text || "";
+      value = (labelled() || t("Danh sách lựa chọn", "Selection list")) + (selected ? t(", đang chọn: ", ", selected: ") + selected : "");
+    } else value = el.getAttribute("aria-label") || el.innerText || el.textContent || "";
     return String(value).replace(/\s+/g, " ").trim().slice(0, 500);
   }
   function readTarget(el) {
@@ -162,11 +180,11 @@
   }
   function targetFromEvent(target) {
     if (!(target instanceof Element)) return null;
-    return target.closest("h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,blockquote,summary,label,button,a,img,[role='heading'],[role='button'],[role='option'],[role='radio'],[role='checkbox'],[data-speech]");
+    return target.closest("h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,blockquote,summary,label,button,a,img,input,textarea,select,[role='heading'],[role='button'],[role='option'],[role='radio'],[role='checkbox'],[data-speech]");
   }
   function bindHoverReading() {
     document.addEventListener("pointerover", event => {
-      if (!getMode()) return;
+      if (!getMode() || (event.pointerType && event.pointerType !== "mouse" && event.pointerType !== "pen")) return;
       const el = targetFromEvent(event.target);
       if (!el || el === lastHoverTarget || (event.relatedTarget instanceof Node && el.contains(event.relatedTarget))) return;
       lastHoverTarget = el;
