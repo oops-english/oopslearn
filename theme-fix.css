@@ -542,3 +542,22 @@ body:not(.accessible) header:not(.site-header) a.pill-btn:focus-visible {
   outline: 3px solid #f4bd36 !important;
   outline-offset: 3px !important;
 }
+
+
+/* Accessible Mode: consistent controls, keyboard navigation and readable text */
+.oops-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.oops-skip-link{position:fixed!important;z-index:100000!important;top:10px!important;left:10px!important;transform:translateY(-180%)!important;padding:13px 18px!important;border:3px solid #000!important;border-radius:10px!important;background:#ffeb3b!important;color:#000!important;font-weight:800!important;text-decoration:none!important}
+.oops-skip-link:focus{transform:translateY(0)!important;outline:4px solid #fff!important;outline-offset:3px!important}
+body.accessible{font-size:18px!important;line-height:1.75!important;letter-spacing:.015em!important}
+body.accessible :is(p,li,label,legend,summary,figcaption,input,textarea,select,button){line-height:1.75!important}
+body.accessible :is(button,a,input,textarea,select,summary,[tabindex]):focus-visible{outline:4px solid #ffeb3b!important;outline-offset:4px!important;box-shadow:0 0 0 2px #000!important}
+body.accessible button,body.accessible input,body.accessible textarea,body.accessible select{min-height:46px!important}
+body.accessible input::placeholder,body.accessible textarea::placeholder{color:#eee!important;opacity:1!important}
+body.accessible a{color:#ffeb3b!important;text-decoration:underline!important;text-underline-offset:3px}
+#oops-a11y-dock{position:fixed!important;right:16px!important;bottom:16px!important;z-index:100001!important;max-width:min(94vw,430px)!important;padding:13px 15px!important;border:2px solid #ffeb3b!important;border-radius:15px!important;background:#101010!important;color:#fff!important;box-shadow:0 8px 28px rgba(0,0,0,.45)!important;font:600 14px/1.4 "Be Vietnam Pro",Arial,sans-serif!important}
+#oops-a11y-dock .oops-a11y-title{display:block!important;color:#ffeb3b!important;margin-bottom:9px!important}
+#oops-a11y-dock .oops-a11y-controls{display:flex!important;align-items:center!important;gap:7px!important;flex-wrap:wrap!important}
+#oops-a11y-dock button{min-height:38px!important;padding:6px 11px!important;border:1px solid #fff!important;border-radius:8px!important;background:#222!important;color:#fff!important;font:inherit!important;cursor:pointer!important}
+#oops-a11y-dock button:focus-visible{outline:3px solid #ffeb3b!important;outline-offset:3px!important}
+#oops-a11y-dock #oops-rate-val{min-width:34px!important;text-align:center!important;color:#fff!important}
+@media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
