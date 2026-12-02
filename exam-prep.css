@@ -1,0 +1,26 @@
+/* Oops! Exam Prep visual system — shared across HSG, THPT and IELTS */
+body.exam-prep{font-family:"Be Vietnam Pro",Arial,sans-serif!important;background:#0d1d1b!important;color:#f4f8f5!important;line-height:1.65}
+body.exam-prep :is(button,input,textarea,select){font:inherit}
+body.exam-prep :is(header,.site-header){background:#0d1d1b!important;color:#f4f8f5!important;border-color:rgba(190,220,210,.18)!important}
+body.exam-prep :is(h1,h2,h3,h4,.logo,.timer,.score){font-family:"Lexend","Be Vietnam Pro",Arial,sans-serif}
+body.exam-prep a{transition:background-color .18s,color .18s,border-color .18s}
+body.exam-prep :is(.hero,.intro,.page-hero){background:linear-gradient(115deg,#0b5148,#103d37 65%,#153d37)!important;color:#fff!important;border:1px solid #3b8c7b!important;border-radius:22px}
+body.exam-prep :is(.hero p,.intro p,.subtitle,.eyebrow,.meta){color:#c5ddd5}
+body.exam-prep :is(.card,.exam-card,.test-card,.test,.part,.question,.result,.panel,.skill-card){background:#eef7f0!important;color:#123f3a!important;border:1px solid #d2e6dc!important;border-radius:16px}
+body.exam-prep :is(.card h1,.card h2,.card h3,.exam-card h1,.exam-card h2,.test-card h3,.part h2,.question h3,.result h2){color:#103d37!important}
+body.exam-prep :is(.card p,.exam-card p,.test-card p,.muted,.card .meta){color:#5b746c!important}
+body.exam-prep :is(.card a,.exam-card a,.test-card button,.btn,.primary,.submit,.actions button,.toolbar-actions button){background:#f4bd39!important;color:#103d37!important;border:1px solid #f4bd39!important;border-radius:10px!important;font-weight:800!important}
+body.exam-prep :is(.card a,.exam-card a,.test-card button,.btn,.primary,.submit,.actions button,.toolbar-actions button):hover{background:#ffcf58!important;color:#103d37!important}
+body.exam-prep :is(.secondary,.back,.back-home){background:#143b37!important;color:#f4f8f5!important;border:1px solid #42635d!important;border-radius:10px!important}
+body.exam-prep :is(input[type=text],input[type=search],input[type=number],textarea,select,.answer-input,.ans,.essay){background:#fff!important;color:#123f3a!important;border:1px solid #91aaa0!important;border-radius:8px}
+body.exam-prep :is(input,textarea,select):focus-visible,body.exam-prep button:focus-visible,body.exam-prep a:focus-visible{outline:3px solid #f4bd39!important;outline-offset:3px!important}
+body.exam-prep :is(.option,.opt,.answer-option,.choice){background:#fff!important;color:#244d44!important;border:1px solid #cbdcd3!important;border-radius:9px}
+body.exam-prep :is(.option:has(input:checked),.opt:has(input:checked),.answer-option:has(input:checked)){background:#e0f4ed!important;border-color:#087f70!important}
+body.exam-prep :is(.timer,.exam-timer){color:#f4bd39!important;font-variant-numeric:tabular-nums}
+body.exam-prep :is(.navbar,.question-nav,.exam-nav){background:#0b211e!important;border-color:rgba(190,220,210,.2)!important}
+body.exam-prep :is(.navnum,.question-nav button){background:#e9f4e9!important;color:#123f3a!important;border:1px solid #8ba69b!important}
+body.exam-prep :is(.navnum.done,.question-nav button.answered){background:#43c7b6!important;color:#073d3b!important}
+body.exam-prep blockquote{background:#eaf3ed;color:#244d44;border-left:4px solid #43c7b6;padding:14px 18px;border-radius:8px}
+body.exam-prep footer{color:#a9bbb5}
+body.exam-prep.accessible{background:#000!important;color:#fff!important}
+@media(max-width:700px){body.exam-prep :is(.hero,.intro,.part,.test,.card,.exam-card){border-radius:14px}}
