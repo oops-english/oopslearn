@@ -113,8 +113,8 @@
     const hasVietnameseMarks = /[ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủụứừửữựýỳỷỹỵ]/i.test(String(text || ""));
     if (hasVietnameseMarks) return "vi-VN";
     if (value.startsWith("vi")) return "vi-VN";
-    if (value.startsWith("en")) return value.startsWith("en-gb") ? "en-GB" : "en-US";
-    return "en-US";
+    if (value.startsWith("en")) return value.startsWith("en-us") ? "en-US" : "en-GB";
+    return "en-GB";
   }
   function selectedVoice(lang, text) {
     const voices = getVoices(), key = voiceKey();
@@ -122,7 +122,7 @@
     const target = normalizeLang(lang, text).toLowerCase();
     const matches = voices.filter(v => String(v.lang || "").toLowerCase().replace(/_/g, "-").startsWith(target.slice(0, 2)));
     if (!matches.length) return null;
-    return matches.find(v => /microsoft.*(jenny|aria|guy|sara|david)|natural|online/i.test(v.name)) || matches[0];
+    return matches.find(v => /microsoft.*(jenny|aria|guy|sara|david)|natural|online/i.test(v.name)) || matches.find(v => /en[-_]gb/i.test(v.lang)) || matches[0];
   }
   function speak(text, lang) {
     if (!("speechSynthesis" in window) || !text) {
@@ -186,8 +186,8 @@
     const value = textForTarget(el);
     if (!value) return;
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    const lang = el.closest("[lang]")?.getAttribute("lang") || el.lang ||
-      document.documentElement.lang || "";
+    const localLang = el.closest("[lang]")?.getAttribute("lang") || el.lang || "";
+    const lang = localLang && el.closest("[lang]") !== document.documentElement ? localLang : "";
     speak(value, lang);
   }
   function targetFromEvent(target) {
@@ -219,7 +219,7 @@
       const el = targetFromEvent(event.target);
       if (el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) {
         const value = textForTarget(el);
-        if (value) speak(value, el.closest("[lang]")?.getAttribute("lang") || el.lang || document.documentElement.lang || "");
+        if (value) speak(value, el.closest("[lang]") && el.closest("[lang]") !== document.documentElement ? el.closest("[lang]").getAttribute("lang") : (el.lang || ""));
       }
     });
   }
