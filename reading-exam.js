@@ -201,4 +201,5 @@ for(let n=1;n<=40;n++){
  $("readingFooterNumbers").append(fb);
 }
 $("showKey").classList.add("hidden");
-\n})();
+
+})();
