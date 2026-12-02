@@ -569,6 +569,6 @@ body.accessible .hero-actions .primary { background:#ffeb3b;color:#000; }
 <script>
 (()=>{const paint=()=>{if(!window.OopsTracker)return;const d=window.OopsTracker.getData();const n=document.getElementById("homeStreakCount"),a=document.getElementById("homeStreak");if(n)n.textContent=d.streak;if(a){a.setAttribute("aria-label","Learning streak: "+d.streak+" days");a.title=d.streak+" consecutive study days";}};paint();window.addEventListener("oopsStreakUpdated",paint);})();
 </script>
-<script src="accessibility.js?v=20261202-immediate"></script>
+<script src="accessibility.js?v=20261202-hover"></script>
 </body>
 </html>
