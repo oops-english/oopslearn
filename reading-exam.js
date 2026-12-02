@@ -80,7 +80,26 @@ body.reading-exam-active #readingExamDivider{display:block!important;position:fi
 body.reading-exam-active #readingExamDivider:after{content:"↔";position:absolute!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%)!important;width:34px!important;height:34px!important;display:grid!important;place-items:center!important;border:1px solid #aaa!important;background:#fff!important;color:#111!important;font-size:18px!important}
 @media(max-width:800px){body.reading-exam-active main{grid-template-columns:1fr!important;overflow:auto!important}body.reading-exam-active main>#paper{display:none!important}body.reading-exam-active main>#readingExam{grid-column:1!important}body.reading-exam-active #readingExamDivider{display:none!important}body.reading-exam-active>header p{display:none!important}}
 `;
+
 document.head.append(examSkin);
+const examOverrides=document.createElement("style");
+examOverrides.textContent=`
+body:has(#paper).reading-exam-active{overflow:hidden!important;background:#fff!important}
+body:has(#paper).reading-exam-active>header{display:none!important}
+body:has(#paper).reading-exam-active main{position:fixed!important;inset:68px 0 62px!important;width:100%!important;max-width:none!important;margin:0!important;padding:0 18px!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:0!important;overflow:hidden!important;background:#fff!important}
+body:has(#paper).reading-exam-active main>.toolbar{display:none!important}
+body:has(#paper).reading-exam-active main>#paper{display:block!important;grid-column:1!important;grid-row:1!important;width:auto!important;max-width:none!important;height:100%!important;max-height:none!important;overflow:auto!important;margin:0!important;padding:22px 24px 34px!important;border:0!important;border-right:1px solid #aaa!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
+body:has(#paper).reading-exam-active main>#paper h2,body:has(#paper).reading-exam-active main>#paper>.note{display:none!important}
+body:has(#paper).reading-exam-active main>#paper .source{max-width:none!important;font:16px/1.55 Arial,sans-serif!important;color:#111!important}
+body:has(#paper).reading-exam-active main>#readingExam{display:block!important;grid-column:2!important;grid-row:1!important;position:relative!important;top:auto!important;width:auto!important;max-width:none!important;height:100%!important;max-height:none!important;overflow:auto!important;margin:0!important;padding:18px 24px 34px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
+body:has(#paper).reading-exam-active #readingExamTopbar{display:flex!important}
+body:has(#paper).reading-exam-active #readingExamFooter{display:flex!important}
+body:has(#paper).reading-exam-active #readingExamDivider{display:block!important}
+body:has(#paper).reading-exam-active .oops-a11y-mode-toggle{z-index:1200!important}
+@media(max-width:800px){body:has(#paper).reading-exam-active main{grid-template-columns:1fr!important;overflow:auto!important}body:has(#paper).reading-exam-active main>#paper{display:none!important}body:has(#paper).reading-exam-active main>#readingExam{grid-column:1!important}body:has(#paper).reading-exam-active #readingExamDivider{display:none!important}}
+`;
+document.head.append(examOverrides);
+
 const examTopbar=document.createElement("div");examTopbar.id="readingExamTopbar";examTopbar.innerHTML='<span class="exam-brand">Oops! IELTS · Reading · VOL 9 · Test '+test+'</span><span id="readingTopClock" class="exam-clock">60:00</span><button id="examStartNow" type="button">Start test</button>';
 document.body.append(examTopbar);
 const examFooter=document.createElement("div");examFooter.id="readingExamFooter";examFooter.innerHTML='<span class="footer-label">Part 1</span><div class="footer-numbers" id="readingFooterNumbers"></div><button class="finish-exam" id="readingFooterFinish" aria-label="Submit test">✓</button>';
