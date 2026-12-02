@@ -129,12 +129,11 @@
     if (text) speak(text, "vi-VN");
   }
   function scheduleAutoRead() {
-    if (autoReadTimer) clearTimeout(autoReadTimer);
+    if (autoReadTimer) { clearTimeout(autoReadTimer); autoReadTimer = null; }
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    autoReadTimer = setTimeout(() => {
-      autoReadTimer = null;
-      if (getMode()) readMain();
-    }, 1200);
+    // Speak immediately during the user's mode-toggle click so Chromium
+    // recognizes the action as user-initiated audio playback.
+    if (getMode()) readMain();
   }
   function stopReading() {
     if (autoReadTimer) { clearTimeout(autoReadTimer); autoReadTimer = null; }
