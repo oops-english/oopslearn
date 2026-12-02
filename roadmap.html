@@ -236,7 +236,7 @@ body.accessible #quiz .option.selected{background:#ffeb3b;color:#000;border-colo
 
 <footer>Oops! — Make mistakes. Make progress.</footer>
 
-<script src="roadmap-tests.js?v=20261202-final-layout-2"></script>
+<script src="roadmap-tests.js?v=20261202-clean-flow"></script>
 <script>
 const allTests=window.OOPS_CEFR_TESTS||[];
 let selectedTest=null,answers=[],current=0;
@@ -267,12 +267,10 @@ function renderQuestion(){
  passage.hidden=!(current>=14&&selectedTest.passage);
  passage.textContent=passage.hidden?"":"READING PASSAGE · Đọc đoạn văn sau để trả lời câu 15–20.\n\n"+selectedTest.passage;
  const box=$("quiz");box.innerHTML="";
- const section=document.createElement("div");section.className="quiz-section-label";
- section.textContent=current<6?"PHẦN I · TỪ VỰNG (VOCABULARY)":current<14?"PHẦN II · NGỮ PHÁP (GRAMMAR)":"PHẦN III · ĐỌC HIỂU (READING)";
  const heading=document.createElement("h3");heading.className="quiz-question-title";
- let cleanPrompt=String(q.q||"").replace(/\s*PHẦN\s*(?:I|II|III|1|2|3)\s*[:：-]?\s*(?:TỪ VỰNG|NGỮ PHÁP|ĐỌC HIỂU).*$/i,"").replace(/^\s*[A-D]\.\s*dogmatic\s*/i,"").trim();
+ const cleanPrompt=String(q.q||"").trim();
  heading.textContent="Câu "+q.n+". "+cleanPrompt;
- box.append(section,heading);
+ box.append(heading);
  q.options.forEach((option,index)=>{
   const btn=document.createElement("button");btn.type="button";
   btn.className="option"+(answers[current]===index?" selected":"");
