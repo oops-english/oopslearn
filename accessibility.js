@@ -1,190 +1,165 @@
 (function () {
   "use strict";
-  const STORAGE_KEY = "oopsAccessibleMode";
-  const TTS_RATE_KEY = "oopsTtsRate";
-  let ttsRate = parseFloat(localStorage.getItem(TTS_RATE_KEY)) || 1.0;
-  let cachedVoices = [];
+  const MODE_KEY = "oopsAccessibleMode";
+  const RATE_KEY = "oopsTtsRate";
+  let rate = 1;
+  try { rate = Math.min(1.8, Math.max(0.6, parseFloat(localStorage.getItem(RATE_KEY)) || 1)); } catch (_) {}
 
-  function loadVoices() {
-    if (!("speechSynthesis" in window)) return;
-    cachedVoices = window.speechSynthesis.getVoices() || [];
-  }
-  if ("speechSynthesis" in window) {
-    loadVoices();
-    window.speechSynthesis.onvoiceschanged = loadVoices;
-  }
+  const $ = (id) => document.getElementById(id);
+  const isVi = () => (document.documentElement.lang || "vi").toLowerCase().startsWith("vi");
+  const label = (on) => on ? (isVi() ? "Chế độ thường" : "Normal Mode") : (isVi() ? "Chế độ tiếp cận" : "Accessible Mode");
+  const getMode = () => { try { return localStorage.getItem(MODE_KEY) === "true"; } catch (_) { return false; } };
 
-  // Chọn giọng bản ngữ chuẩn nhất trên máy (ưu tiên giọng Microsoft / Google tự nhiên)
-  function pickBestVoice(langCode) {
-    if (!cachedVoices.length) loadVoices();
-    const target = langCode.toLowerCase();
-    const matches = cachedVoices.filter(v => v.lang.toLowerCase().replace("_", "-").startsWith(target));
-    if (!matches.length) return null;
-    return (
-      matches.find(v => /natural|online|google|hoaimy|namminh|an\b|aria|jenny/i.test(v.name)) ||
-      matches[0]
-    );
-  }
-
-  function isVietnameseText(str) {
-    return /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(str) ||
-           /\b(và|của|là|trong|cho|với|các|bài|câu|học|tập|ngữ|pháp|từ|vựng|trang|chủ|chế|độ)\b/i.test(str);
-  }
-
-  // Tách câu song ngữ thành từng đoạn Việt - Anh riêng biệt để đọc không bị lớ
-  function splitBilingualSegments(text) {
-    const clean = String(text || "").replace(/\s+/g, " ").trim();
-    if (!clean) return [];
-    // Tách theo dấu ngoặc đơn hoặc dấu gạch ngang ngăn cách Anh - Việt
-    const parts = clean.split(/(\([^)]+\)|[–—|·])/).map(s => s.trim()).filter(Boolean);
-    const segments = [];
-
-    parts.forEach(part => {
-      if (/^[–—|·]$/.test(part)) return;
-      const stripped = part.replace(/^\(|\)$/g, "").trim();
-      if (!stripped) return;
-      const lang = isVietnameseText(stripped) ? "vi-VN" : "en-US";
-      if (segments.length && segments[segments.length - 1].lang === lang) {
-        segments[segments.length - 1].text += ", " + stripped;
+  function ensureAssistiveStructure() {
+    const main = document.querySelector("main") || document.querySelector('[role="main"]');
+    if (main) {
+      if (!main.id) main.id = "main-content";
+      if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
+      let skip = document.querySelector(".oops-skip-link");
+      if (!skip) {
+        skip = document.createElement("a");
+        skip.className = "oops-skip-link";
+        skip.href = "#" + main.id;
+        skip.textContent = isVi() ? "Bỏ qua điều hướng, đến nội dung chính" : "Skip navigation, go to main content";
+        document.body.insertBefore(skip, document.body.firstChild);
       } else {
-        segments.push({ text: stripped, lang });
+        skip.href = "#" + main.id;
+      }
+      skip.addEventListener("click", () => {
+        window.setTimeout(() => { try { main.focus(); } catch (_) {} }, 0);
+      });
+    }
+
+    if (!$("oops-a11y-announcer")) {
+      const live = document.createElement("div");
+      live.id = "oops-a11y-announcer";
+      live.className = "oops-visually-hidden";
+      live.setAttribute("role", "status");
+      live.setAttribute("aria-live", "polite");
+      live.setAttribute("aria-atomic", "true");
+      document.body.appendChild(live);
+    }
+
+    document.querySelectorAll("button, a, input, select, textarea").forEach((el) => {
+      if (!el.hasAttribute("aria-label") && !el.getAttribute("aria-labelledby")) {
+        const title = el.getAttribute("title");
+        const text = (el.innerText || el.value || "").trim();
+        if (title && !text) el.setAttribute("aria-label", title);
       }
     });
-    return segments.length ? segments : [{ text: clean, lang: isVietnameseText(clean) ? "vi-VN" : "en-US" }];
   }
 
-  function speakText(text, forceLang) {
-    if (!("speechSynthesis" in window) || !text) return;
+  function getVoices() {
+    if (!("speechSynthesis" in window)) return [];
+    return window.speechSynthesis.getVoices() || [];
+  }
+  function voiceFor(lang) {
+    const voices = getVoices();
+    const prefix = lang.toLowerCase();
+    return voices.find(v => v.lang.toLowerCase().replace("_", "-").startsWith(prefix)) || null;
+  }
+  function speak(text, lang) {
+    if (!("speechSynthesis" in window) || !text) {
+      announce(isVi() ? "Trình duyệt không hỗ trợ đọc văn bản." : "Text-to-speech is not supported by this browser.");
+      return;
+    }
     window.speechSynthesis.cancel();
-
-    const segments = forceLang
-      ? [{ text: String(text).trim(), lang: forceLang }]
-      : splitBilingualSegments(text);
-
-    segments.forEach(seg => {
-      if (!seg.text) return;
-      const utt = new SpeechSynthesisUtterance(seg.text);
-      utt.lang = seg.lang;
-      utt.rate = ttsRate;
-      const voice = pickBestVoice(seg.lang.slice(0, 2));
-      if (voice) utt.voice = voice;
-      window.speechSynthesis.speak(utt);
-    });
+    const utterance = new SpeechSynthesisUtterance(String(text).slice(0, 3500));
+    utterance.lang = lang || (isVi() ? "vi-VN" : "en-US");
+    utterance.rate = rate;
+    const voice = voiceFor(utterance.lang.slice(0, 2));
+    if (voice) utterance.voice = voice;
+    window.speechSynthesis.speak(utterance);
   }
-
-  function loadMode() {
-    try { return localStorage.getItem(STORAGE_KEY) === "true"; } catch (_) { return false; }
+  function announce(message) {
+    const live = $("oops-a11y-announcer");
+    if (live) live.textContent = message;
   }
-
-  function isPageVi() {
-    return (document.documentElement.lang || "").toLowerCase().startsWith("vi");
+  function readMain() {
+    const main = document.querySelector("main") || document.querySelector('[role="main"]');
+    if (!main) return;
+    const clone = main.cloneNode(true);
+    clone.querySelectorAll("button,input,select,textarea,script,style,.oops-visually-hidden").forEach(n => n.remove());
+    const text = (clone.innerText || clone.textContent || "").replace(/\s+/g, " ").trim();
+    if (text) speak(text);
   }
-
-  function modeLabel(enabled) {
-    const vi = isPageVi();
-    return enabled ? (vi ? "Chế độ thường" : "Normal Mode") : (vi ? "Chế độ tiếp cận" : "Accessible Mode");
-  }
-
-  function handleElementFocus(e) {
-    const el = e.target;
-    if (!el || el.closest("#oops-a11y-dock")) return;
-    const textToRead = el.getAttribute("aria-label") || el.innerText || el.placeholder || el.alt;
-    if (textToRead && textToRead.length < 300) {
-      speakText(textToRead);
-    }
-  }
-
-  function bindAutoScreenReader(active) {
-    if (active) {
-      document.addEventListener("focusin", handleElementFocus);
-    } else {
-      document.removeEventListener("focusin", handleElementFocus);
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    }
+  function stopReading() {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    announce(isVi() ? "Đã dừng đọc." : "Reading stopped.");
   }
 
   function renderDock(active) {
-    let dock = document.getElementById("oops-a11y-dock");
-    if (!active) { if (dock) dock.remove(); return; }
+    let dock = $("oops-a11y-dock");
+    if (!active) { if (dock) dock.remove(); stopReading(); return; }
     if (dock) return;
-
-    dock = document.createElement("div");
+    dock = document.createElement("section");
     dock.id = "oops-a11y-dock";
-    dock.style.cssText = "position:fixed;bottom:18px;right:18px;z-index:9999;background:#0f172a;color:#fff;border:2px solid #facc15;border-radius:14px;padding:12px 14px;font-family:system-ui,sans-serif;font-size:13px;box-shadow:0 10px 28px rgba(0,0,0,.45)";
+    dock.setAttribute("aria-label", isVi() ? "Công cụ hỗ trợ tiếp cận" : "Accessibility tools");
     dock.innerHTML =
-      '<div style="font-weight:800;color:#facc15;margin-bottom:6px">♿ Hỗ trợ Thị lực (Alt+A)</div>' +
-      '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px">' +
-        '<span>Tốc độ đọc: <b id="oops-rate-val">' + ttsRate + 'x</b></span>' +
-        '<div>' +
-          '<button id="oops-rate-down" type="button" style="padding:2px 9px;cursor:pointer;font-weight:700">-</button> ' +
-          '<button id="oops-rate-up" type="button" style="padding:2px 9px;cursor:pointer;font-weight:700">+</button>' +
-        '</div>' +
+      '<strong class="oops-a11y-title">' + (isVi() ? "Hỗ trợ tiếp cận" : "Accessibility tools") + '</strong>' +
+      '<div class="oops-a11y-controls">' +
+      '<button type="button" id="oops-read-main">' + (isVi() ? "Đọc nội dung" : "Read page") + '</button>' +
+      '<button type="button" id="oops-stop-reading">' + (isVi() ? "Dừng đọc" : "Stop") + '</button>' +
+      '<button type="button" id="oops-rate-down" aria-label="Giảm tốc độ đọc">−</button>' +
+      '<span id="oops-rate-val" aria-live="polite">' + rate.toFixed(1) + '×</span>' +
+      '<button type="button" id="oops-rate-up" aria-label="Tăng tốc độ đọc">+</button>' +
       '</div>';
     document.body.appendChild(dock);
-
-    dock.querySelector("#oops-rate-up").addEventListener("click", function () {
-      ttsRate = Math.min(1.8, +(ttsRate + 0.1).toFixed(1));
-      localStorage.setItem(TTS_RATE_KEY, ttsRate);
-      dock.querySelector("#oops-rate-val").textContent = ttsRate + "x";
-      speakText("Tốc độ đọc " + ttsRate, "vi-VN");
-    });
-
-    dock.querySelector("#oops-rate-down").addEventListener("click", function () {
-      ttsRate = Math.max(0.6, +(ttsRate - 0.1).toFixed(1));
-      localStorage.setItem(TTS_RATE_KEY, ttsRate);
-      dock.querySelector("#oops-rate-val").textContent = ttsRate + "x";
-      speakText("Tốc độ đọc " + ttsRate, "vi-VN");
-    });
+    $("oops-read-main").addEventListener("click", readMain);
+    $("oops-stop-reading").addEventListener("click", stopReading);
+    $("oops-rate-up").addEventListener("click", () => changeRate(0.1));
+    $("oops-rate-down").addEventListener("click", () => changeRate(-0.1));
+  }
+  function changeRate(delta) {
+    rate = Math.min(1.8, Math.max(0.6, +(rate + delta).toFixed(1)));
+    try { localStorage.setItem(RATE_KEY, String(rate)); } catch (_) {}
+    const value = $("oops-rate-val");
+    if (value) value.textContent = rate.toFixed(1) + "×";
+    announce((isVi() ? "Tốc độ đọc " : "Reading speed ") + rate.toFixed(1));
   }
 
   function applyMode(enabled) {
     const active = Boolean(enabled);
+    if (!document.body) return;
     document.body.classList.toggle("accessible", active);
     document.body.dataset.accessibleMode = active ? "on" : "off";
     document.documentElement.classList.toggle("accessible-mode", active);
-
-    const button = document.getElementById("modeBtn");
-    if (button) {
-      button.setAttribute("aria-pressed", String(active));
-      button.setAttribute("aria-label", modeLabel(active));
-      button.textContent = modeLabel(active);
-    }
-
-    const switchControl = document.getElementById("accessibilityToggle");
-    if (switchControl) {
-      switchControl.setAttribute("aria-checked", String(active));
-    }
-
-    bindAutoScreenReader(active);
+    ["modeBtn", "accessibilityToggle"].forEach(id => {
+      const control = $(id);
+      if (!control) return;
+      control.setAttribute(control.getAttribute("role") === "switch" ? "aria-checked" : "aria-pressed", String(active));
+      if (id === "modeBtn") {
+        control.setAttribute("aria-label", label(active));
+        control.textContent = label(active);
+      }
+    });
     renderDock(active);
-
-    if (active) {
-      speakText(isPageVi() ? "Đã bật chế độ tiếp cận." : "Accessible mode enabled.", isPageVi() ? "vi-VN" : "en-US");
-    }
+    announce(active ? (isVi() ? "Đã bật chế độ tiếp cận." : "Accessible mode enabled.") : (isVi() ? "Đã tắt chế độ tiếp cận." : "Accessible mode disabled."));
     document.dispatchEvent(new CustomEvent("oops:accessibility-changed", { detail: { enabled: active } }));
   }
-
   function setMode(enabled) {
-    try { localStorage.setItem(STORAGE_KEY, String(Boolean(enabled))); } catch (_) {}
-    applyMode(Boolean(enabled));
+    const active = Boolean(enabled);
+    try { localStorage.setItem(MODE_KEY, String(active)); } catch (_) {}
+    applyMode(active);
   }
-
-  function toggleMode() { setMode(!loadMode()); }
+  function toggleMode() { setMode(!getMode()); }
 
   function init() {
-    applyMode(loadMode());
-    const button = document.getElementById("modeBtn");
-    if (button && !button.dataset.accessibilityBound) {
-      button.dataset.accessibilityBound = "true";
-      button.addEventListener("click", toggleMode);
-    }
-    document.addEventListener("keydown", function (e) {
+    ensureAssistiveStructure();
+    applyMode(getMode());
+    ["modeBtn", "accessibilityToggle"].forEach(id => {
+      const control = $(id);
+      if (control && !control.dataset.oopsA11yBound) {
+        control.dataset.oopsA11yBound = "true";
+        control.addEventListener("click", toggleMode);
+      }
+    });
+    document.addEventListener("keydown", e => {
       if (e.altKey && e.key.toLowerCase() === "a") { e.preventDefault(); toggleMode(); }
+      if (e.key === "Escape") stopReading();
     });
   }
-
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
-
-  window.OopsAccessibility = { applyMode, loadMode, toggleMode, setMode, speakText };
+  window.OopsAccessibility = { applyMode, loadMode: getMode, toggleMode, setMode, speakText: speak, stopReading, readMain };
 })();
