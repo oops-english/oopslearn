@@ -147,4 +147,4 @@ $("submitBtn").addEventListener("click",async()=>{
 });
 let startFresh=false;try{startFresh=sessionStorage.getItem("oopsWritingStartFresh")==="1";sessionStorage.removeItem("oopsWritingStartFresh");}catch(e){}if(startFresh){try{localStorage.removeItem(draftKey);}catch(e){}}else{try{const saved=JSON.parse(localStorage.getItem(draftKey)||"null");if(saved&&typeof saved.essay==="string")$("essay").value=saved.essay;}catch(e){}}pushHistory();update();renderTime();
 })();
-</script></body></html>
+</script><script src="accessibility.js?v=20261202-accessible-final"></script></body></html>
