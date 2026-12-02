@@ -30,3 +30,29 @@ Trong `writing-practice.html`, tìm dòng `const API_URL=...` và thay `PASTE_CL
 - Band do AI ước tính để tự học, không phải kết quả chấm IELTS chính thức.
 - Không nhập thông tin cá nhân vào bài viết. Việc sử dụng API có thể chịu giới hạn hoặc phát sinh chi phí; nên nhờ giáo viên/người giám hộ hỗ trợ thiết lập tài khoản.
 - Bật giới hạn tần suất và theo dõi mức sử dụng trước khi mở cho nhiều người dùng.
+
+# Oops! Speaking – chấm AI bằng giọng nói
+
+## Thành phần
+- `ielts-speaking.html`: chọn Part 1 / Part 2 / Part 3 / Full mock test và chủ đề.
+- `speaking-practice.html`: phòng luyện nói – ghi âm bằng micro (MediaRecorder, ~32 kbps), nghe lại, ghi lại (trừ khi thi thử), Part 2 có 1 phút chuẩn bị, tự dừng khi hết giờ.
+- `speaking-data.js`: ngân hàng câu hỏi (10 chủ đề Part 1, 8 thẻ Part 2 kèm câu hỏi Part 3).
+- `worker.js`: cùng Worker với Writing. Yêu cầu có `"mode": "speaking"` được chấm bằng Gemini (nghe trực tiếp file âm thanh để chấm cả Pronunciation); yêu cầu Writing giữ nguyên định dạng cũ.
+- Kết quả lưu trong `localStorage` khóa `oopsSpeakingResults` (không lưu file ghi âm) và hiển thị ở trang Tiến độ.
+
+## Bước cần làm để bật Speaking
+1. Dán lại toàn bộ `worker.js` mới vào Worker `oops-writing-ai` và Deploy. Không cần thêm Secret mới.
+2. Mở URL Worker bằng trình duyệt: phản hồi phải có `"modes": ["writing", "speaking"]`.
+3. Rà soát rate-limiting: một bài thi thử gửi khoảng 3–5 MB âm thanh và tốn nhiều token hơn bài viết.
+
+## Giới hạn
+- Tối đa 16 câu trả lời và 12 MB âm thanh mỗi lần chấm; thời gian chờ phía trình duyệt 180 giây.
+- Band từng tiêu chí là số nguyên; band tổng do Worker tính = trung bình 4 tiêu chí, làm tròn xuống 0,5.
+- Micro chỉ hoạt động trên HTTPS (GitHub Pages) hoặc `http://localhost`, không chạy khi mở file trực tiếp.
+- Nếu dùng gói Cloudflare Workers Free, việc đọc JSON vài MB có thể chạm giới hạn CPU 10 ms; nếu gặp lỗi 1102 hãy chuyển sang gói Paid hoặc chấm từng Part.
+
+## Kiểm thử
+- Part 1: ghi 4 câu, nghe lại, ghi lại 1 câu, nộp bài; kiểm tra bản ghi lời nói, nhận xét, câu trả lời tham khảo và nút 🔊.
+- Part 2: thử đếm ngược chuẩn bị tự chuyển sang ghi âm; thử nói dưới 1 phút để thấy cảnh báo.
+- Mock test: không thể bỏ qua câu hoặc ghi lại; kết quả hiện trong trang Tiến độ.
+- Thử trên Chrome/Edge (webm) và Safari iPhone (mp4).

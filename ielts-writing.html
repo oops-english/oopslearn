@@ -16,33 +16,78 @@ main{width:min(1120px,92%);margin:34px auto 70px}
 .eyebrow{color:#65d9c5;font-size:12px;font-weight:850;letter-spacing:1.4px}
 h1,h2,h3{font-family:"Lexend","Be Vietnam Pro",Arial,sans-serif}
 h1{font-size:clamp(30px,4vw,42px);margin:8px 0}.hero p{max-width:750px;color:#d3e8e1;margin:0}
+.section-title{margin:30px 0 14px;font-size:22px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.card{background:#e9f4e9;color:#103f3d;border:1px solid #cde2d7;border-radius:18px;padding:22px}
-.card h2{margin:0 0 8px;font-size:20px}.card p{color:#405d53;margin:0}
-.label{display:inline-block;border-radius:999px;background:#d3eee5;color:#07534a;padding:5px 11px;font-size:12px;font-weight:850;margin-bottom:12px}
+.card{background:#e9f4e9;color:#103f3d;border:1px solid #cde2d7;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.card h2,.card h3{margin:0;font-size:20px}.card p{color:#405d53;margin:0}
+.card ul{margin:0;padding-left:18px;color:#405d53}
+.label{align-self:flex-start;display:inline-block;border-radius:999px;background:#d3eee5;color:#07534a;padding:5px 11px;font-size:12px;font-weight:850}
+.go{margin-top:auto;align-self:flex-start;text-decoration:none;background:#f4bd39;color:#103d37;padding:11px 17px;border-radius:10px;font-weight:850}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wstat{padding:16px 18px;border-radius:14px;background:#12352f;border:1px solid #29504a}
+.wstat small{display:block;color:#9fc5b9;font-weight:800;font-size:12px;letter-spacing:.6px}
+.wstat strong{font-size:28px;color:#f4bd39}
+.history{display:grid;gap:8px;margin-top:12px}
+.history .row{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:12px;background:#12352f;border:1px solid #29504a;color:#d9e9e3}
+.history .row strong{color:#f4bd39;white-space:nowrap}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 .btn{display:inline-block;text-decoration:none;background:#f4bd39;color:#103d37;padding:12px 18px;border-radius:10px;font-weight:850}
 .btn.secondary{background:transparent;border:1px solid #78b5a7;color:#eaf8f2}
 .note{margin-top:18px;padding:15px 18px;border:1px solid #47786d;border-radius:14px;color:#cce4dc;background:#12352f}
-@media(max-width:650px){.grid{grid-template-columns:1fr}header{padding:14px 4%}}
+@media(max-width:650px){.grid,.stats{grid-template-columns:1fr}header{padding:14px 4%}}
 </style>
 </head>
 <body class="exam-prep">
 <header><a href="ielts.html">← IELTS Hub</a><strong>Oops! · IELTS Writing</strong></header>
 <main>
 <section class="hero">
-<div class="eyebrow">IELTS · WRITING EXPLORER</div>
-<h1>Explore IELTS Writing</h1>
-<p>Explore the IELTS Writing format, understand the two tasks and review the key skills involved in producing a clear, well-organised response.</p>
+<div class="eyebrow">IELTS · WRITING PRACTICE WITH AI</div>
+<h1>Luyện viết IELTS & chấm bằng AI</h1>
+<p>Chọn đề Task 1 hoặc Task 2, viết bài có tính giờ và nhận band ước tính theo 4 tiêu chí, kèm chữa lỗi từng câu, nhận xét theo đoạn và bản viết tham khảo.</p>
 </section>
+
 <section class="grid">
-<article class="card"><span class="label">TASK 1</span><h2>Academic Writing Task 1</h2><p>Explore how to describe visual information such as charts, graphs, tables, maps and processes.</p></article>
-<article class="card"><span class="label">TASK 2</span><h2>Writing Task 2</h2><p>Explore essay question types, idea development, paragraph organisation and supporting arguments.</p></article>
-<article class="card"><span class="label">CORE SKILLS</span><h2>Coherence & Cohesion</h2><p>Review how to organise ideas logically and connect sentences and paragraphs effectively.</p></article>
-<article class="card"><span class="label">LANGUAGE</span><h2>Lexical Resource & Grammar</h2><p>Explore vocabulary range, accuracy, sentence variety and appropriate academic style.</p></article>
+<article class="card"><span class="label">TASK 1 · 20 PHÚT · 150+ TỪ</span><h2>Academic Writing Task 1</h2><p>Mô tả biểu đồ, bảng, bản đồ hoặc quy trình. Có thể tải ảnh đề để AI đọc số liệu.</p><a class="go" href="writing.html?task=task1">Chọn đề Task 1 →</a></article>
+<article class="card"><span class="label">TASK 2 · 40 PHÚT · 250+ TỪ</span><h2>Writing Task 2</h2><p>Viết bài luận nêu quan điểm, thảo luận hai mặt, nguyên nhân – giải pháp hoặc ưu – nhược điểm.</p><a class="go" href="writing.html?task=task2">Chọn đề Task 2 →</a></article>
 </section>
-<div class="note">Khu vực giới thiệu đã sẵn sàng. Các bài luyện tập tương tác, bộ câu hỏi và công cụ chấm/chữa sẽ được phát triển và bổ sung ở giai đoạn tiếp theo.</div>
-<div class="actions"><a class="btn" href="ielts.html">Back to IELTS Hub</a><a class="btn secondary" href="exam-hub.html">Exam Prep</a></div>
+
+<h2 class="section-title">Kết quả của bạn</h2>
+<div class="stats">
+<div class="wstat"><small>BÀI ĐÃ CHẤM</small><strong id="count">0</strong></div>
+<div class="wstat"><small>BAND TRUNG BÌNH</small><strong id="avg">--</strong></div>
+<div class="wstat"><small>BAND GẦN NHẤT</small><strong id="latest">--</strong></div>
+</div>
+<div class="history" id="history"><div class="row"><span>Chưa có bài viết nào được chấm.</span></div></div>
+
+<h2 class="section-title">AI chấm theo tiêu chí nào?</h2>
+<section class="grid">
+<article class="card"><span class="label">TASK ACHIEVEMENT / RESPONSE</span><h3>Hoàn thành yêu cầu đề</h3><p>Task 1: nêu đặc điểm chính và so sánh số liệu. Task 2: trả lời đủ mọi phần của đề với lập luận rõ ràng.</p></article>
+<article class="card"><span class="label">COHERENCE &amp; COHESION</span><h3>Mạch lạc &amp; liên kết</h3><p>Bố cục đoạn hợp lý, ý phát triển logic, từ nối dùng tự nhiên và chính xác.</p></article>
+<article class="card"><span class="label">LEXICAL RESOURCE</span><h3>Từ vựng</h3><p>Vốn từ đa dạng, collocation chính xác, văn phong học thuật phù hợp.</p></article>
+<article class="card"><span class="label">GRAMMAR</span><h3>Ngữ pháp</h3><p>Kết hợp nhiều cấu trúc câu, ít lỗi ngữ pháp và dấu câu.</p></article>
+</section>
+
+<div class="note">✍️ Bài viết được gửi tới máy chủ chấm AI (Google Gemini) chỉ để chấm bài. Bản nháp và kết quả được lưu trên trình duyệt của bạn. Band do AI ước tính để tự học, không phải kết quả IELTS chính thức.</div>
+<div class="actions"><a class="btn" href="writing.html">Mở thư viện đề</a><a class="btn secondary" href="ielts-speaking.html">Luyện Speaking</a><a class="btn secondary" href="progress.html">Xem tiến độ</a></div>
 </main>
+<script>
+(function () {
+  "use strict";
+  function esc(v) { return String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+  let rows = [];
+  try { rows = JSON.parse(localStorage.getItem("oopsWritingResults") || "[]"); } catch (e) {}
+  if (!Array.isArray(rows) || !rows.length) return;
+  const bands = rows.map(r => Number(r.overall)).filter(Number.isFinite);
+  document.getElementById("count").textContent = rows.length;
+  if (bands.length) {
+    document.getElementById("avg").textContent = (bands.reduce((a, b) => a + b, 0) / bands.length).toFixed(1);
+    document.getElementById("latest").textContent = bands[bands.length - 1].toFixed(1);
+  }
+  document.getElementById("history").innerHTML = rows.slice().reverse().slice(0, 5).map(r =>
+    '<div class="row"><span>' + esc((r.title || "IELTS Writing") + " · " + (r.task === "task2" ? "Task 2" : "Task 1") + " · " + String(r.date || "").slice(0, 10) + " · " + Number(r.wordCount || 0) + " words") +
+    '</span><strong>Band ' + (Number.isFinite(Number(r.overall)) ? Number(r.overall).toFixed(1) : "--") + '</strong></div>').join("");
+})();
+</script>
+<script src="accessibility.js?v=20261202-hover"></script>
 </body>
 </html>

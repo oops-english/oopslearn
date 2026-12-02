@@ -16,33 +16,111 @@ main{width:min(1120px,92%);margin:34px auto 70px}
 .eyebrow{color:#65d9c5;font-size:12px;font-weight:850;letter-spacing:1.4px}
 h1,h2,h3{font-family:"Lexend","Be Vietnam Pro",Arial,sans-serif}
 h1{font-size:clamp(30px,4vw,42px);margin:8px 0}.hero p{max-width:750px;color:#d3e8e1;margin:0}
+.section-title{margin:30px 0 6px;font-size:22px}.section-sub{margin:0 0 16px;color:#b9d3cb}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .card{background:#e9f4e9;color:#103f3d;border:1px solid #cde2d7;border-radius:18px;padding:22px}
-.card h2{margin:0 0 8px;font-size:20px}.card p{color:#405d53;margin:0}
-.label{display:inline-block;border-radius:999px;background:#d3eee5;color:#07534a;padding:5px 11px;font-size:12px;font-weight:850;margin-bottom:12px}
+.card h2,.card h3{margin:0 0 8px;font-size:19px}.card p{color:#405d53;margin:0}
+.label{align-self:flex-start;display:inline-block;border-radius:999px;background:#d3eee5;color:#07534a;padding:5px 11px;font-size:12px;font-weight:850;margin-bottom:12px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:1px solid #47786d;background:#12352f;color:#d9e9e3;border-radius:999px;padding:10px 18px;font-weight:850;cursor:pointer;font:inherit}
+.tab[aria-selected="true"]{background:#43c7b6;color:#073d3b;border-color:#43c7b6}
+.mode-info{margin:0 0 16px;color:#cce4dc}
+.topic{display:flex;flex-direction:column;gap:10px}
+.topic .meta{font-size:13px;color:#55736b;font-weight:700}
+.topic ul{margin:0;padding-left:18px;color:#405d53;font-size:14px}
+.topic .go{margin-top:auto;align-self:flex-start;text-decoration:none;background:#f4bd39;color:#103d37;padding:10px 16px;border-radius:10px;font-weight:850}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 .btn{display:inline-block;text-decoration:none;background:#f4bd39;color:#103d37;padding:12px 18px;border-radius:10px;font-weight:850}
 .btn.secondary{background:transparent;border:1px solid #78b5a7;color:#eaf8f2}
 .note{margin-top:18px;padding:15px 18px;border:1px solid #47786d;border-radius:14px;color:#cce4dc;background:#12352f}
-@media(max-width:650px){.grid{grid-template-columns:1fr}header{padding:14px 4%}}
+.history{display:grid;gap:8px}
+.history .row{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:12px;background:#12352f;border:1px solid #29504a;color:#d9e9e3}
+.history .row strong{color:#f4bd39;white-space:nowrap}
+@media(max-width:850px){.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.grid,.grid.three{grid-template-columns:1fr}header{padding:14px 4%}}
 </style>
 </head>
 <body class="exam-prep">
 <header><a href="ielts.html">← IELTS Hub</a><strong>Oops! · IELTS Speaking</strong></header>
 <main>
 <section class="hero">
-<div class="eyebrow">IELTS · SPEAKING EXPLORER</div>
-<h1>Explore IELTS Speaking</h1>
-<p>Explore the IELTS Speaking format, get familiar with the three parts of the interview and review the communication skills assessed in the test.</p>
+<div class="eyebrow">IELTS · SPEAKING PRACTICE WITH AI</div>
+<h1>Luyện nói IELTS & chấm bằng AI</h1>
+<p>Chọn phần thi, trả lời bằng micro và nhận band ước tính theo 4 tiêu chí: Fluency &amp; Coherence, Lexical Resource, Grammatical Range &amp; Accuracy và Pronunciation, kèm bản ghi lời nói, chữa lỗi và câu trả lời tham khảo.</p>
 </section>
+
+<h2 class="section-title">Chọn phần luyện tập</h2>
+<div class="tabs" role="tablist" aria-label="Speaking parts">
+<button class="tab" role="tab" data-mode="part1" aria-selected="true">Part 1 · Interview</button>
+<button class="tab" role="tab" data-mode="part2" aria-selected="false">Part 2 · Long turn</button>
+<button class="tab" role="tab" data-mode="part3" aria-selected="false">Part 3 · Discussion</button>
+<button class="tab" role="tab" data-mode="mock" aria-selected="false">Full mock test</button>
+</div>
+<p class="mode-info" id="modeInfo"></p>
+<section class="grid three" id="topics" aria-live="polite"></section>
+
+<h2 class="section-title">Kết quả gần đây</h2>
+<div class="history" id="history"><div class="row"><span>Chưa có bài nói nào được chấm.</span></div></div>
+
+<h2 class="section-title">AI chấm theo tiêu chí nào?</h2>
 <section class="grid">
-<article class="card"><span class="label">PART 1</span><h2>Introduction & Interview</h2><p>Explore familiar questions about everyday topics, personal experiences and interests.</p></article>
-<article class="card"><span class="label">PART 2</span><h2>Long Turn</h2><p>Get familiar with the cue-card format, preparation time and the individual long-turn response.</p></article>
-<article class="card"><span class="label">PART 3</span><h2>Discussion</h2><p>Explore more abstract questions that invite explanation, comparison and discussion of ideas.</p></article>
-<article class="card"><span class="label">ASSESSMENT</span><h2>Speaking Assessment Criteria</h2><p>Review fluency and coherence, lexical resource, grammatical range and accuracy, and pronunciation.</p></article>
+<article class="card"><span class="label">FLUENCY &amp; COHERENCE</span><h3>Trôi chảy &amp; mạch lạc</h3><p>Nói liên tục, ít ngập ngừng, ý được sắp xếp và nối với nhau rõ ràng.</p></article>
+<article class="card"><span class="label">LEXICAL RESOURCE</span><h3>Vốn từ vựng</h3><p>Dùng từ đa dạng, chính xác, có collocation và cách diễn đạt tự nhiên.</p></article>
+<article class="card"><span class="label">GRAMMAR</span><h3>Ngữ pháp</h3><p>Kết hợp câu đơn và câu phức, dùng thì và cấu trúc chính xác.</p></article>
+<article class="card"><span class="label">PRONUNCIATION</span><h3>Phát âm</h3><p>AI nghe trực tiếp bản ghi âm để đánh giá độ dễ hiểu, trọng âm, ngữ điệu và âm cụ thể.</p></article>
 </section>
-<div class="note">Khu vực giới thiệu đã sẵn sàng. Các bài luyện tập tương tác, bộ câu hỏi và công cụ chấm/chữa sẽ được phát triển và bổ sung ở giai đoạn tiếp theo.</div>
-<div class="actions"><a class="btn" href="ielts.html">Back to IELTS Hub</a><a class="btn secondary" href="exam-hub.html">Exam Prep</a></div>
+
+<div class="note">🎙️ Cần cho phép trình duyệt dùng micro. Bản ghi âm được gửi tới máy chủ chấm AI (Google Gemini) chỉ để chấm bài và không được lưu trên website; trên thiết bị chỉ lưu band và nhận xét. Không nói thông tin cá nhân nhạy cảm trong câu trả lời. Band do AI ước tính để tự học, không phải kết quả IELTS chính thức.</div>
+<div class="actions"><a class="btn" href="ielts.html">Back to IELTS Hub</a><a class="btn secondary" href="progress.html">Xem tiến độ</a></div>
 </main>
+<script src="speaking-data.js?v=20261202"></script>
+<script>
+(function () {
+  "use strict";
+  const data = window.OOPS_SPEAKING;
+  const topics = document.getElementById("topics");
+  const info = {
+    part1: "4 câu hỏi ngắn về chủ đề quen thuộc. Mỗi câu trả lời tối đa 60 giây.",
+    part2: "1 phút chuẩn bị (có ô ghi chú), sau đó nói 1–2 phút theo thẻ đề.",
+    part3: "4 câu hỏi thảo luận sâu hơn. Mỗi câu trả lời tối đa 90 giây.",
+    mock: "Bài thi thử đầy đủ khoảng 11–14 phút: Part 1 (chủ đề ngẫu nhiên) → Part 2 → Part 3, chấm một lần ở cuối."
+  };
+  function esc(v) { return String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+  function link(mode, id) {
+    const params = new URLSearchParams({ mode, id });
+    if (mode === "mock") params.set("p1", data.part1[Math.floor(Math.random() * data.part1.length)].id);
+    return "speaking-practice.html?" + params.toString();
+  }
+  function card(label, title, meta, lines, href, cta) {
+    return '<article class="card topic"><span class="label">' + esc(label) + '</span><h3>' + esc(title) + '</h3>' +
+      '<div class="meta">' + esc(meta) + '</div><ul>' + lines.map(l => '<li>' + esc(l) + '</li>').join("") + '</ul>' +
+      '<a class="go" href="' + esc(href) + '">' + esc(cta) + '</a></article>';
+  }
+  function render(mode) {
+    document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.mode === mode)));
+    document.getElementById("modeInfo").textContent = info[mode];
+    let html = "";
+    if (mode === "part1") html = data.part1.map(t => card("PART 1", t.topic, t.topicVi + " · 4 câu", t.questions.slice(0, 2), link("part1", t.id), "Bắt đầu →")).join("");
+    if (mode === "part2") html = data.part2.map(t => card("PART 2", t.topic, t.topicVi + " · 1′ chuẩn bị + 2′ nói", [t.cue], link("part2", t.id), "Bắt đầu →")).join("");
+    if (mode === "part3") html = data.part2.map(t => card("PART 3", t.part3Theme, "Liên quan: " + t.topicVi + " · 4 câu", t.part3.slice(0, 2), link("part3", t.id), "Bắt đầu →")).join("");
+    if (mode === "mock") html = data.part2.map(t => card("MOCK TEST", t.topic, "Part 1 + Part 2 + Part 3 · ~14 phút", [t.cue, "Part 3: " + t.part3Theme], link("mock", t.id), "Thi thử →")).join("");
+    topics.innerHTML = html;
+    try { history.replaceState(null, "", "#" + mode); } catch (e) {}
+  }
+  document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => render(t.dataset.mode)));
+  const initial = location.hash.slice(1);
+  render(["part1", "part2", "part3", "mock"].includes(initial) ? initial : "part1");
+
+  let rows = [];
+  try { rows = JSON.parse(localStorage.getItem("oopsSpeakingResults") || "[]"); } catch (e) {}
+  if (rows.length) {
+    document.getElementById("history").innerHTML = rows.slice().reverse().slice(0, 5).map(r =>
+      '<div class="row"><span>' + esc((r.title || "Speaking") + " · " + (r.label || r.mode || "") + " · " + String(r.date || "").slice(0, 10)) +
+      '</span><strong>Band ' + (Number.isFinite(Number(r.overall)) ? Number(r.overall).toFixed(1) : "--") + '</strong></div>').join("");
+  }
+})();
+</script>
+<script src="accessibility.js?v=20261202-hover"></script>
 </body>
 </html>
