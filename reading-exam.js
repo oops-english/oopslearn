@@ -38,7 +38,60 @@ main.reading-exam-active>#readingExam{grid-column:2;grid-row:2;position:sticky;t
 #readingExam .exam-warning{font-size:12px;color:#7b5a13;background:#fff7df;border-radius:9px;padding:9px;margin-top:10px}
 @media(max-width:900px){main.reading-exam-active{grid-template-columns:1fr}main.reading-exam-active>#readingExam{grid-column:1;grid-row:2;position:relative;top:auto;max-height:none}main.reading-exam-active>#paper{grid-column:1;grid-row:3}}
 `;
+
 document.head.append(style);
+const examSkin=document.createElement("style");
+examSkin.textContent=`
+body.reading-exam-active{overflow:hidden!important;background:#f5f6f7!important;color:#111!important}
+body.reading-exam-active>header{position:fixed!important;z-index:1000!important;top:0!important;left:0!important;right:0!important;height:68px!important;min-height:68px!important;padding:8px 22px 8px 112px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;background:#fff!important;color:#111!important;border-bottom:1px solid #d5d5d5!important;box-shadow:0 1px 4px #00000012!important}
+body.reading-exam-active>header>a:first-child{display:none!important}
+body.reading-exam-active>header h1{margin:0!important;font-size:18px!important;line-height:1.25!important;color:#111!important;text-align:left!important}
+body.reading-exam-active>header p{margin:0!important;color:#222!important;font-size:14px!important;white-space:nowrap!important}
+body.reading-exam-active main{position:fixed!important;top:68px!important;bottom:62px!important;left:0!important;right:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:0 18px!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:0!important;overflow:hidden!important;background:#fff!important}
+body.reading-exam-active main>.toolbar{display:none!important}
+body.reading-exam-active main>#paper{grid-column:1!important;grid-row:1!important;margin:0!important;padding:22px 22px 34px!important;border:0!important;border-right:1px solid #aaa!important;border-radius:0!important;box-shadow:none!important;overflow:auto!important;max-height:none!important;background:#fff!important}
+body.reading-exam-active main>#paper h2,body.reading-exam-active main>#paper>.note{display:none!important}
+body.reading-exam-active main>#readingExam{grid-column:2!important;grid-row:1!important;position:relative!important;top:auto!important;max-height:none!important;height:100%!important;overflow:auto!important;margin:0!important;padding:20px 22px 34px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
+body.reading-exam-active #readingExam .exam-head{position:sticky!important;top:-20px!important;z-index:3!important;padding:10px 0!important;background:#fff!important;border-bottom:1px solid #ddd!important}
+body.reading-exam-active #readingExam .exam-head h2{font-size:19px!important;color:#111!important}
+body.reading-exam-active #readingExam .exam-timer{font-size:22px!important;color:#111!important}
+body.reading-exam-active #readingExam .exam-hint{color:#333!important}
+body.reading-exam-active #readingExam .exam-nav{display:none!important}
+body.reading-exam-active #readingExam .exam-legend{display:none!important}
+body.reading-exam-active #readingExam .exam-answers{grid-template-columns:1fr!important;gap:9px!important}
+body.reading-exam-active #readingExam .exam-answer{display:grid!important;grid-template-columns:34px minmax(0,1fr)!important;align-items:center!important;gap:8px!important;font-size:14px!important;color:#111!important}
+body.reading-exam-active #readingExam .exam-answer input{height:39px!important;border:1px solid #888!important;border-radius:4px!important;background:#fff!important;color:#111!important;font-size:15px!important}
+body.reading-exam-active #readingExam .exam-actions{position:sticky!important;bottom:-34px!important;padding:12px 0!important;background:#fff!important;border-top:1px solid #ddd!important}
+body.reading-exam-active #readingExam .exam-warning{display:none!important}
+#readingExamTopbar{display:none}
+#readingExamFooter{display:none}
+body.reading-exam-active #readingExamTopbar{position:fixed!important;z-index:1100!important;top:0!important;left:0!important;right:0!important;height:68px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;padding:0 22px!important;background:#fff!important;border-bottom:1px solid #ccc!important;color:#111!important;font:600 15px Arial,sans-serif!important}
+#readingExamTopbar .exam-brand{font-size:17px!important;font-weight:800!important}
+#readingExamTopbar .exam-clock{font-size:19px!important;font-weight:700!important;font-variant-numeric:tabular-nums!important}
+body.reading-exam-active #readingExamFooter{position:fixed!important;z-index:1100!important;left:0!important;right:0!important;bottom:0!important;height:62px!important;display:flex!important;align-items:center!important;gap:12px!important;padding:7px 18px!important;background:#f8f9fa!important;border-top:1px solid #d5d5d5!important;color:#111!important;overflow-x:auto!important}
+#readingExamFooter .footer-label{font-weight:800!important;white-space:nowrap!important}
+#readingExamFooter .footer-numbers{display:flex!important;align-items:center!important;gap:5px!important;flex:1!important;overflow-x:auto!important}
+#readingExamFooter button{min-width:29px!important;height:32px!important;padding:0 7px!important;border:1px solid #aaa!important;border-radius:4px!important;background:#fff!important;color:#111!important;font:14px Arial,sans-serif!important}
+#readingExamFooter button.answered{background:#d8eee5!important;border-color:#39876d!important}
+#readingExamFooter button.current{outline:2px solid #2788b9!important;outline-offset:1px!important}
+#readingExamFooter .finish-exam{min-width:42px!important;height:42px!important;font-size:20px!important;background:#111!important;color:#fff!important}
+#readingExamDivider{display:none}
+body.reading-exam-active #readingExamDivider{display:block!important;position:fixed!important;z-index:1050!important;top:68px!important;bottom:62px!important;left:50%!important;width:8px!important;transform:translateX(-50%)!important;cursor:col-resize!important;background:transparent!important}
+body.reading-exam-active #readingExamDivider:after{content:"↔";position:absolute!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%)!important;width:34px!important;height:34px!important;display:grid!important;place-items:center!important;border:1px solid #aaa!important;background:#fff!important;color:#111!important;font-size:18px!important}
+@media(max-width:800px){body.reading-exam-active main{grid-template-columns:1fr!important;overflow:auto!important}body.reading-exam-active main>#paper{display:none!important}body.reading-exam-active main>#readingExam{grid-column:1!important}body.reading-exam-active #readingExamDivider{display:none!important}body.reading-exam-active>header p{display:none!important}}
+`;
+document.head.append(examSkin);
+const examTopbar=document.createElement("div");examTopbar.id="readingExamTopbar";examTopbar.innerHTML='<span class="exam-brand">Oops! IELTS · Reading</span><span id="readingTopClock" class="exam-clock">60:00 remaining</span>';
+document.body.append(examTopbar);
+const examFooter=document.createElement("div");examFooter.id="readingExamFooter";examFooter.innerHTML='<span class="footer-label">Part 1</span><div class="footer-numbers" id="readingFooterNumbers"></div><button class="finish-exam" id="readingFooterFinish" aria-label="Submit test">✓</button>';
+document.body.append(examFooter);
+const examDivider=document.createElement("div");examDivider.id="readingExamDivider";examDivider.setAttribute("role","separator");examDivider.setAttribute("aria-label","Resize reading and question panels");document.body.append(examDivider);
+let examSplit=50,dragSplit=false;
+examDivider.addEventListener("pointerdown",e=>{dragSplit=true;examDivider.setPointerCapture(e.pointerId);});
+examDivider.addEventListener("pointermove",e=>{if(!dragSplit)return;examSplit=Math.max(32,Math.min(68,e.clientX/window.innerWidth*100));document.querySelector("body.reading-exam-active main").style.gridTemplateColumns=examSplit+"% "+(100-examSplit)+"%";examDivider.style.left=examSplit+"%";});
+examDivider.addEventListener("pointerup",()=>dragSplit=false);
+examDivider.addEventListener("pointercancel",()=>dragSplit=false);
+
 const toolbar=document.querySelector(".toolbar");
 const startBtn=document.createElement("button");
 startBtn.id="startReadingExam";startBtn.textContent="Start timed practice · 60:00";
@@ -69,11 +122,11 @@ function draw(){
   const label=document.createElement("label");label.className="exam-answer";label.textContent=n+".";
   const input=document.createElement("input");input.id="reading-answer-"+n;input.type="text";input.autocomplete="off";input.value=answers[n]||"";input.setAttribute("aria-label","Answer for question "+n);
   input.addEventListener("focus",()=>{current=n;nav.querySelectorAll("button").forEach((x,i)=>x.classList.toggle("current",i===n-1));});
-  input.addEventListener("input",()=>{answers[n]=input.value;nav.children[n-1].classList.toggle("answered",!!input.value.trim());nav.children[n-1].setAttribute("aria-label","Question "+n+(input.value.trim()?" — answered":" — not answered"));});
+  input.addEventListener("input",()=>{answers[n]=input.value;const fb=$("readingFooterNumbers").children[n-1];if(fb)fb.classList.toggle("answered",!!input.value.trim());nav.children[n-1].classList.toggle("answered",!!input.value.trim());nav.children[n-1].setAttribute("aria-label","Question "+n+(input.value.trim()?" — answered":" — not answered"));});
   label.append(input);box.append(label);
  }
 }
-function timer(){const m=String(Math.floor(remaining/60)).padStart(2,"0"),s=String(remaining%60).padStart(2,"0");$("readingTimer").textContent=m+":"+s;if(remaining<=300)$("readingTimer").style.color="#c43c35";}
+function timer(){const m=String(Math.floor(remaining/60)).padStart(2,"0"),s=String(remaining%60).padStart(2,"0");$("readingTimer").textContent=m+":"+s;const topClock=$("readingTopClock");if(topClock)topClock.textContent=m+":"+s+" remaining";if(remaining<=300)$("readingTimer").style.color="#c43c35";}
 function norm(v){return String(v||"").toLowerCase().trim().replace(/[’']/g,"").replace(/\s+/g," ").replace(/[.,;:]/g,"");}
 function band(score){
  const table=[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5],[2,2],[1,1]];
@@ -103,12 +156,13 @@ function finish(auto=false){
 function begin(){
  if(clock)clearInterval(clock);remaining=3600;submitted=false;current=1;answers={};timer();draw();
  document.body.classList.add("reading-exam-active");document.querySelector("main").classList.add("reading-exam-active");
- $("readingExam").classList.remove("hidden");$("key").classList.add("hidden");
+ $("readingExam").classList.remove("hidden");$("key").classList.add("hidden");$("readingExamTopbar").style.display="flex";$("readingExamFooter").style.display="flex";$("readingFooterNumbers").innerHTML="";for(let n=1;n<=40;n++){const fb=document.createElement("button");fb.type="button";fb.textContent=n;fb.addEventListener("click",()=>{current=n;const inp=$("reading-answer-"+n);if(inp)inp.focus();$("readingFooterNumbers").querySelectorAll("button").forEach((x,i)=>x.classList.toggle("current",i===n-1));});$("readingFooterNumbers").append(fb);}
  $("showKey").classList.add("hidden");$("showPaper").classList.add("active");$("showKey").classList.remove("active");
  startBtn.classList.add("active");startBtn.textContent="Restart timed practice";
  clock=setInterval(()=>{if(submitted)return;remaining--;timer();if(remaining<=0)finish(true);},1000);
 }
 startBtn.addEventListener("click",()=>{if(!submitted&&clock){if(confirm("Restart this test? Your current answers will be cleared."))begin();}else begin();});
+$("readingFooterFinish").addEventListener("click",()=>$("readingSubmit").click());
 $("readingSubmit").addEventListener("click",()=>{const blank=40-Object.values(answers).filter(v=>String(v).trim()).length;if(confirm("Submit your Reading test now? "+blank+" questions are blank."))finish(false);});
-$("readingExit").addEventListener("click",()=>{if(!submitted&&!confirm("Exit timed practice? Your answers will be lost."))return;clearInterval(clock);clock=null;document.querySelector("main").classList.remove("reading-exam-active");document.body.classList.remove("reading-exam-active");exam.classList.add("hidden");startBtn.classList.remove("active");startBtn.textContent="Start timed practice · 60:00";$("showKey").classList.remove("hidden");});
+$("readingExit").addEventListener("click",()=>{if(!submitted&&!confirm("Exit timed practice? Your answers will be lost."))return;clearInterval(clock);clock=null;document.querySelector("main").classList.remove("reading-exam-active");document.body.classList.remove("reading-exam-active");exam.classList.add("hidden");$("readingExamTopbar").style.display="none";$("readingExamFooter").style.display="none";startBtn.classList.remove("active");startBtn.textContent="Start timed practice · 60:00";$("showKey").classList.remove("hidden");});
 })();
