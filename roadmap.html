@@ -53,8 +53,6 @@ main{max-width:950px;margin:auto;padding:40px 22px}
 .option.selected{background:var(--primary);color:white}
 .progress{height:9px;background:#eee;border-radius:10px;overflow:hidden;margin:15px 0}
 .bar{height:100%;width:0;background:var(--primary);transition:width .2s}
-#result{display:none}
-#result:not([hidden]){display:block!important}
 .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .level-card{padding:18px;border-radius:14px;background:#f2efff}
 .level-card strong{color:var(--primary)}
@@ -141,6 +139,8 @@ body.accessible #result .plan-item input{outline:2px solid #ffeb3b}
 
 <style>
 [hidden]{display:none!important}
+/* Result panel visibility is controlled only by the hidden attribute. */
+#result:not([hidden]){display:block!important;}
 .test-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
 .test-card{min-height:118px;text-align:left;background:#123f3b;color:#f5fbf7;border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;border:2px solid transparent;transition:transform .15s,border-color .15s,background .15s}
 .test-card strong{font-size:20px;font-weight:800}
