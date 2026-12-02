@@ -166,7 +166,7 @@ function finish(auto=false){
  const scoreLine=document.createElement("p");scoreLine.innerHTML="<strong>"+score+" / "+marked+"</strong> correct · Estimated Academic band: "+estimate.toFixed(1);
  const note=document.createElement("p");note.className="exam-hint";note.textContent="Band conversion is approximate. It is not an official IELTS result.";
  const list=document.createElement("div");list.className="exam-review";
- review.forEach(item=>{const row=document.createElement("div");row.className=item.status==="ok"?"ok":item.status==="bad"?"bad":"";row.textContent="Q"+item.n+": "+(item.actual||"No answer")+" · "+(item.expected===null?"Not scored (key unavailable)":item.ok?"Correct":"Key: "+item.expected.replace(/|/g," / "));list.append(row);});
+ review.forEach(item=>{const row=document.createElement("div");row.className=item.status==="ok"?"ok":item.status==="bad"?"bad":"";row.textContent="Q"+item.n+": "+(item.actual||"No answer")+" · "+(item.expected===null?"Not scored (key unavailable)":item.ok?"Correct":"Key: "+item.expected.replace(/\|/g," / "));list.append(row);});
  result.append(heading,scoreLine,note,list);heading.tabIndex=-1;heading.focus();
  $("readingSubmit").disabled=true;$("readingSubmit").textContent="Submitted";
  $("showKey").classList.remove("hidden");$("showKey").disabled=false;
@@ -179,7 +179,8 @@ function begin(){
  startBtn.classList.add("active");startBtn.textContent="Restart timed practice";
  clock=setInterval(()=>{if(submitted)return;remaining--;timer();if(remaining<=0)finish(true);},1000);
 }
-function startOrRestart(){if(!submitted&&clock){if(confirm("Restart this test? Your current answers will be cleared."))begin();}else begin();}\nstartBtn.addEventListener("click",startOrRestart);$("examStartNow").addEventListener("click",startOrRestart);
+function startOrRestart(){if(!submitted&&clock){if(confirm("Restart this test? Your current answers will be cleared."))begin();}else begin();}
+startBtn.addEventListener("click",startOrRestart);$("examStartNow").addEventListener("click",startOrRestart);
 $("readingFooterFinish").addEventListener("click",()=>$("readingSubmit").click());
 $("readingSubmit").addEventListener("click",()=>{const blank=40-Object.values(answers).filter(v=>String(v).trim()).length;if(confirm("Submit your Reading test now? "+blank+" questions are blank."))finish(false);});
 $("readingExit").addEventListener("click",()=>{if(!submitted&&!confirm("Exit timed practice? Your answers will be lost."))return;clearInterval(clock);clock=null;document.querySelector("main").classList.remove("reading-exam-active");document.body.classList.remove("reading-exam-active");exam.classList.add("hidden");$("readingExamTopbar").style.display="none";$("readingExamFooter").style.display="none";startBtn.classList.remove("active");startBtn.textContent="Start timed practice · 60:00";$("showKey").classList.remove("hidden");});
