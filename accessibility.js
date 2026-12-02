@@ -118,13 +118,12 @@
   }
   function selectedVoice(lang, text) {
     const voices = getVoices(), key = voiceKey();
-    if (key !== "auto-vi" && /^\d+$/.test(key)) return voices[Number(key)] || null;
     const target = normalizeLang(lang, text).toLowerCase();
     const matches = voices.filter(v => String(v.lang || "").toLowerCase().replace(/_/g, "-").startsWith(target.slice(0, 2)));
     if (!matches.length) return null;
     // A manually selected voice is used only for matching-language content.
     // This prevents a saved Vietnamese voice from speaking English passages.
-    if (key !== "auto-vi" && /^\\d+$/.test(key)) {
+    if (key !== "auto-vi" && /^\d+$/.test(key)) {
       const chosen = voices[Number(key)];
       if (chosen && String(chosen.lang || "").toLowerCase().replace(/_/g, "-").startsWith(target.slice(0, 2))) return chosen;
     }
@@ -156,7 +155,7 @@
   function passageText(el) {
     const clone = el.cloneNode(true);
     clone.querySelectorAll(".oops-passage-tools,button,script,style").forEach(x => x.remove());
-    return String(clone.innerText || clone.textContent || "").replace(/\\s+/g, " ").trim();
+    return String(clone.innerText || clone.textContent || "").replace(/\s+/g, " ").trim();
   }
   function installPassageTools(root) {
     (root || document).querySelectorAll(".passage,.reading-passage,.source,[data-reading-passage]").forEach((el, index) => {
