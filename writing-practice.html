@@ -19,6 +19,7 @@ body{background:var(--oops-bg);color:var(--oops-text)}
 @media(max-width:850px){.top{height:auto;min-height:70px;flex-wrap:wrap;padding:12px}.topinfo{order:3;flex-basis:100%}.shell{grid-template-columns:1fr!important}.pane{min-height:320px}}
 
 /* IELTS Writing assessment and responsive controls */
+.focus-mode .pane:first-child{display:none}.focus-mode .shell{grid-template-columns:minmax(0,1fr)!important}.hide-left .pane:first-child{display:none}.hide-left .pane:last-child{grid-column:1/-1}
 .timer-control{border:1px solid var(--oops-line);border-radius:11px;background:#e9f4e9;color:var(--oops-ink);padding:10px 13px;font-weight:850;cursor:pointer}
 .image-upload{margin:14px 0 4px;padding:14px;border:1px dashed #8bb7a8;border-radius:14px;background:#f5faf7;color:#214b43}
 .image-upload label{display:block;font-weight:850;margin-bottom:8px}
