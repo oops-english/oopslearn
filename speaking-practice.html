@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Speaking Practice | Oops!</title>
+<link rel="stylesheet" href="exam-prep.css?v=20261202">
+<link rel="stylesheet" href="theme-fix.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1d1b;color:#f4f8f5;font-family:"Be Vietnam Pro",Arial,sans-serif;line-height:1.65}
+button,textarea{font:inherit}
+h1,h2,h3{font-family:"Lexend","Be Vietnam Pro",Arial,sans-serif}
+.hidden{display:none!important}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px max(4%,calc((100% - 1120px)/2));background:#0d1d1b;border-bottom:1px solid #29413c}
+.logo{font-size:26px;font-weight:900;color:#fff;text-decoration:none;letter-spacing:-1.2px}.logo span{color:#43c7b6}
+.back{text-decoration:none;border:1px solid #47786d;color:#d9f4eb;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800;white-space:nowrap}
+.topinfo{flex:1;min-width:160px}.topinfo small{display:block;color:#65d9c5;font-size:11px;font-weight:900;letter-spacing:1px}.topinfo strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.submit-ai{border:0;border-radius:12px;background:#40534d;color:#d8e4df;padding:12px 18px;font-weight:900;cursor:pointer}
+.submit-ai.ready{background:#f4bd39;color:#173e39}.submit-ai:disabled{opacity:.6;cursor:wait}
+main{width:min(1120px,92%);margin:24px auto 70px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.step{border:1px solid #47786d;background:#12352f;color:#cfe3dc;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800;cursor:pointer}
+.step.current{background:#43c7b6;color:#073d3b;border-color:#43c7b6}
+.step.done::after{content:" ✓"}
+.stage{background:#e9f4e9;color:#103f3d;border:1px solid #cde2d7;border-radius:22px;padding:clamp(20px,4vw,34px)}
+.label{display:inline-block;border-radius:999px;background:#d3eee5;color:#07534a;padding:5px 11px;font-size:12px;font-weight:850}
+.q-text{font-size:clamp(20px,2.6vw,26px);font-weight:800;margin:14px 0 6px;line-height:1.4}
+.cue{margin:4px 0 0;padding-left:22px;color:#284f47}
+.cue-head{margin:12px 0 0;font-weight:800;color:#405d53}
+.listen{margin-top:10px;border:1px solid #b8d6ca;background:#fff;color:#155f55;border-radius:10px;padding:8px 13px;font-weight:800;cursor:pointer}
+.prep{margin-top:18px;padding:16px;border-radius:16px;background:#fffaf0;border:1px solid #f0d9a0}
+.prep-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.prep-time{font-size:28px;font-weight:900;color:#8a5a00;min-width:90px}
+.prep textarea{width:100%;min-height:110px;margin-top:12px;border:1px solid #e7d3a3;border-radius:12px;padding:12px;background:#fff;color:#203c37;resize:vertical}
+.recorder{margin-top:22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.mic{width:86px;height:86px;border-radius:50%;border:0;background:#0f7a6c;color:#fff;font-size:34px!important;line-height:1!important;padding:0!important;cursor:pointer;box-shadow:0 6px 0 #075247;flex:none}
+.mic.recording{background:#c0392b;box-shadow:0 6px 0 #7e2219;animation:pulse 1.2s infinite}
+.mic:disabled{background:#8aa79f;box-shadow:none;cursor:not-allowed}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.rec-info{flex:1;min-width:220px}
+.rec-time{font-size:26px;font-weight:900}.rec-hint{color:#405d53;font-size:14px}
+.meter{height:8px;border-radius:99px;background:#cfe2d9;overflow:hidden;margin-top:8px}.meter span{display:block;height:100%;width:0;background:#43c7b6;transition:width .08s}
+.playback{margin-top:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.playback audio{max-width:100%}
+.sbtn{border:1px solid #b8d6ca;background:#fff;color:#155f55;border-radius:11px;padding:10px 15px;font-weight:850;cursor:pointer}
+.sbtn.go-btn{background:#f4bd39;border-color:#f4bd39;color:#173e39}
+.sbtn:disabled{opacity:.55;cursor:not-allowed}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.status{margin:18px 0 0;padding:14px 18px;border-radius:14px;background:#12352f;border:1px solid #47786d;color:#d6ece5}
+.status.error{background:#3a1f1a;border-color:#a2523d;color:#ffd9cc}
+.result{margin-top:22px;background:#f7fbf7;color:#173e39;border:1px solid #cde2d7;border-radius:22px;padding:clamp(18px,3vw,30px)}
+.result h2,.result h3{color:#103f3d}
+.result-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.score{padding:14px;border-radius:13px;background:#edf6f1;border:1px solid #d6e8df}.score strong{display:block;font-size:26px}.score span{font-size:12px;font-weight:800;line-height:1.4;display:block}
+.block{padding:14px 0;border-top:1px solid #dce8e1}.block h3{margin:0 0 8px}
+.fix{padding:12px;margin:9px 0;border-left:4px solid #e0ad35;border-radius:8px;background:#fffaf0;overflow-wrap:anywhere}
+.fix del{color:#a54840}.fix ins{color:#08765f;text-decoration:none;font-weight:800}
+.answer{padding:14px;margin:10px 0;border-radius:12px;background:#edf6f1;border:1px solid #d6e8df}
+.answer .q{font-weight:800}.transcript{font-style:italic;color:#38564e;white-space:pre-wrap}
+.improved{white-space:pre-wrap;background:#fff;padding:12px;border-radius:10px;line-height:1.75;border:1px solid #dce8e1}
+.mini{border:1px solid #cbded4;background:#fff;color:#214b43;border-radius:8px;padding:4px 9px;font-size:13px;font-weight:800;cursor:pointer;margin-left:6px}
+.hint{color:#55736b;font-size:14px}
+.result-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:700px){.result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{padding:10px 4%}}
+</style>
+</head>
+<body class="exam-prep">
+<header class="top">
+  <a class="logo" href="index.html">Oops<span>!</span></a>
+  <a class="back" id="backLink" href="ielts-speaking.html">← Chủ đề</a>
+  <div class="topinfo"><small id="modeLabel">SPEAKING · PRACTICE</small><strong id="title">IELTS Speaking Practice</strong></div>
+  <button class="submit-ai" id="submitBtn" type="button">➤ Nộp bài & chấm AI</button>
+</header>
+<main>
+  <nav class="steps" id="steps" aria-label="Danh sách câu hỏi"></nav>
+  <section class="stage" id="stage" aria-live="polite">
+    <span class="label" id="partLabel">PART 1</span>
+    <p class="q-text" id="question"></p>
+    <div id="cueBox" class="hidden"><p class="cue-head">You should say:</p><ul class="cue" id="cueList"></ul></div>
+    <button class="listen" id="listenBtn" type="button">🔊 Nghe câu hỏi</button>
+
+    <div class="prep hidden" id="prepBox">
+      <div class="prep-row">
+        <strong>⏳ Thời gian chuẩn bị</strong>
+        <span class="prep-time" id="prepTime">01:00</span>
+        <button class="sbtn go-btn" id="prepBtn" type="button">Bắt đầu chuẩn bị</button>
+        <button class="sbtn" id="skipPrepBtn" type="button">Bỏ qua, nói luôn</button>
+      </div>
+      <textarea id="notes" placeholder="Ghi chú nhanh ý chính (chỉ để bạn xem, không gửi đi chấm)…" aria-label="Ghi chú chuẩn bị"></textarea>
+    </div>
+
+    <div class="recorder">
+      <button class="mic" id="micBtn" type="button" aria-label="Bắt đầu ghi âm">🎙️</button>
+      <div class="rec-info">
+        <div class="rec-time" id="recTime" aria-live="off">00:00 / 01:00</div>
+        <div class="rec-hint" id="recHint">Nhấn micro để bắt đầu trả lời. Nhấn lần nữa để dừng.</div>
+        <div class="meter" aria-hidden="true"><span id="meter"></span></div>
+      </div>
+    </div>
+
+    <div class="playback hidden" id="playback">
+      <audio id="player" controls preload="metadata"></audio>
+      <button class="sbtn" id="redoBtn" type="button">↺ Ghi lại</button>
+    </div>
+
+    <div class="nav">
+      <button class="sbtn" id="prevBtn" type="button">← Câu trước</button>
+      <button class="sbtn go-btn" id="nextBtn" type="button">Câu tiếp theo →</button>
+    </div>
+  </section>
+  <div class="status hidden" id="status" role="status" aria-live="polite"></div>
+  <section class="result hidden" id="result"></section>
+</main>
+<script src="speaking-data.js?v=20261202"></script>
+<script>
+(() => {
+"use strict";
+const DATA = window.OOPS_SPEAKING;
+const API_URL = String(window.OOPS_AI_API_URL || window.OOPS_WRITING_API_URL || "https://oops-writing-ai.linhtranpham1703.workers.dev").replace(/\/+$/, "");
+const API_TIMEOUT_MS = 180000;
+const RESULT_KEY = "oopsSpeakingResults";
+const $ = id => document.getElementById(id);
+const q = new URLSearchParams(location.search);
+const mode = ["part1", "part2", "part3", "mock"].includes(q.get("mode")) ? q.get("mode") : "part1";
+const PART_NAMES = { part1: "PART 1 · INTERVIEW", part2: "PART 2 · LONG TURN", part3: "PART 3 · DISCUSSION" };
+
+// ---------- Build the list of questions (steps) ----------
+function stepsFor(part, list) {
+  const lim = DATA.limits[part];
+  return list.map(text => ({ part, question: text, maxSeconds: lim.maxSeconds, prepSeconds: lim.prepSeconds }));
+}
+let steps = [], title = "IELTS Speaking Practice", label = "";
+const p1 = mode === "part1" ? DATA.findPart1(q.get("id")) : mode === "mock" ? (DATA.findPart1(q.get("p1")) || DATA.part1[0]) : null;
+const p2 = mode !== "part1" ? DATA.findPart2(q.get("id")) : null;
+if (mode === "part1" && p1) { steps = stepsFor("part1", p1.questions); title = p1.topic; label = "Part 1"; }
+if (mode === "part2" && p2) { steps = [{ ...stepsFor("part2", [p2.cue])[0], card: p2 }]; title = p2.topic; label = "Part 2"; }
+if (mode === "part3" && p2) { steps = stepsFor("part3", p2.part3); title = p2.part3Theme; label = "Part 3"; }
+if (mode === "mock" && p1 && p2) {
+  steps = [...stepsFor("part1", p1.questions), { ...stepsFor("part2", [p2.cue])[0], card: p2 }, ...stepsFor("part3", p2.part3)];
+  title = p2.topic; label = "Mock test";
+}
+const exam = mode === "mock"; // mock test: no re-recording, Part 2 starts speaking when prep ends
+$("backLink").href = "ielts-speaking.html#" + mode;
+$("title").textContent = title;
+$("modeLabel").textContent = "SPEAKING · " + (exam ? "MOCK TEST" : "PRACTICE · " + label.toUpperCase());
+document.title = title + " · IELTS Speaking | Oops!";
+
+// ---------- State ----------
+const answers = steps.map(() => null); // {blob, url, mimeType, seconds}
+let current = 0, stream = null, recorder = null, chunks = [], recStart = 0, recTimer = null;
+let audioCtx = null, analyser = null, meterFrame = null;
+let prepTimer = null, prepLeft = 0, submitting = false, submitted = false;
+
+function fmt(sec) { sec = Math.max(0, Math.round(sec)); return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0"); }
+function safe(v) { return String(v === undefined || v === null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function showStatus(msg, error = false) { const el = $("status"); el.textContent = msg; el.classList.remove("hidden", "error"); if (error) el.classList.add("error"); }
+function isRecording() { return recorder && recorder.state === "recording"; }
+
+// ---------- Text-to-speech for questions and model answers ----------
+function speak(text) {
+  if (!("speechSynthesis" in window)) { showStatus("Trình duyệt không hỗ trợ đọc văn bản.", true); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  const voices = speechSynthesis.getVoices();
+  u.voice = voices.find(v => /en-GB/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang)) || null;
+  u.lang = u.voice ? u.voice.lang : "en-GB";
+  u.rate = 0.95;
+  speechSynthesis.speak(u);
+}
+
+// ---------- Rendering ----------
+function renderSteps() {
+  $("steps").innerHTML = steps.map((s, i) => {
+    const n = s.part === "part2" ? "Part 2" : (s.part === "part1" ? "P1" : "P3") + "·" + (steps.slice(0, i + 1).filter(x => x.part === s.part).length);
+    return '<button type="button" class="step' + (i === current ? " current" : "") + (answers[i] ? " done" : "") + '" data-i="' + i + '">' + safe(n) + '</button>';
+  }).join("");
+  $("steps").querySelectorAll(".step").forEach(b => b.addEventListener("click", () => go(Number(b.dataset.i))));
+  const done = answers.filter(Boolean).length;
+  $("submitBtn").classList.toggle("ready", done > 0 && !submitted);
+}
+
+function renderStage() {
+  const s = steps[current];
+  $("partLabel").textContent = PART_NAMES[s.part] + " · " + (current + 1) + "/" + steps.length;
+  $("question").textContent = s.part === "part2" ? s.card.cue : s.question;
+  $("cueBox").classList.toggle("hidden", s.part !== "part2");
+  if (s.part === "part2") $("cueList").innerHTML = s.card.bullets.map(b => "<li>" + safe(b) + "</li>").join("");
+  const a = answers[current];
+  $("prepBox").classList.toggle("hidden", !(s.prepSeconds && !a));
+  resetPrep();
+  $("playback").classList.toggle("hidden", !a);
+  if (a) { $("player").src = a.url; }
+  else { $("player").removeAttribute("src"); $("player").load(); }
+  $("redoBtn").disabled = exam || submitted;
+  $("micBtn").disabled = Boolean(a) || submitted;
+  $("recTime").textContent = (a ? fmt(a.seconds) : "00:00") + " / " + fmt(s.maxSeconds);
+  $("recHint").textContent = a ? (exam ? "Đã ghi âm câu này. Trong bài thi thử không thể ghi lại." : "Đã ghi âm. Nghe lại hoặc nhấn “Ghi lại” nếu muốn trả lời lại.")
+    : s.part === "part2" ? "Nói 1–2 phút. Ghi âm tự dừng sau 2 phút." : "Nhấn micro để bắt đầu trả lời. Ghi âm tự dừng sau " + s.maxSeconds + " giây.";
+  $("prevBtn").disabled = current === 0;
+  $("nextBtn").textContent = current === steps.length - 1 ? "Xong ✓" : "Câu tiếp theo →";
+  renderSteps();
+}
+
+function go(i) {
+  if (isRecording()) { showStatus("Hãy dừng ghi âm trước khi chuyển câu.", true); return; }
+  if (i < 0 || i >= steps.length) return;
+  if (exam && i > current && !answers[current]) { showStatus("Trong bài thi thử, hãy trả lời câu hiện tại trước khi chuyển tiếp.", true); return; }
+  current = i;
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  renderStage();
+}
+
+// ---------- Part 2 preparation timer ----------
+function resetPrep() {
+  if (prepTimer) clearInterval(prepTimer);
+  prepTimer = null;
+  prepLeft = steps[current].prepSeconds || 0;
+  $("prepTime").textContent = fmt(prepLeft);
+  $("prepBtn").disabled = false;
+  $("prepBtn").textContent = "Bắt đầu chuẩn bị";
+}
+function startPrep() {
+  if (prepTimer) return;
+  $("prepBtn").disabled = true;
+  $("prepBtn").textContent = "Đang chuẩn bị…";
+  $("notes").focus();
+  prepTimer = setInterval(() => {
+    prepLeft--;
+    $("prepTime").textContent = fmt(prepLeft);
+    if (prepLeft <= 0) {
+      clearInterval(prepTimer); prepTimer = null;
+      showStatus("Hết thời gian chuẩn bị. Hãy bắt đầu nói.");
+      startRecording();
+    }
+  }, 1000);
+}
+
+// ---------- Recording ----------
+function pickMimeType() {
+  if (!window.MediaRecorder) return null;
+  const types = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/mp4", "audio/webm"];
+  return types.find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || "";
+}
+
+async function ensureStream() {
+  if (stream && stream.getAudioTracks().some(t => t.readyState === "live")) return stream;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("Trình duyệt không hỗ trợ ghi âm. Hãy dùng Chrome, Edge, Firefox hoặc Safari bản mới qua HTTPS.");
+  stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  return stream;
+}
+
+function startMeter() {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const src = audioCtx.createMediaStreamSource(stream);
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 512;
+    src.connect(analyser);
+    const buf = new Uint8Array(analyser.fftSize);
+    const loop = () => {
+      analyser.getByteTimeDomainData(buf);
+      let peak = 0;
+      for (let i = 0; i < buf.length; i++) peak = Math.max(peak, Math.abs(buf[i] - 128));
+      $("meter").style.width = Math.min(100, peak / 128 * 160) + "%";
+      meterFrame = requestAnimationFrame(loop);
+    };
+    loop();
+  } catch (e) { /* meter is optional */ }
+}
+function stopMeter() { if (meterFrame) cancelAnimationFrame(meterFrame); meterFrame = null; $("meter").style.width = "0"; }
+
+async function startRecording() {
+  if (isRecording() || answers[current] || submitted) return;
+  const mimeType = pickMimeType();
+  if (mimeType === null) { showStatus("Trình duyệt không hỗ trợ ghi âm (MediaRecorder).", true); return; }
+  try { await ensureStream(); }
+  catch (e) {
+    showStatus(e && e.name === "NotAllowedError" ? "Bạn chưa cho phép dùng micro. Hãy bật quyền micro cho trang này trong cài đặt trình duyệt rồi thử lại." : (e.message || "Không mở được micro."), true);
+    return;
+  }
+  if (prepTimer) { clearInterval(prepTimer); prepTimer = null; }
+  $("prepBox").classList.add("hidden");
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  const stepIndex = current, step = steps[stepIndex];
+  chunks = [];
+  const opts = { audioBitsPerSecond: 32000 };
+  if (mimeType) opts.mimeType = mimeType;
+  recorder = new MediaRecorder(stream, opts);
+  recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  recorder.onstop = () => {
+    clearInterval(recTimer); recTimer = null; stopMeter();
+    $("micBtn").classList.remove("recording");
+    $("micBtn").setAttribute("aria-label", "Bắt đầu ghi âm");
+    const seconds = (Date.now() - recStart) / 1000;
+    const type = (recorder.mimeType || mimeType || "audio/webm");
+    const blob = new Blob(chunks, { type });
+    if (seconds < 1.5 || !blob.size) {
+      showStatus("Bản ghi quá ngắn nên chưa được lưu. Hãy thử lại.", true);
+      renderStage();
+      return;
+    }
+    answers[stepIndex] = { blob, url: URL.createObjectURL(blob), mimeType: type, seconds };
+    if (step.part === "part2" && seconds < 60) showStatus("Bài nói Part 2 dưới 1 phút. Giám khảo thường mong đợi 1–2 phút.");
+    else showStatus("Đã lưu câu trả lời " + (stepIndex + 1) + "/" + steps.length + ".");
+    if (stepIndex === current) renderStage(); else renderSteps();
+  };
+  recorder.start(1000);
+  recStart = Date.now();
+  $("micBtn").classList.add("recording");
+  $("micBtn").setAttribute("aria-label", "Dừng ghi âm");
+  $("recHint").textContent = "Đang ghi âm… Nhấn micro để dừng.";
+  startMeter();
+  recTimer = setInterval(() => {
+    const el = (Date.now() - recStart) / 1000;
+    $("recTime").textContent = fmt(el) + " / " + fmt(step.maxSeconds);
+    if (el >= step.maxSeconds) { stopRecording(); showStatus("Đã hết thời gian cho câu này, ghi âm đã tự dừng."); }
+  }, 250);
+}
+function stopRecording() { if (isRecording()) recorder.stop(); }
+
+// ---------- Submit ----------
+function blobToBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(",")[1] || "");
+    r.onerror = () => reject(new Error("Không đọc được bản ghi âm."));
+    r.readAsDataURL(blob);
+  });
+}
+
+async function submit() {
+  if (submitting || submitted) return;
+  if (isRecording()) { showStatus("Hãy dừng ghi âm trước khi nộp bài.", true); return; }
+  const done = answers.map((a, i) => a ? i : -1).filter(i => i >= 0);
+  if (!done.length) { showStatus("Bạn chưa ghi âm câu trả lời nào.", true); return; }
+  if (done.length < steps.length && !confirm("Còn " + (steps.length - done.length) + " câu chưa trả lời. Vẫn nộp bài và chỉ chấm các câu đã ghi âm?")) return;
+  if (!API_URL.startsWith("https://")) { showStatus("Địa chỉ Cloudflare Worker chưa được cấu hình đúng.", true); return; }
+
+  submitting = true;
+  $("submitBtn").disabled = true;
+  $("submitBtn").textContent = "AI đang chấm…";
+  $("result").classList.add("hidden");
+  showStatus("Đang gửi " + done.length + " bản ghi âm đến Oops! AI. AI cần nghe toàn bộ bài nói nên có thể mất 20–120 giây.");
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), API_TIMEOUT_MS);
+  try {
+    const items = [];
+    for (const i of done) {
+      const a = answers[i], s = steps[i];
+      items.push({
+        part: s.part,
+        question: s.part === "part2" ? DATA.cueText(s.card) : s.question,
+        seconds: Math.round(a.seconds),
+        audio: { mimeType: a.mimeType, data: await blobToBase64(a.blob) }
+      });
+    }
+    const response = await fetch(API_URL, {
+      method: "POST", mode: "cors", cache: "no-store",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ mode: "speaking", session: exam ? "mock" : "practice", items }),
+      signal: controller.signal
+    });
+    const raw = await response.text();
+    let body = {};
+    try { body = raw ? JSON.parse(raw) : {}; } catch (e) { throw new Error(raw.trim().slice(0, 240) || "Máy chủ trả về dữ liệu không phải JSON."); }
+    if (!response.ok) {
+      const msg = body.error || body.message || ("Máy chủ trả về HTTP " + response.status + ".");
+      if (response.status === 403) throw new Error("Cloudflare từ chối Origin website. Chi tiết: " + msg);
+      throw new Error(msg);
+    }
+    const result = body.result;
+    if (!result || !Array.isArray(result.criteria) || result.criteria.length !== 4 || typeof result.overall !== "number") {
+      throw new Error("AI đã phản hồi nhưng kết quả chưa đủ 4 tiêu chí. Hãy thử nộp lại.");
+    }
+    submitted = true;
+    renderResult(result, done);
+    saveResult(result, done);
+    showStatus("Đã chấm xong! Kết quả nằm ngay bên dưới.");
+    renderStage();
+  } catch (e) {
+    if (e && e.name === "AbortError") showStatus("Yêu cầu chấm bài đã quá 180 giây. Hãy thử lại, hoặc chấm từng phần thay vì cả bài thi thử.", true);
+    else showStatus((e && e.message) || "Không thể kết nối dịch vụ chấm bài. Hãy kiểm tra mạng và thử lại.", true);
+  } finally {
+    clearTimeout(timeoutId);
+    submitting = false;
+    $("submitBtn").disabled = submitted;
+    $("submitBtn").textContent = submitted ? "✓ Đã chấm" : "➤ Nộp bài & chấm AI";
+    renderSteps();
+  }
+}
+
+function list(items, ordered) {
+  if (!Array.isArray(items) || !items.length) return "<p class='hint'>Chưa có nhận xét.</p>";
+  const tag = ordered ? "ol" : "ul";
+  return "<" + tag + ">" + items.map(x => "<li>" + safe(x) + "</li>").join("") + "</" + tag + ">";
+}
+
+function renderResult(data, done) {
+  const criteria = data.criteria;
+  const ans = Array.isArray(data.answers) ? data.answers : [];
+  const scores = criteria.map(c => '<div class="score"><strong>' + safe(c.band) + '</strong><span>' + safe(c.name) + '</span></div>').join("");
+  const feedback = criteria.map(c => '<div class="fix"><b>' + safe(c.name) + ' · Band ' + safe(c.band) + '</b><p>' + safe(c.feedback) + '</p>' + list(c.evidence) + '</div>').join("");
+  const answerHtml = ans.map((a, k) => {
+    const local = answers[done[k]];
+    return '<div class="answer"><p class="q">' + safe((a.part || "") + " · " + (a.question || "").split("\n")[0]) + '</p>' +
+      (local ? '<audio controls preload="none" src="' + safe(local.url) + '"></audio>' : "") +
+      '<p><b>Bạn đã nói:</b></p><p class="transcript">' + (a.transcript ? safe(a.transcript) : "<span class='hint'>(AI không nghe rõ nội dung)</span>") + '</p>' +
+      '<p><b>Nhận xét:</b> ' + safe(a.feedback) + '</p>' +
+      (a.improved_answer ? '<p><b>Câu trả lời tham khảo</b><button class="mini" type="button" data-say="' + k + '">🔊 Nghe</button></p><div class="improved">' + safe(a.improved_answer) + '</div>' : "") +
+      '</div>';
+  }).join("");
+  const fixes = Array.isArray(data.corrections) && data.corrections.length
+    ? data.corrections.map(c => '<div class="fix"><del>' + safe(c.original) + '</del><br><ins>' + safe(c.corrected) + '</ins><p>' + safe(c.reason) + ' · ' + safe(c.category) + '</p></div>').join("")
+    : "<p class='hint'>AI chưa chỉ ra lỗi câu cụ thể.</p>";
+  const pron = Array.isArray(data.pronunciation_notes) && data.pronunciation_notes.length
+    ? data.pronunciation_notes.map((p, k) => '<div class="fix"><b>' + safe(p.word) + '</b><button class="mini" type="button" data-word="' + k + '">🔊</button><p>' + safe(p.issue) + '</p><p>💡 ' + safe(p.tip) + '</p></div>').join("")
+    : "<p class='hint'>Không có ghi chú phát âm cụ thể.</p>";
+
+  $("result").innerHTML =
+    '<p class="label">KẾT QUẢ SPEAKING · ƯỚC TÍNH</p><h2 style="font-size:26px;margin:8px 0">Band tổng: ' + safe(Number(data.overall).toFixed(1)) + '</h2>' +
+    (data.audio_quality ? '<p class="hint">🎧 ' + safe(data.audio_quality) + '</p>' : "") +
+    '<div class="result-grid">' + scores + '</div>' +
+    '<div class="block"><h3>Nhận xét theo 4 tiêu chí</h3>' + feedback + '</div>' +
+    '<div class="block"><h3>Từng câu trả lời</h3>' + answerHtml + '</div>' +
+    '<div class="block"><h3>Điểm mạnh</h3>' + list(data.strengths) + '</div>' +
+    '<div class="block"><h3>Ưu tiên cải thiện</h3>' + list(data.priorities, true) + '</div>' +
+    '<div class="block"><h3>Chữa lỗi ngữ pháp & từ vựng</h3>' + fixes + '</div>' +
+    '<div class="block"><h3>Phát âm cần luyện</h3>' + pron + '</div>' +
+    '<p class="hint">' + safe(data.disclaimer || "Điểm do AI ước tính, không phải kết quả chấm thi IELTS chính thức.") + '</p>' +
+    '<div class="result-actions"><button class="sbtn" id="copyBtn" type="button">Sao chép nhận xét</button><button class="sbtn" id="downloadBtn" type="button">Tải kết quả (.txt)</button><a class="sbtn go-btn" href="ielts-speaking.html#' + mode + '" style="text-decoration:none">Luyện chủ đề khác</a></div>';
+  $("result").classList.remove("hidden");
+  $("result").querySelectorAll("[data-say]").forEach(b => b.addEventListener("click", () => speak(ans[Number(b.dataset.say)].improved_answer)));
+  $("result").querySelectorAll("[data-word]").forEach(b => b.addEventListener("click", () => speak(data.pronunciation_notes[Number(b.dataset.word)].word)));
+
+  const plain = "IELTS Speaking · " + title + " (" + label + ")\nBand tổng: " + data.overall + "\n\n" +
+    criteria.map(c => c.name + ": " + c.band + "\n" + c.feedback).join("\n\n") + "\n\n" +
+    ans.map((a, k) => (k + 1) + ". " + a.question + "\nBạn đã nói: " + a.transcript + "\nNhận xét: " + a.feedback + "\nTham khảo: " + a.improved_answer).join("\n\n") +
+    "\n\nĐiểm mạnh:\n- " + (data.strengths || []).join("\n- ") + "\n\nƯu tiên cải thiện:\n- " + (data.priorities || []).join("\n- ") +
+    "\n\n" + (data.disclaimer || "Band ước tính, không phải điểm IELTS chính thức.");
+  $("copyBtn").onclick = async () => { try { await navigator.clipboard.writeText(plain); showStatus("Đã sao chép nhận xét."); } catch (e) { showStatus("Trình duyệt không cho phép sao chép tự động.", true); } };
+  $("downloadBtn").onclick = () => { const url = URL.createObjectURL(new Blob([plain], { type: "text/plain;charset=utf-8" })); const a = document.createElement("a"); a.href = url; a.download = "Oops-Speaking-" + mode + "-" + (q.get("id") || "practice") + ".txt"; a.click(); URL.revokeObjectURL(url); };
+  $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function saveResult(data, done) {
+  try {
+    const rows = JSON.parse(localStorage.getItem(RESULT_KEY) || "[]");
+    rows.push({
+      mode, id: q.get("id") || "", title, label,
+      overall: data.overall,
+      criteria: data.criteria.map(c => ({ name: c.name, band: c.band })),
+      answered: done.length, total: steps.length,
+      seconds: Math.round(done.reduce((s, i) => s + answers[i].seconds, 0)),
+      date: new Date().toISOString()
+    });
+    localStorage.setItem(RESULT_KEY, JSON.stringify(rows.slice(-100)));
+    if (window.OopsTracker && typeof window.OopsTracker.recordActivity === "function") window.OopsTracker.recordActivity();
+  } catch (e) { /* storage full or disabled: result is still shown */ }
+}
+
+// ---------- Wiring ----------
+if (!steps.length) {
+  $("stage").innerHTML = '<p class="q-text">Không tìm thấy chủ đề này.</p><p><a class="sbtn go-btn" style="text-decoration:none" href="ielts-speaking.html">← Chọn chủ đề</a></p>';
+  $("submitBtn").classList.add("hidden");
+  return;
+}
+$("micBtn").addEventListener("click", () => isRecording() ? stopRecording() : startRecording());
+$("listenBtn").addEventListener("click", () => speak(steps[current].part === "part2" ? DATA.cueText(steps[current].card).replace(/\n- /g, ", ") : steps[current].question));
+$("prepBtn").addEventListener("click", startPrep);
+$("skipPrepBtn").addEventListener("click", () => { if (exam && !confirm("Bỏ qua 1 phút chuẩn bị và bắt đầu nói ngay?")) return; startRecording(); });
+$("redoBtn").addEventListener("click", () => {
+  if (exam || submitted) return;
+  const a = answers[current];
+  if (a) URL.revokeObjectURL(a.url);
+  answers[current] = null;
+  renderStage();
+});
+$("prevBtn").addEventListener("click", () => go(current - 1));
+$("nextBtn").addEventListener("click", () => {
+  if (current < steps.length - 1) go(current + 1);
+  else if (!submitted) showStatus(answers.every(Boolean) ? "Bạn đã trả lời tất cả câu hỏi. Nhấn “Nộp bài & chấm AI” để nhận kết quả." : "Vẫn còn câu chưa trả lời. Chọn câu trong danh sách phía trên để trả lời.");
+});
+$("submitBtn").addEventListener("click", submit);
+window.addEventListener("beforeunload", e => { if (!submitted && answers.some(Boolean)) { e.preventDefault(); e.returnValue = ""; } });
+if ("speechSynthesis" in window) speechSynthesis.getVoices();
+if (location.protocol === "file:") showStatus("Đang mở trang từ file cục bộ: một số trình duyệt chặn micro và chấm AI. Hãy mở qua https:// hoặc http://localhost.", true);
+renderStage();
+})();
+</script>
+<script src="tracker.js"></script>
+<script src="accessibility.js?v=20261202-hover"></script>
+</body>
+</html>

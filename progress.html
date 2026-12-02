@@ -217,6 +217,18 @@ button:focus,a:focus{outline:3px solid orange;outline-offset:3px}
       <div id="writingHistory" class="info">No Writing results saved yet.</div>
       <a class="text-link" href="writing.html">Continue Writing practice →</a>
     </div>
+
+    <div class="section" style="border-top:1px solid #e5e5e5;padding-top:18px">
+      <h3>IELTS Speaking practice</h3>
+      <div class="grid">
+        <div><h3>AI assessments completed</h3><div class="number" id="speakingCount">0</div></div>
+        <div><h3>Average estimated band</h3><div class="number" id="speakingAverage">--</div></div>
+        <div><h3>Latest estimated band</h3><div class="number" id="speakingLatest">--</div><p class="info" id="speakingLatestDate">No Speaking assessment yet.</p></div>
+      </div>
+      <h3>Speaking history</h3>
+      <div id="speakingHistory" class="info">No Speaking results saved yet.</div>
+      <a class="text-link" href="ielts-speaking.html">Continue Speaking practice →</a>
+    </div>
     <a class="text-link" href="ielts.html">Continue IELTS practice →</a>
   </section>
 
@@ -448,6 +460,27 @@ function renderWritingStats() {
 renderWritingStats();
 window.addEventListener("storage", function(event) {
   if (event.key === "oopsWritingResults") renderWritingStats();
+});
+
+function renderSpeakingStats() {
+  let results = [];
+  try { results = JSON.parse(localStorage.getItem("oopsSpeakingResults") || "[]"); } catch (e) {}
+  const count = document.getElementById("speakingCount");
+  if (!count || !Array.isArray(results)) return;
+  count.textContent = results.length;
+  const bands = results.map(item => Number(item.overall)).filter(Number.isFinite);
+  document.getElementById("speakingAverage").textContent = bands.length ? (bands.reduce((a,b)=>a+b,0)/bands.length).toFixed(1) : "--";
+  const latest = results.length ? results[results.length - 1] : null;
+  document.getElementById("speakingLatest").textContent = latest && Number.isFinite(Number(latest.overall)) ? Number(latest.overall).toFixed(1) : "--";
+  document.getElementById("speakingLatestDate").textContent = latest ? (latest.title || "Speaking") + " · " + (latest.date || "").slice(0,10) : "No Speaking assessment yet.";
+  document.getElementById("speakingHistory").innerHTML = results.slice().reverse().slice(0,8).map(item =>
+    "<div class='item'><span>" + escapeHTML((item.title || "IELTS Speaking") + " · " + (item.label || item.mode || "") + " · " + (item.date || "").slice(0,10) + " · " + Number(item.answered || 0) + "/" + Number(item.total || 0) + " answers") +
+    "</span><strong>Band " + (Number.isFinite(Number(item.overall)) ? Number(item.overall).toFixed(1) : "--") + "</strong></div>"
+  ).join("") || "No Speaking results saved yet.";
+}
+renderSpeakingStats();
+window.addEventListener("storage", function(event) {
+  if (event.key === "oopsSpeakingResults") renderSpeakingStats();
 });
 
 window.addEventListener("storage", function(event) {
