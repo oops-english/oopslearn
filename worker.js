@@ -1,7 +1,7 @@
 // Oops! IELTS Writing AI backend. Deploy as a Cloudflare Worker.
 // Configure GEMINI_API_KEY as a Worker Secret; never commit the key.
 const ALLOWED_ORIGIN = "https://oops-english.github.io";
-const MODEL = "gemini-2.5-flash";
+const MODEL = "gemini-3.8-flash";
 const MAX_ESSAY_CHARS = 14000;
 const MAX_PROMPT_CHARS = 5000;
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
@@ -37,7 +37,7 @@ export default {
       }
       const instructions = "You are an IELTS Academic Writing tutor. Evaluate using public IELTS Writing band descriptors. This is an estimate, never an official IELTS result. Task: " + task + ". For Task 1 assess Task Achievement; for Task 2 assess Task Response. Assess exactly four criteria separately: (1) Task Achievement / Task Response, (2) Coherence and Cohesion, (3) Lexical Resource, (4) Grammatical Range and Accuracy. Use bands from 0 to 9 in 0.5 increments. Overall is the average of the four criteria rounded to the nearest 0.5. Be evidence-based and do not invent chart data, quotations, or facts. If the answer is too short, irrelevant, or the image is unreadable, clearly explain the limitation. Every original excerpt in corrections must appear verbatim in the learner essay. Feedback and explanations must be in Vietnamese; corrected English and improved essay remain in English. Preserve the learner's main ideas and do not write unsupported facts. Return ONLY valid JSON with this schema: {\"overall\":number,\"criteria\":[{\"name\":\"Task Achievement / Task Response\",\"band\":number,\"feedback\":\"Vietnamese\",\"evidence\":[\"specific evidence\"]},{\"name\":\"Coherence and Cohesion\",\"band\":number,\"feedback\":\"Vietnamese\",\"evidence\":[\"specific evidence\"]},{\"name\":\"Lexical Resource\",\"band\":number,\"feedback\":\"Vietnamese\",\"evidence\":[\"specific evidence\"]},{\"name\":\"Grammatical Range and Accuracy\",\"band\":number,\"feedback\":\"Vietnamese\",\"evidence\":[\"specific evidence\"]}],\"strengths\":[\"Vietnamese\"],\"priorities\":[\"Vietnamese\"],\"corrections\":[{\"original\":\"exact excerpt\",\"corrected\":\"English correction\",\"reason\":\"Vietnamese explanation\",\"category\":\"Grammar or Vocabulary or Coherence or Task\"}],\"improved_version\":\"English revised essay\",\"task_coverage\":\"Vietnamese\",\"disclaimer\":\"Điểm do AI ước tính để tham khảo, không phải kết quả chấm thi IELTS chính thức.\"}.";
       const parts = [{ text: instructions + "\n\nTASK PROMPT:\n" + prompt + "\n\nLEARNER ESSAY:\n" + essay }];
-      if (image) parts.push({ inline_data: { mime_type: image.mimeType, data: image.data } });
+      if (image) parts.push({ inlineData: { mimeType: image.mimeType, data: image.data } });
       const upstream = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent", {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
@@ -47,9 +47,11 @@ export default {
         })
       });
       const raw = await upstream.json();
-      if (!upstream.ok) return json({ error: raw.error && raw.error.message ? raw.error.message : "Dịch vụ AI đang gặp lỗi." }, 502);
-      const output = raw.candidates && raw.candidates[0] && raw.candidates[0].content && raw.candidates[0].content.parts
-        ? raw.candidates[0].content.parts.map(part => part.text || "").join("") : "";
+      if (!upstream.ok) return json({ error: "Gemini HTTP " + upstream.status + ": " + (raw.error && raw.error.message ? raw.error.message : "Dịch vụ AI đang gặp lỗi.") }, 502);
+      const candidate = raw.candidates && raw.candidates[0];
+      const output = candidate && candidate.content && candidate.content.parts
+        ? candidate.content.parts.map(part => part.text || "").join("") : "";
+      if (!output) return json({ error: "Gemini không trả về nội dung chấm bài" + (candidate && candidate.finishReason ? " (finishReason: " + candidate.finishReason + ")" : "") + ". Hãy thử bài ngắn hơn hoặc kiểm tra giới hạn API." }, 502);
       let result;
       try { result = JSON.parse(output); } catch (error) { return json({ error: "AI trả về kết quả không đúng định dạng. Hãy thử lại." }, 502); }
       if (!Array.isArray(result.criteria) || result.criteria.length !== 4 || typeof result.overall !== "number") {
