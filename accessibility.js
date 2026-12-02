@@ -99,10 +99,10 @@
   }
   function normalizeLang(lang, text) {
     const value = String(lang || "").toLowerCase().replace(/_/g, "-");
-    if (value.startsWith("vi")) return "vi-VN";
+    const hasVietnameseMarks = /[ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủụứừửữựýỳỷỹỵ]/i.test(String(text || ""));
     if (value.startsWith("en")) return value.startsWith("en-gb") ? "en-GB" : "en-US";
-    if (/[ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/i.test(String(text || ""))) return "vi-VN";
-    return "en-US";
+    if (value.startsWith("vi")) return hasVietnameseMarks ? "vi-VN" : "en-US";
+    return hasVietnameseMarks ? "vi-VN" : "en-US";
   }
   function selectedVoice(lang, text) {
     const voices = getVoices(), key = voiceKey();
