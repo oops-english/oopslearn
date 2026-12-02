@@ -23,7 +23,7 @@ main.reading-exam-active>#readingExam{grid-column:2;grid-row:2;position:sticky;t
 #readingExam .exam-nav button{padding:8px 2px;min-height:38px;border:1px solid #d8dbea;background:#f4f4fb;border-radius:8px;color:#20243b}
 #readingExam .exam-nav button.answered{background:#d7f1e8;border-color:#48aa91}
 #readingExam .exam-nav button.current{outline:3px solid #6558d3}
-#readingExam .exam-answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#readingExam .exam-answers{display:none!important} #readingExam .exam-question-block{padding:12px 0 16px;border-bottom:1px solid #e2e2e2;margin:0 0 10px} #readingExam .exam-question-stem{font:15px/1.55 Arial,sans-serif;color:#111;margin-bottom:8px} #readingExam .exam-question-line{font:15px/1.55 Arial,sans-serif;color:#222;margin:12px 0} #readingExam .exam-question-continuation{font:14px/1.5 Arial,sans-serif;margin:5px 0 8px;color:#222} #readingExam .exam-inline-answers{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px} #readingExam .exam-inline-answer{display:flex;align-items:center;gap:6px;font:14px Arial,sans-serif;color:#111;max-width:100%} #readingExam .exam-inline-answer input,#readingExam .exam-inline-answer select{width:auto;min-width:125px;max-width:220px;height:36px;border:1px solid #777;border-radius:4px;padding:5px 8px;background:#fff;color:#111;font:14px Arial,sans-serif}
 #readingExam .exam-answer{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:750}
 #readingExam .exam-answer input{min-width:0;width:100%;height:36px;border:1px solid #d5d9e8;border-radius:8px;padding:6px 8px;font:14px Arial,sans-serif}
 #readingExam .exam-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
@@ -135,7 +135,7 @@ exam.innerHTML=`
 const paper=$("paper");
 paper.insertAdjacentElement("afterend",exam);
 const originalSource=paper.querySelector(".source");
-let examContentPrepared=false;
+let examContentPrepared=false,questionPane=null,questionLines=[];
 function prepareExamContent(){
  if(examContentPrepared||!originalSource)return;
  const lines=originalSource.textContent.split("\n"),passage=[],questions=[];
@@ -146,46 +146,65 @@ function prepareExamContent(){
   (inQuestions?questions:passage).push(line);
  });
  originalSource.textContent=passage.join("\n").trim();
- const questionPane=document.createElement("div");
+ questionLines=questions.join("\n").trim().split("\n");
+ questionPane=document.createElement("div");
  questionPane.className="exam-question-content";
- questionPane.textContent=questions.join("\n").trim();
  $("readingAnswers").before(questionPane);
  examContentPrepared=true;
 }
 let remaining=3600,clock=null,submitted=false,current=1,answers={};
+function makeAnswerControl(n){
+ const expected=key[n-1]===null||key[n-1]===undefined?"":String(key[n-1]).toLowerCase();
+ let input;
+ const setOptions=values=>{input=document.createElement("select");input.append(new Option("Choose…",""));values.forEach(v=>input.append(new Option(v,v)));};
+ if(["true","false","not given"].includes(expected))setOptions(["TRUE","FALSE","NOT GIVEN"]);
+ else if(/^(i|ii|iii|iv|v|vi|vii|viii|ix|x|xi)$/.test(expected))setOptions(["i","ii","iii","iv","v","vi","vii","viii","ix","x","xi"]);
+ else if(/^[a-j]$/.test(expected))setOptions(["A","B","C","D","E","F","G","H","I","J"]);
+ else if(["yes","no"].includes(expected))setOptions(["YES","NO","NOT GIVEN"]);
+ else{input=document.createElement("input");input.type="text";input.autocomplete="off";input.placeholder="Type your answer";}
+ input.id="reading-answer-"+n;input.value=answers[n]||"";input.setAttribute("aria-label","Answer for question "+n);
+ input.addEventListener("focus",()=>{current=n;const nav=$("readingNav");nav.querySelectorAll("button").forEach((x,i)=>x.classList.toggle("current",i===n-1));$("readingFooterNumbers").querySelectorAll("button").forEach((x,i)=>x.classList.toggle("current",i===n-1));});
+ const saveAnswer=()=>{answers[n]=input.value;const answered=!!String(input.value).trim();const fb=$("readingFooterNumbers").children[n-1];if(fb)fb.classList.toggle("answered",answered);const nb=$("readingNav").children[n-1];if(nb){nb.classList.toggle("answered",answered);nb.setAttribute("aria-label","Question "+n+(answered?" — answered":" — not answered"));}};
+ input.addEventListener("input",saveAnswer);input.addEventListener("change",saveAnswer);
+ return input;
+}
+function renderQuestionPane(){
+ if(!questionPane)return;
+ questionPane.innerHTML="";
+ let currentBlock=null;
+ const addText=(txt)=>{if(!txt.trim())return;const p=document.createElement("p");p.className="exam-question-line";p.textContent=txt;questionPane.append(p);};
+ questionLines.forEach(raw=>{
+  const line=raw.trim();
+  if(!line)return;
+  const paired=line.match(/^(\\d{1,2})\\s*[-–]\\s*(\\d{1,2})\\s+(.+)$/);
+  const numbered=line.match(/^(\\d{1,2})[.)]?\\s+(.+)$/);
+  if(paired){
+   const nums=[Number(paired[1]),Number(paired[2])],block=document.createElement("div");block.className="exam-question-block";
+   const stem=document.createElement("div");stem.className="exam-question-stem";stem.textContent=nums[0]+"–"+nums[1]+" "+paired[3];block.append(stem);
+   const slots=document.createElement("div");slots.className="exam-inline-answers";
+   nums.forEach(n=>{const slot=document.createElement("label");slot.className="exam-inline-answer";slot.append(document.createTextNode(n+". "),makeAnswerControl(n));slots.append(slot);});
+   block.append(slots);questionPane.append(block);currentBlock=block;return;
+  }
+  if(numbered && Number(numbered[1])>=1 && Number(numbered[1])<=40){
+   const n=Number(numbered[1]),block=document.createElement("div");block.className="exam-question-block";block.dataset.question=n;
+   const stem=document.createElement("div");stem.className="exam-question-stem";stem.textContent=n+" "+numbered[2];block.append(stem);
+   const slot=document.createElement("label");slot.className="exam-inline-answer";slot.append(document.createTextNode("Answer "+n+": "),makeAnswerControl(n));block.append(slot);
+   questionPane.append(block);currentBlock=block;return;
+  }
+  if(currentBlock && !/^Questions?\\s+\\d+/i.test(line)){
+   const continuation=document.createElement("div");continuation.className="exam-question-continuation";continuation.textContent=line;currentBlock.insertBefore(continuation,currentBlock.lastElementChild);
+  }else{addText(line);currentBlock=null;}
+ });
+}
 function draw(){
- const nav=$("readingNav"),box=$("readingAnswers");
- nav.innerHTML="";box.innerHTML="";
+ const nav=$("readingNav");nav.innerHTML="";
  for(let n=1;n<=40;n++){
   const b=document.createElement("button");b.type="button";b.textContent=n;b.setAttribute("aria-label","Question "+n+(answers[n]?" — answered":" — not answered"));
   if(answers[n])b.classList.add("answered");if(n===current)b.classList.add("current");
-  b.addEventListener("click",()=>{current=n;draw();const input=$("reading-answer-"+n);if(input)input.focus();});
+  b.addEventListener("click",()=>{current=n;nav.querySelectorAll("button").forEach((x,i)=>x.classList.toggle("current",i===n-1));$("readingFooterNumbers").querySelectorAll("button").forEach((x,i)=>x.classList.toggle("current",i===n-1));const input=$("reading-answer-"+n);if(input)input.focus();});
   nav.append(b);
-  const label=document.createElement("label");label.className="exam-answer";label.textContent=n+".";
-  const expected=key[n-1]===null||key[n-1]===undefined?"":String(key[n-1]).toLowerCase();
-  let input;
-  const setOptions=(values)=>{
-   input=document.createElement("select");
-   input.append(new Option("Choose…",""));
-   values.forEach(v=>input.append(new Option(v,v)));
-  };
-  if(["true","false","not given"].includes(expected)){
-   setOptions(["TRUE","FALSE","NOT GIVEN"]);
-  }else if(/^(i|ii|iii|iv|v|vi|vii|viii|ix|x|xi)$/.test(expected)){
-   setOptions(["i","ii","iii","iv","v","vi","vii","viii","ix","x","xi"]);
-  }else if(/^[a-j]$/.test(expected)){
-   setOptions(["A","B","C","D","E","F","G","H","I","J"]);
-  }else if(["yes","no"].includes(expected)){
-   setOptions(["YES","NO","NOT GIVEN"]);
-  }else{
-   input=document.createElement("input");input.type="text";input.autocomplete="off";input.placeholder="Type your answer";
-  }
-  input.id="reading-answer-"+n;input.value=answers[n]||"";input.setAttribute("aria-label","Answer for question "+n);
-  input.addEventListener("focus",()=>{current=n;nav.querySelectorAll("button").forEach((x,i)=>x.classList.toggle("current",i===n-1));});
-  const saveAnswer=()=>{answers[n]=input.value;const answered=!!String(input.value).trim();const fb=$("readingFooterNumbers").children[n-1];if(fb)fb.classList.toggle("answered",answered);nav.children[n-1].classList.toggle("answered",answered);nav.children[n-1].setAttribute("aria-label","Question "+n+(answered?" — answered":" — not answered"));};
-  input.addEventListener("input",saveAnswer);input.addEventListener("change",saveAnswer);
-  label.append(input);box.append(label);
  }
+ renderQuestionPane();
 }
 function timer(){const m=String(Math.floor(remaining/60)).padStart(2,"0"),s=String(remaining%60).padStart(2,"0");$("readingTimer").textContent=m+":"+s;const topClock=$("readingTopClock");if(topClock)topClock.textContent=m+":"+s+" remaining";if(remaining<=300)$("readingTimer").style.color="#c43c35";}
 function norm(v){return String(v||"").toLowerCase().trim().replace(/[’']/g,"").replace(/\s+/g," ").replace(/[.,;:]/g,"");}
