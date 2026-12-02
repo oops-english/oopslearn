@@ -6,6 +6,7 @@
   const SPACE_KEY = "oopsA11ySpacing";
   const VOICE_KEY = "oopsA11yVoice";
   let rate = 1, fontScale = 1, spacing = 1;
+  let autoReadTimer = null;
   try {
     rate = Math.min(1.8, Math.max(0.6, parseFloat(localStorage.getItem(RATE_KEY)) || 1));
     fontScale = Math.min(1.5, Math.max(1, parseFloat(localStorage.getItem(FONT_KEY)) || 1));
@@ -119,6 +120,7 @@
     }
   }
   function readMain() {
+    if (!getMode()) return;
     const main = document.querySelector("main") || document.querySelector('[role="main"]');
     if (!main) return;
     const clone = main.cloneNode(true);
@@ -126,7 +128,16 @@
     const text = (clone.innerText || clone.textContent || "").replace(/\s+/g, " ").trim();
     if (text) speak(text, "vi-VN");
   }
+  function scheduleAutoRead() {
+    if (autoReadTimer) clearTimeout(autoReadTimer);
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    autoReadTimer = setTimeout(() => {
+      autoReadTimer = null;
+      if (getMode()) readMain();
+    }, 1200);
+  }
   function stopReading() {
+    if (autoReadTimer) { clearTimeout(autoReadTimer); autoReadTimer = null; }
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     announce(t("Đã dừng đọc.", "Reading stopped."));
   }
@@ -160,7 +171,7 @@
     dock.innerHTML =
       '<div class="oops-a11y-heading"><strong class="oops-a11y-title">' + t("Công cụ tiếp cận", "Accessibility tools") + '</strong><span class="oops-a11y-hint">' + t("Có thể dùng phím Tab để di chuyển", "Use Tab to move between controls") + '</span></div>' +
       '<div class="oops-a11y-group"><span class="oops-a11y-label">' + t("Đọc nội dung", "Read aloud") + '</span><div class="oops-a11y-controls">' +
-      '<button type="button" id="oops-read-main">' + t("▶ Đọc trang", "▶ Read page") + '</button><button type="button" id="oops-test-voice">' + t("Thử giọng", "Test voice") + '</button><button type="button" id="oops-stop-reading">' + t("■ Dừng", "■ Stop") + '</button>' +
+      '<button type="button" id="oops-test-voice">' + t("Thử giọng", "Test voice") + '</button><button type="button" id="oops-stop-reading">' + t("■ Dừng", "■ Stop") + '</button>' +
       '<button type="button" id="oops-rate-down" aria-label="' + t("Giảm tốc độ đọc", "Decrease reading speed") + '">−</button><span id="oops-rate-val" aria-live="polite">' + rate.toFixed(1) + '×</span><button type="button" id="oops-rate-up" aria-label="' + t("Tăng tốc độ đọc", "Increase reading speed") + '">+</button></div>' +
       '<label class="oops-a11y-voice-label" for="oops-voice-select">' + t("Giọng đọc", "Voice") + '</label><select id="oops-voice-select" aria-describedby="oops-voice-note"></select><p id="oops-voice-note" class="oops-a11y-note"></p></div>' +
       '<div class="oops-a11y-group"><span class="oops-a11y-label">' + t("Hiển thị", "Display") + '</span><div class="oops-a11y-controls">' +
@@ -168,7 +179,6 @@
       '<button type="button" id="oops-space-toggle">' + t("Giãn dòng", "Line spacing") + '</button><span id="oops-space-val">' + (spacing > 1 ? t("Rộng", "Wide") : t("Chuẩn", "Normal")) + '</span>' +
       '<button type="button" id="oops-underline-toggle" aria-pressed="false">' + t("Gạch chân liên kết", "Underline links") + '</button><button type="button" id="oops-a11y-reset">' + t("Đặt lại", "Reset") + '</button></div></div>';
     document.body.appendChild(dock);
-    $("oops-read-main").addEventListener("click", readMain);
     $("oops-test-voice").addEventListener("click", () => speak("Xin chào! Đây là giọng đọc tiếng Việt của Oops. Bạn có thể điều chỉnh tốc độ đọc trong bảng công cụ tiếp cận.", "vi-VN"));
     $("oops-stop-reading").addEventListener("click", stopReading);
     $("oops-rate-up").addEventListener("click", () => changeRate(.1));
@@ -207,7 +217,8 @@
       if (id === "modeBtn") { control.setAttribute("aria-label", label(active)); control.textContent = label(active); }
     });
     renderDock(active);
-    announce(active ? t("Đã bật chế độ tiếp cận.", "Accessible mode enabled.") : t("Đã tắt chế độ tiếp cận.", "Accessible mode disabled."));
+    if (active) scheduleAutoRead(); else stopReading();
+    announce(active ? t("Đã bật chế độ tiếp cận. Trang sẽ tự động đọc nội dung.", "Accessible mode enabled. The page will be read automatically.") : t("Đã tắt chế độ tiếp cận.", "Accessible mode disabled."));
     document.dispatchEvent(new CustomEvent("oops:accessibility-changed", { detail: { enabled: active } }));
   }
   function setMode(enabled) {
