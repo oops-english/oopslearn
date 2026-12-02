@@ -1,7 +1,7 @@
 // Oops! Writing AI API for Vercel
 // Set GEMINI_API_KEY in Vercel Project Settings > Environment Variables.
 const MODEL = "gemini-3.8-flash";
-const ALLOWED_ORIGIN = "https://oops-english.github.io";
+const GITHUB_ORIGIN = "https://oops-english.github.io";
 
 function send(res, status, data) {
   res.status(status).json(data);
@@ -9,13 +9,13 @@ function send(res, status, data) {
 
 export default async function handler(req, res) {
   const origin = req.headers.origin || "";
-  res.setHeader("Access-Control-Allow-Origin", ALLOWED_ORIGIN);
+  const allowedOrigin = origin === GITHUB_ORIGIN || /^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(origin);\n  if (allowedOrigin) res.setHeader("Access-Control-Allow-Origin", origin);
   res.setHeader("Vary", "Origin");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept");
 
   if (req.method === "OPTIONS") return res.status(204).end();
-  if (origin !== ALLOWED_ORIGIN) return send(res, 403, { error: "Origin không được phép." });
+  if (!allowedOrigin) return send(res, 403, { error: "Origin không được phép." });
   if (req.method !== "POST") return send(res, 405, { error: "Chỉ hỗ trợ POST." });
   if (!process.env.GEMINI_API_KEY) return send(res, 503, { error: "Thiếu GEMINI_API_KEY trong Vercel Environment Variables." });
 
