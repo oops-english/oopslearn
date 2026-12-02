@@ -39,7 +39,11 @@ main.reading-exam-active>#readingExam{grid-column:2;grid-row:2;position:sticky;t
 @media(max-width:900px){main.reading-exam-active{grid-template-columns:1fr}main.reading-exam-active>#readingExam{grid-column:1;grid-row:2;position:relative;top:auto;max-height:none}main.reading-exam-active>#paper{grid-column:1;grid-row:3}}
 `;
 
-document.head.append(style);
+style.textContent+=`
+#readingExam .exam-answer select{min-width:0;width:100%;height:39px;border:1px solid #888;border-radius:4px;padding:5px 8px;background:#fff;color:#111;font:15px Arial,sans-serif}
+body.reading-exam-active #readingExam .exam-answer select{height:39px;border-radius:4px}
+#readingExam .exam-answer input::placeholder{color:#777}
+`;\ndocument.head.append(style);
 const examSkin=document.createElement("style");
 examSkin.textContent=`
 body.reading-exam-active{overflow:hidden!important;background:#f5f6f7!important;color:#111!important}
@@ -157,9 +161,28 @@ function draw(){
   b.addEventListener("click",()=>{current=n;draw();const input=$("reading-answer-"+n);if(input)input.focus();});
   nav.append(b);
   const label=document.createElement("label");label.className="exam-answer";label.textContent=n+".";
-  const input=document.createElement("input");input.id="reading-answer-"+n;input.type="text";input.autocomplete="off";input.value=answers[n]||"";input.setAttribute("aria-label","Answer for question "+n);
+  const expected=key[n-1]===null||key[n-1]===undefined?"":String(key[n-1]).toLowerCase();
+  let input;
+  const setOptions=(values)=>{
+   input=document.createElement("select");
+   input.append(new Option("Choose…",""));
+   values.forEach(v=>input.append(new Option(v,v)));
+  };
+  if(["true","false","not given"].includes(expected)){
+   setOptions(["TRUE","FALSE","NOT GIVEN"]);
+  }else if(/^(i|ii|iii|iv|v|vi|vii|viii|ix|x|xi)$/.test(expected)){
+   setOptions(["i","ii","iii","iv","v","vi","vii","viii","ix","x","xi"]);
+  }else if(/^[a-j]$/.test(expected)){
+   setOptions(["A","B","C","D","E","F","G","H","I","J"]);
+  }else if(["yes","no"].includes(expected)){
+   setOptions(["YES","NO","NOT GIVEN"]);
+  }else{
+   input=document.createElement("input");input.type="text";input.autocomplete="off";input.placeholder="Type your answer";
+  }
+  input.id="reading-answer-"+n;input.value=answers[n]||"";input.setAttribute("aria-label","Answer for question "+n);
   input.addEventListener("focus",()=>{current=n;nav.querySelectorAll("button").forEach((x,i)=>x.classList.toggle("current",i===n-1));});
-  input.addEventListener("input",()=>{answers[n]=input.value;const fb=$("readingFooterNumbers").children[n-1];if(fb)fb.classList.toggle("answered",!!input.value.trim());nav.children[n-1].classList.toggle("answered",!!input.value.trim());nav.children[n-1].setAttribute("aria-label","Question "+n+(input.value.trim()?" — answered":" — not answered"));});
+  const saveAnswer=()=>{answers[n]=input.value;const answered=!!String(input.value).trim();const fb=$("readingFooterNumbers").children[n-1];if(fb)fb.classList.toggle("answered",answered);nav.children[n-1].classList.toggle("answered",answered);nav.children[n-1].setAttribute("aria-label","Question "+n+(answered?" — answered":" — not answered"));};
+  input.addEventListener("input",saveAnswer);input.addEventListener("change",saveAnswer);
   label.append(input);box.append(label);
  }
 }
