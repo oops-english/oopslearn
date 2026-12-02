@@ -169,9 +169,7 @@ body.accessible .advice-item strong,body.accessible .advice-item p{color:#fff!im
 </style>
 
 <style>
-/* Final placement-test question layout: isolate section labels and prompts */
-.quiz-question-wrap{display:block;clear:both;margin:20px 0 24px;min-width:0}
-.quiz-section-label{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:6px 12px;border-radius:999px;background:#e5f2eb;color:#174b40;font-size:12px;font-weight:800;letter-spacing:.04em}
+/* Clean sequential question layout */
 .quiz-question-title{display:block;margin:0 0 18px;padding:20px 22px;border:1px solid #c9ddd3;border-left:5px solid #0d5148;border-radius:14px;background:#f5faf6;color:#173f3a;font-size:clamp(17px,2.2vw,21px);font-weight:750;line-height:1.55;overflow-wrap:anywhere}
 #quiz .option{display:flex;align-items:flex-start;gap:10px;min-height:54px;padding:14px 17px;border:1px solid #d5e4dc;border-radius:12px;background:#f6faf7;color:#173f3a;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
 #quiz .option:hover{border-color:#398b78;background:#edf7f1}
@@ -180,8 +178,7 @@ body.accessible .advice-item strong,body.accessible .advice-item p{color:#fff!im
 .quiz-actions{margin-top:20px;padding-top:16px;border-top:1px solid #dce8e1}
 .quiz-actions button{min-height:48px;min-width:130px}
 .quiz-actions button:disabled{opacity:.45;cursor:not-allowed}
-body.accessible .quiz-section-label{background:#000;color:#ffeb3b;border:1px solid #ffeb3b}
-body.accessible .quiz-question-title{background:#000;color:#fff;border:2px solid #ffeb3b;border-left-width:6px}
+body.accessible body.accessible .quiz-question-title{background:#000;color:#fff;border:2px solid #ffeb3b;border-left-width:6px}
 body.accessible #quiz .option{background:#000;color:#fff;border:2px solid #fff}
 body.accessible #quiz .option.selected{background:#ffeb3b;color:#000;border-color:#ffeb3b}
 @media(max-width:600px){.quiz-question-title{padding:16px;font-size:17px}.quiz-actions button{flex:1;min-width:0}}
@@ -265,7 +262,7 @@ function renderQuestion(){
  $("bar").style.width=((current+1)/20*100)+"%";
  const passage=$("readingPassage");
  passage.hidden=!(current>=14&&selectedTest.passage);
- passage.textContent=passage.hidden?"":"READING PASSAGE · Đọc đoạn văn sau để trả lời câu 15–20.\n\n"+selectedTest.passage;
+ passage.textContent=passage.hidden?"":selectedTest.passage;
  const box=$("quiz");box.innerHTML="";
  const heading=document.createElement("h3");heading.className="quiz-question-title";
  const cleanPrompt=String(q.q||"").trim();
