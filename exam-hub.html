@@ -6,33 +6,71 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lexend:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme-fix.css?v=20261203-contrast"><script src="accessibility.js" defer></script>
 <style>
-:root{--page:#0d1d1b;--surface:#e9f4e9;--ink:#103f3d;--muted:#617a73;--mint:#43c7b6;--gold:#f6bd2f}
-*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",Arial,sans-serif;background:var(--page);color:#f4f8f5;line-height:1.65}
-.site-header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:14px clamp(18px,5vw,72px);background:#0d1d1b;border-bottom:1px solid #ffffff22}
-.logo{font:800 29px Lexend,sans-serif;color:#fff;text-decoration:none}.logo span{color:var(--mint)}
-nav{display:flex;gap:8px;flex-wrap:wrap}nav a{padding:9px 12px;border-radius:12px;color:#c4d2cd;text-decoration:none;font-size:13px;font-weight:700}nav a.active,nav a:hover{background:#143b37;color:white}
-main{width:min(1120px,92%);margin:auto;padding:48px 0 80px}.eyebrow{color:var(--mint);font-weight:800;letter-spacing:1.5px;font-size:12px}.intro{margin-bottom:28px}.intro h1{font:800 clamp(30px,4vw,44px) Lexend,sans-serif;margin:8px 0}.intro p{color:#b9cbc5;max-width:720px}
-.search-wrap{display:flex;gap:10px;margin:28px 0 20px}.search-wrap input{flex:1;min-width:0;padding:15px 18px;border:1px solid #cbded5;border-radius:15px;font:inherit;background:#fff;color:#163d3b;outline-offset:3px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0 26px}.filters button{border:1px solid #42635d;background:#143b37;color:#eaf4ef;border-radius:999px;padding:9px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.filters button.active{background:var(--mint);border-color:var(--mint);color:#073d3b}
-.exam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.exam-card{background:var(--surface);color:var(--ink);padding:24px;border-radius:22px;border:1px solid #d2e6dc;box-shadow:0 12px 30px #0002}.exam-card .tag{display:inline-flex;background:#d7eee5;color:#0a5550;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800}.exam-card h2{font:700 23px Lexend,sans-serif;margin:12px 0 5px}.exam-card p{color:var(--muted);margin:0 0 17px}.exam-card a{display:inline-block;text-decoration:none;background:#073d3b;color:white;border-radius:12px;padding:10px 15px;font-weight:700}
+:root{--page:#0b1d1a;--panel:#103d37;--panel2:#164b43;--surface:#eef7f0;--ink:#123f3a;--muted:#617b73;--mint:#49cbb8;--gold:#f4bd39;--line:#ffffff20}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Be Vietnam Pro",Arial,sans-serif;background:radial-gradient(ellipse at 50% -20%,#174d43 0%,var(--page) 55%);color:#f4f8f5;line-height:1.65}
+.site-header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:13px clamp(18px,4vw,64px);background:#0b1d1af2;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font:800 29px Lexend,sans-serif;color:#fff;text-decoration:none;white-space:nowrap}.logo span{color:var(--mint)}
+nav{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}nav a{padding:9px 12px;border-radius:12px;color:#c4d2cd;text-decoration:none;font-size:13px;font-weight:700;transition:.2s}nav a.active,nav a:hover{background:#174b43;color:white}
+#modeBtn{border:1px solid #42635d;border-radius:999px;background:#143b37;color:#fff;padding:10px 15px;font:inherit;font-weight:700;white-space:nowrap;cursor:pointer}
+main{width:min(1160px,90%);margin:auto;padding:48px 0 76px}
+.hero{position:relative;overflow:hidden;padding:clamp(28px,5vw,54px);border:1px solid #3b8c7b;border-radius:26px;background:linear-gradient(115deg,#0c5148 0%,#10433c 58%,#153d37 100%);box-shadow:0 22px 55px #0002}
+.hero:after{content:"";position:absolute;width:280px;height:280px;right:-70px;top:-120px;border:1px solid #ffffff18;border-radius:50%;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05;pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#71e0cf;font-weight:800;letter-spacing:1.7px;font-size:11px}
+.eyebrow:before{content:"";width:24px;height:2px;background:var(--mint)}
+.hero h1{font:800 clamp(30px,4.5vw,46px)/1.18 Lexend,sans-serif;margin:12px 0;color:#fff;letter-spacing:-1.2px}
+.hero p{max-width:700px;margin:0;color:#c5ddd5;font-size:15px}
+.hero-note{margin-top:22px;display:flex;align-items:center;gap:10px;color:#f0f8f4;font-size:13px;font-weight:700}
+.hero-note span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#ffffff18;color:#79e2d2}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:38px 0 17px}
+.section-head h2{font:700 22px Lexend,sans-serif;margin:0;color:#f4f8f5}
+.section-head p{margin:4px 0 0;color:#9eb8ae;font-size:13px}
+.search-wrap{position:relative;margin:20px 0 18px}
+.search-wrap:before{content:"⌕";position:absolute;left:18px;top:50%;transform:translateY(-55%);font-size:27px;color:#6b8980;pointer-events:none}
+.search-wrap input{width:100%;padding:17px 20px 17px 52px;border:1px solid #cbded5;border-radius:15px;font:inherit;font-size:14px;background:#f7fbf8;color:#163d3b;outline-offset:3px;box-shadow:0 8px 25px #0001}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 23px}
+.filters button{border:1px solid #42635d;background:#143b37;color:#d9e9e2;border-radius:999px;padding:10px 17px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.2s}
+.filters button:hover{border-color:var(--mint);color:#fff}
+.filters button.active{background:var(--mint);border-color:var(--mint);color:#073d3b;box-shadow:0 5px 18px #43c7b633}
+.exam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.exam-card{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;min-height:260px;background:linear-gradient(145deg,#f1f8f1,#e4f1e8);color:var(--ink);padding:27px;border-radius:22px;border:1px solid #d2e6dc;box-shadow:0 12px 30px #0002;transition:transform .22s,box-shadow .22s}
+.exam-card:before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;background:linear-gradient(90deg,#39bda9,#a5ddc9)}
+.exam-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px #0003}
+.card-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px}
+.exam-card .tag{display:inline-flex;background:#d7eee5;color:#0a5550;border-radius:999px;padding:6px 11px;font-size:10px;font-weight:800;letter-spacing:.5px}
+.card-symbol{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#dcefe6;color:#0a6559;font-size:21px}
+.exam-card h2{font:700 23px Lexend,sans-serif;margin:17px 0 7px}
+.exam-card p{color:var(--muted);font-size:13px;line-height:1.75;margin:0 0 22px;max-width:480px}
+.exam-card a{display:inline-flex;align-items:center;gap:9px;margin-top:auto;text-decoration:none;background:#073d3b;color:white;border-radius:12px;padding:11px 16px;font-size:13px;font-weight:800;transition:.2s}
+.exam-card a:hover{background:#0b5b51;transform:translateY(-1px)}
 .empty{padding:28px;border:1px dashed #55736b;border-radius:18px;color:#b9cbc5;text-align:center;grid-column:1/-1}
-.note{margin-top:26px;padding:17px 20px;border-left:4px solid var(--gold);background:#143b37;border-radius:0 14px 14px 0;color:#d5e8e2;font-size:13px}
-footer{text-align:center;padding:25px;color:#a9bbb5}
-@media(max-width:700px){.site-header{align-items:flex-start;flex-direction:column}.exam-grid{grid-template-columns:1fr}.search-wrap{flex-direction:column}}
+.note{display:flex;gap:13px;align-items:flex-start;margin-top:17px;padding:17px 19px;border:1px solid #ffffff18;background:#12352f;border-radius:15px;color:#c9ddd5;font-size:12px}
+.note strong{display:block;color:#f0f8f4;margin-bottom:2px;font-size:13px}
+.note-icon{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:10px;background:#ffffff12;color:#f4c85c;font-weight:800}
+footer{text-align:center;padding:25px;color:#a9bbb5;border-top:1px solid #ffffff12;font-size:13px}
+[hidden]{display:none!important}
+body.accessible .hero,body.accessible .exam-card,body.accessible .note{border:2px solid #ffeb3b}
+body.accessible .exam-card{background:#000;color:#fff}
+body.accessible .exam-card p{color:#fff}
+body.accessible .exam-card a{background:#ffeb3b;color:#000}
+@media(max-width:850px){.site-header{flex-wrap:wrap}.site-header nav{order:3;width:100%;justify-content:flex-start}.exam-grid{gap:13px}}
+@media(max-width:620px){main{width:min(94%,560px);padding:25px 0 52px}.site-header{align-items:flex-start}.site-header nav{gap:3px}.site-header nav a{font-size:12px;padding:8px}.hero{border-radius:20px;padding:25px 21px}.hero h1{font-size:31px}.section-head{display:block;margin-top:29px}.exam-grid{grid-template-columns:1fr}.exam-card{min-height:235px;padding:23px}.filters button{padding:9px 13px;font-size:12px}}
 </style></head>
 <body>
 <header class="site-header"><a class="logo" href="index.html">Oops<span>!</span></a><nav aria-label="Main navigation"><a href="index.html">Trang chủ</a><a href="grammar.html">Ngữ pháp</a><a href="vocabulary.html">Từ vựng</a><a href="ielts.html">IELTS</a><a class="active" href="exam-hub.html">Ôn thi</a><a href="roadmap.html">Lộ trình</a><a href="profile.html">Hồ sơ</a></nav><button id="modeBtn" type="button" aria-pressed="false" style="border:1px solid #42635d;border-radius:999px;background:#143b37;color:#fff;padding:10px 14px;font:inherit;font-weight:700">Chế độ tiếp cận</button></header>
 <main>
-<section class="intro"><div class="eyebrow">PRACTICE WITH PURPOSE</div><h1>Ôn thi cùng Oops!</h1><p>Tìm tài liệu luyện tập theo mục tiêu. Chọn nhóm kỳ thi, nhập từ khóa hoặc môn học để lọc nội dung.</p></section>
+<section class="hero"><div class="eyebrow">PRACTICE WITH PURPOSE</div><h1>Ôn thi cùng Oops!</h1><p>Lựa chọn mục tiêu ôn tập phù hợp và tìm tài liệu luyện tập theo nhóm kỳ thi, môn học hoặc chủ đề.</p><div class="hero-note"><span>✓</span> Học có mục tiêu · Luyện tập có định hướng</div></section>
+<div class="section-head"><div><h2>Chọn mục tiêu ôn tập</h2><p>Chọn nhóm kỳ thi để khám phá khu vực tài liệu tương ứng.</p></div></div>
 <div class="search-wrap"><input id="examSearch" type="search" placeholder="Tìm đề thi, môn học, chủ đề..." aria-label="Tìm đề thi, môn học, chủ đề"></div>
 <div class="filters" role="group" aria-label="Lọc loại kỳ thi"><button class="active" data-filter="all">Tất cả</button><button data-filter="hsg">Ôn thi HSG</button><button data-filter="thpt">Ôn thi THPT</button></div>
 <section class="exam-grid" id="examGrid" aria-live="polite">
-<article class="exam-card" data-kind="hsg" data-search="hsg học sinh giỏi đề luyện tập chuyên đề"><span class="tag">HỌC SINH GIỎI</span><h2>Ôn thi HSG</h2><p>Khu vực tổng hợp đề thi, chuyên đề và tài liệu ôn luyện dành cho mục tiêu học sinh giỏi.</p><a href="#hsg-materials">Xem khu vực HSG →</a></article>
-<article class="exam-card" data-kind="thpt" data-search="thpt tốt nghiệp trung học phổ thông đề minh họa luyện đề"><span class="tag">THPT</span><h2>Ôn thi THPT</h2><p>Khu vực luyện tập theo dạng đề, chủ đề và mục tiêu kỳ thi THPT.</p><a href="#thpt-materials">Xem khu vực THPT →</a></article>
+<article class="exam-card" data-kind="hsg" data-search="hsg học sinh giỏi đề luyện tập chuyên đề"><div class="card-top"><span class="tag">HỌC SINH GIỎI</span><span class="card-symbol" aria-hidden="true">🏆</span></div><h2>Ôn thi HSG</h2><p>Khu vực tổng hợp đề thi, chuyên đề và tài liệu ôn luyện dành cho mục tiêu học sinh giỏi.</p><a href="#hsg-materials">Xem khu vực HSG →</a></article>
+<article class="exam-card" data-kind="thpt" data-search="thpt tốt nghiệp trung học phổ thông đề minh họa luyện đề"><div class="card-top"><span class="tag">THPT</span><span class="card-symbol" aria-hidden="true">📚</span></div><h2>Ôn thi THPT</h2><p>Khu vực luyện tập theo dạng đề, chủ đề và mục tiêu kỳ thi THPT.</p><a href="#thpt-materials">Xem khu vực THPT →</a></article>
 <div class="empty" id="noResults" hidden>Không tìm thấy nội dung phù hợp. Thử từ khóa khác nhé.</div>
 </section>
-<div class="note" id="hsg-materials"><strong>Kho đề HSG:</strong> khu vực chờ bổ sung tài liệu và liên kết đề thi do người quản lý cập nhật.</div>
-<div class="note" id="thpt-materials"><strong>Kho đề THPT:</strong> khu vực chờ bổ sung tài liệu và liên kết đề thi do người quản lý cập nhật.</div>
+<div class="note" id="hsg-materials"><span class="note-icon">i</span><div><strong>Kho tài liệu HSG</strong>Nội dung và tài liệu ôn luyện sẽ được cập nhật tại khu vực này.</div></div>
+<div class="note" id="thpt-materials"><span class="note-icon">i</span><div><strong>Kho tài liệu THPT</strong>Nội dung và tài liệu ôn luyện sẽ được cập nhật tại khu vực này.</div></div>
 </main><footer>Oops! — Make mistakes. Make progress.</footer>
 <script>
 (()=>{const input=document.getElementById('examSearch'),cards=[...document.querySelectorAll('.exam-card')],buttons=[...document.querySelectorAll('[data-filter]')],empty=document.getElementById('noResults');let filter='all';function render(){const q=input.value.trim().toLocaleLowerCase('vi');let count=0;cards.forEach(card=>{const matchKind=filter==='all'||card.dataset.kind===filter;const matchText=(card.dataset.search+' '+card.innerText).toLocaleLowerCase('vi').includes(q);card.hidden=!(matchKind&&matchText);if(!card.hidden)count++;});empty.hidden=count>0;}input.addEventListener('input',render);buttons.forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;buttons.forEach(x=>x.classList.toggle('active',x===b));render();}));render();})();
