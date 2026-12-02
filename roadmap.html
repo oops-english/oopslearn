@@ -167,6 +167,26 @@ body.accessible .advice-item strong,body.accessible .advice-item p{color:#fff!im
 @media(max-width:720px){.test-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.advice-list{grid-template-columns:1fr}}
 @media(max-width:480px){.test-grid{grid-template-columns:1fr}.test-card{min-height:95px}}
 </style>
+
+<style>
+/* Final placement-test question layout: isolate section labels and prompts */
+.quiz-question-wrap{display:block;clear:both;margin:20px 0 24px;min-width:0}
+.quiz-section-label{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:6px 12px;border-radius:999px;background:#e5f2eb;color:#174b40;font-size:12px;font-weight:800;letter-spacing:.04em}
+.quiz-question-title{display:block;margin:0 0 18px;padding:20px 22px;border:1px solid #c9ddd3;border-left:5px solid #0d5148;border-radius:14px;background:#f5faf6;color:#173f3a;font-size:clamp(17px,2.2vw,21px);font-weight:750;line-height:1.55;overflow-wrap:anywhere}
+#quiz .option{display:flex;align-items:flex-start;gap:10px;min-height:54px;padding:14px 17px;border:1px solid #d5e4dc;border-radius:12px;background:#f6faf7;color:#173f3a;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+#quiz .option:hover{border-color:#398b78;background:#edf7f1}
+#quiz .option.selected{background:#0d5148;color:#fff;border-color:#0d5148}
+#quiz .option:disabled{opacity:1}
+.quiz-actions{margin-top:20px;padding-top:16px;border-top:1px solid #dce8e1}
+.quiz-actions button{min-height:48px;min-width:130px}
+.quiz-actions button:disabled{opacity:.45;cursor:not-allowed}
+body.accessible .quiz-section-label{background:#000;color:#ffeb3b;border:1px solid #ffeb3b}
+body.accessible .quiz-question-title{background:#000;color:#fff;border:2px solid #ffeb3b;border-left-width:6px}
+body.accessible #quiz .option{background:#000;color:#fff;border:2px solid #fff}
+body.accessible #quiz .option.selected{background:#ffeb3b;color:#000;border-color:#ffeb3b}
+@media(max-width:600px){.quiz-question-title{padding:16px;font-size:17px}.quiz-actions button{flex:1;min-width:0}}
+</style>
+
 </head>
 <body>
 <header>
@@ -198,7 +218,7 @@ body.accessible .advice-item strong,body.accessible .advice-item p{color:#fff!im
 <div class="progress"><div class="bar" id="bar"></div></div>
 <p id="counter" aria-live="polite">Question 1 of 20</p>
 <div id="readingPassage" class="reading-passage" hidden></div>
-<div id="quiz"></div>
+<div id="quiz" class="quiz-question-wrap" aria-live="polite"></div>
 <div class="quiz-actions"><button class="secondary" id="back" type="button">Previous</button><button class="primary" id="next" type="button">Next question →</button></div>
 </section>
 
@@ -216,7 +236,7 @@ body.accessible .advice-item strong,body.accessible .advice-item p{color:#fff!im
 
 <footer>Oops! — Make mistakes. Make progress.</footer>
 
-<script src="roadmap-tests.js"></script>
+<script src="roadmap-tests.js?v=20261202-final-layout-2"></script>
 <script>
 const allTests=window.OOPS_CEFR_TESTS||[];
 let selectedTest=null,answers=[],current=0;
@@ -247,7 +267,12 @@ function renderQuestion(){
  passage.hidden=!(current>=14&&selectedTest.passage);
  passage.textContent=passage.hidden?"":"READING PASSAGE · Đọc đoạn văn sau để trả lời câu 15–20.\n\n"+selectedTest.passage;
  const box=$("quiz");box.innerHTML="";
- const heading=document.createElement("h3");heading.textContent=q.n+". "+q.q;box.append(heading);
+ const section=document.createElement("div");section.className="quiz-section-label";
+ section.textContent=current<6?"PHẦN I · TỪ VỰNG (VOCABULARY)":current<14?"PHẦN II · NGỮ PHÁP (GRAMMAR)":"PHẦN III · ĐỌC HIỂU (READING)";
+ const heading=document.createElement("h3");heading.className="quiz-question-title";
+ let cleanPrompt=String(q.q||"").replace(/\\s*PHẦN\\s*(?:I|II|III|1|2|3)\\s*[:：-]?\\s*(?:TỪ VỰNG|NGỮ PHÁP|ĐỌC HIỂU).*$/i,"").replace(/^\\s*[A-D]\\.\\s*dogmatic\\s*/i,"").trim();
+ heading.textContent="Câu "+q.n+". "+cleanPrompt;
+ box.append(section,heading);
  q.options.forEach((option,index)=>{
   const btn=document.createElement("button");btn.type="button";
   btn.className="option"+(answers[current]===index?" selected":"");
