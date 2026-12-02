@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&display=swap");
 /* Oops! Exam Prep visual system — shared across HSG, THPT and IELTS */
 body.exam-prep{font-family:"Be Vietnam Pro",Arial,sans-serif!important;background:#0d1d1b!important;color:#f4f8f5!important;line-height:1.65}
 body.exam-prep :is(button,input,textarea,select){font:inherit}
@@ -8,7 +9,8 @@ body.exam-prep :is(.hero,.intro,.page-hero){background:linear-gradient(115deg,#0
 body.exam-prep :is(.hero p,.intro p,.subtitle,.eyebrow,.meta){color:#c5ddd5}
 body.exam-prep :is(.card,.exam-card,.test-card,.test,.part,.question,.result,.panel,.skill-card){background:#eef7f0!important;color:#123f3a!important;border:1px solid #d2e6dc!important;border-radius:16px}
 body.exam-prep :is(.card h1,.card h2,.card h3,.exam-card h1,.exam-card h2,.test-card h3,.part h2,.question h3,.result h2){color:#103d37!important}
-body.exam-prep :is(.card p,.exam-card p,.test-card p,.muted,.card .meta){color:#5b746c!important}
+body.exam-prep :is(.card p,.exam-card p,.test-card p,.card .meta,.test .meta,.part .muted,.question .muted,.result .muted){color:#5b746c!important}
+body.exam-prep :is(.intro .muted,.hero .muted){color:#c5ddd5!important}
 body.exam-prep :is(.card a,.exam-card a,.test-card button,.btn,.primary,.submit,.actions button,.toolbar-actions button){background:#f4bd39!important;color:#103d37!important;border:1px solid #f4bd39!important;border-radius:10px!important;font-weight:800!important}
 body.exam-prep :is(.card a,.exam-card a,.test-card button,.btn,.primary,.submit,.actions button,.toolbar-actions button):hover{background:#ffcf58!important;color:#103d37!important}
 body.exam-prep :is(.secondary,.back,.back-home){background:#143b37!important;color:#f4f8f5!important;border:1px solid #42635d!important;border-radius:10px!important}
