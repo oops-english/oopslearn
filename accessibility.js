@@ -24,7 +24,7 @@
     const lang = String(v && v.lang || "").toLowerCase().replace(/_/g, "-");
     const name = String(v && v.name || "").toLowerCase();
     return lang === "vi" || lang.startsWith("vi-") ||
-      /microsoft\\s*an|vietnamese|tiếng việt/.test(name);
+      /microsoft\s*an|vietnamese|tiếng việt/.test(name);
   };
   const voiceKey = () => { try { return localStorage.getItem(VOICE_KEY) || "auto-vi"; } catch (_) { return "auto-vi"; } };
 
