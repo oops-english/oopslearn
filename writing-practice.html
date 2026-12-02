@@ -70,7 +70,7 @@ if(task==="task1"&&/map|graph|chart|table|diagram|process|below show/i.test(prom
 $("visualArea").innerHTML='<div class="prompt-art" style="min-height:130px;display:grid;place-items:center;background:#f4f8f5;color:#668078;text-align:center;padding:20px">Đề dạng biểu đồ/bản đồ cần hình minh họa gốc. Nếu có ảnh đề, bạn có thể tải ảnh ở phần bên dưới.</div>';
 }
 function countWords(value){return (value.trim().match(/\S+/g)||[]).length;}
-function showStatus(message,error=false){$("status").textContent=message;$("status").classList.remove("hidden","error");if(error)$("status").classList.add("error");}
+function showStatus(message,error=false){const el=$("status");el.textContent=message;el.classList.remove("hidden","error");if(error)el.classList.add("error");requestAnimationFrame(()=>el.scrollIntoView({behavior:"smooth",block:"center"}));}
 function renderTime(){const m=Math.floor(seconds/60),s=seconds%60;$("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");}
 function stopTimer(){if(timer)clearInterval(timer);timer=null;running=false;$("timerBtn").textContent=seconds===0?"Hết giờ":"Tiếp tục";}
 function tick(){if(seconds>0){seconds--;renderTime();}if(seconds<=0){stopTimer();showStatus("Đã hết thời gian luyện tập. Bạn vẫn có thể hoàn thiện và nộp bài.");}}
