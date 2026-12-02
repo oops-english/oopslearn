@@ -57,7 +57,7 @@ const prompt=q.get("prompt")||"Chưa có nội dung đề. Hãy quay lại thư 
 const id=q.get("id")||"custom",title=q.get("title")||"IELTS Writing Practice";
 const $=id=>document.getElementById(id);
 const minutes=task==="task1"?20:40,target=task==="task1"?150:250;
-const draftKey="oops-writing-"+task+"-"+id,resultKey="oopsWritingResults";
+const draftKey="oops-writing-v2-"+task+"-"+id,resultKey="oopsWritingResults";
 const API_URL=window.OOPS_WRITING_API_URL||"https://oops-writing-ai.linhtranpham1703.workers.dev";
 let seconds=minutes*60,timer=null,running=false,history=[],historyIndex=-1,submitting=false;
 $("taskLabel").textContent="WRITING TASK "+(task==="task1"?1:2)+" · PRACTICE";
@@ -108,7 +108,6 @@ try{const payload={task,prompt,essay};const file=$("chartImage").files[0];if(tas
 catch(error){showStatus(error.message||"Không thể kết nối dịch vụ chấm bài.",true);}
 finally{submitting=false;$("submitBtn").disabled=false;$("submitBtn").textContent="➤ Nộp bài viết";}
 });
-try{const saved=JSON.parse(localStorage.getItem(draftKey)||"null");if(saved&&typeof saved.essay==="string")$("essay").value=saved.essay;else if(typeof saved==="string")$("essay").value=saved;}catch(e){const old=localStorage.getItem(draftKey);if(old)$("essay").value=old;}
-pushHistory();update();renderTime();
+let startFresh=false;try{startFresh=sessionStorage.getItem("oopsWritingStartFresh")==="1";sessionStorage.removeItem("oopsWritingStartFresh");}catch(e){}if(startFresh){try{localStorage.removeItem(draftKey);}catch(e){}}else{try{const saved=JSON.parse(localStorage.getItem(draftKey)||"null");if(saved&&typeof saved.essay==="string")$("essay").value=saved.essay;}catch(e){}}pushHistory();update();renderTime();
 })();
 </script></body></html>
