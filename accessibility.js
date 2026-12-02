@@ -20,6 +20,12 @@
   const label = on => on ? t("Chế độ thường", "Normal Mode") : t("Chế độ tiếp cận", "Accessible Mode");
   const getMode = () => { try { return localStorage.getItem(MODE_KEY) === "true"; } catch (_) { return false; } };
   const getVoices = () => ("speechSynthesis" in window ? window.speechSynthesis.getVoices() : []);
+  const isVietnameseVoice = v => {
+    const lang = String(v && v.lang || "").toLowerCase().replace(/_/g, "-");
+    const name = String(v && v.name || "").toLowerCase();
+    return lang === "vi" || lang.startsWith("vi-") ||
+      /microsoft\\s*an|vietnamese|tiếng việt/.test(name);
+  };
   const voiceKey = () => { try { return localStorage.getItem(VOICE_KEY) || "auto-vi"; } catch (_) { return "auto-vi"; } };
 
   function ensureAssistiveStructure() {
@@ -75,19 +81,24 @@
     });
     select.value = saved;
     if (select.value !== saved) select.value = "auto-vi";
-    const viVoice = voices.some(v => /^vi([_-]|$)/i.test(v.lang));
+    const viVoice = voices.some(isVietnameseVoice);
     const note = $("oops-voice-note");
     if (note) {
-      note.textContent = viVoice
-        ? t("Đã tìm thấy giọng đọc tiếng Việt trên thiết bị.", "A Vietnamese voice is available on this device.")
-        : t("Thiết bị chưa cung cấp giọng đọc tiếng Việt. Hãy cài giọng Tiếng Việt trong Cài đặt Windows > Thời gian & ngôn ngữ > Ngôn ngữ & khu vực > Tùy chọn ngôn ngữ > Văn bản thành giọng nói, sau đó mở lại trang.", "No Vietnamese system voice was found. Install a Vietnamese speech voice in your device settings, then reload this page.");
+      if (viVoice) {
+        const v = voices.find(isVietnameseVoice);
+        note.textContent = t("Đã nhận diện giọng tiếng Việt: " + v.name + ". Hãy chọn giọng này nếu chế độ tự động chưa đọc đúng.", "Vietnamese voice detected: " + v.name + ". Select it if automatic mode does not read correctly.");
+      } else if (voices.length) {
+        note.textContent = t("Chrome đã tải " + voices.length + " giọng đọc nhưng chưa cung cấp giọng tiếng Việt. Dù Windows có Microsoft An, trình duyệt hiện chưa nhận được giọng này.", "Chrome loaded " + voices.length + " voices but did not expose a Vietnamese voice. Windows may have Microsoft An installed, but the browser cannot currently access it.");
+      } else {
+        note.textContent = t("Chrome chưa trả về danh sách giọng đọc. Hãy tải lại trang; nếu vẫn trống, trình duyệt chưa kết nối được với dịch vụ đọc của Windows.", "Chrome has not returned any system voices. Reload the page; if the list remains empty, the browser is not exposing Windows speech voices.");
+      }
       note.classList.toggle("is-warning", !viVoice);
     }
   }
   function selectedVoice() {
     const voices = getVoices(), key = voiceKey();
-    if (key !== "auto-vi" && /^\d+$/.test(key)) return voices[Number(key)] || null;
-    return voices.find(v => /^vi([_-]|$)/i.test(v.lang)) || null;
+    if (key !== "auto-vi" && /^\\d+$/.test(key)) return voices[Number(key)] || null;
+    return voices.find(isVietnameseVoice) || null;
   }
   function speak(text, lang) {
     if (!("speechSynthesis" in window) || !text) {
@@ -97,7 +108,7 @@
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(String(text).slice(0, 7000));
     const voice = selectedVoice();
-    utterance.lang = voice ? voice.lang : (lang || "vi-VN");
+    utterance.lang = lang || "vi-VN";
     if (voice) utterance.voice = voice;
     utterance.rate = rate;
     utterance.onstart = () => announce(t("Đang đọc nội dung.", "Reading page content."));
@@ -149,7 +160,7 @@
     dock.innerHTML =
       '<div class="oops-a11y-heading"><strong class="oops-a11y-title">' + t("Công cụ tiếp cận", "Accessibility tools") + '</strong><span class="oops-a11y-hint">' + t("Có thể dùng phím Tab để di chuyển", "Use Tab to move between controls") + '</span></div>' +
       '<div class="oops-a11y-group"><span class="oops-a11y-label">' + t("Đọc nội dung", "Read aloud") + '</span><div class="oops-a11y-controls">' +
-      '<button type="button" id="oops-read-main">' + t("▶ Đọc trang", "▶ Read page") + '</button><button type="button" id="oops-stop-reading">' + t("■ Dừng", "■ Stop") + '</button>' +
+      '<button type="button" id="oops-read-main">' + t("▶ Đọc trang", "▶ Read page") + '</button><button type="button" id="oops-test-voice">' + t("Thử giọng", "Test voice") + '</button><button type="button" id="oops-stop-reading">' + t("■ Dừng", "■ Stop") + '</button>' +
       '<button type="button" id="oops-rate-down" aria-label="' + t("Giảm tốc độ đọc", "Decrease reading speed") + '">−</button><span id="oops-rate-val" aria-live="polite">' + rate.toFixed(1) + '×</span><button type="button" id="oops-rate-up" aria-label="' + t("Tăng tốc độ đọc", "Increase reading speed") + '">+</button></div>' +
       '<label class="oops-a11y-voice-label" for="oops-voice-select">' + t("Giọng đọc", "Voice") + '</label><select id="oops-voice-select" aria-describedby="oops-voice-note"></select><p id="oops-voice-note" class="oops-a11y-note"></p></div>' +
       '<div class="oops-a11y-group"><span class="oops-a11y-label">' + t("Hiển thị", "Display") + '</span><div class="oops-a11y-controls">' +
@@ -158,6 +169,7 @@
       '<button type="button" id="oops-underline-toggle" aria-pressed="false">' + t("Gạch chân liên kết", "Underline links") + '</button><button type="button" id="oops-a11y-reset">' + t("Đặt lại", "Reset") + '</button></div></div>';
     document.body.appendChild(dock);
     $("oops-read-main").addEventListener("click", readMain);
+    $("oops-test-voice").addEventListener("click", () => speak("Xin chào! Đây là giọng đọc tiếng Việt của Oops. Bạn có thể điều chỉnh tốc độ đọc trong bảng công cụ tiếp cận.", "vi-VN"));
     $("oops-stop-reading").addEventListener("click", stopReading);
     $("oops-rate-up").addEventListener("click", () => changeRate(.1));
     $("oops-rate-down").addEventListener("click", () => changeRate(-.1));
@@ -217,7 +229,16 @@
       if (e.altKey && e.key.toLowerCase() === "a") { e.preventDefault(); toggleMode(); }
       if (e.key === "Escape") stopReading();
     });
-    if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = refreshVoiceOptions;
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.addEventListener("voiceschanged", refreshVoiceOptions);
+      refreshVoiceOptions();
+      let attempts = 0;
+      const retryVoices = () => {
+        if (getVoices().length || attempts++ >= 8) return;
+        setTimeout(() => { refreshVoiceOptions(); retryVoices(); }, 500);
+      };
+      retryVoices();
+    }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
