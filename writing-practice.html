@@ -59,7 +59,7 @@ const $=id=>document.getElementById(id);
 const minutes=task==="task1"?20:40,target=task==="task1"?150:250;
 const draftKey="oops-writing-v2-"+task+"-"+id,resultKey="oopsWritingResults";
 const API_URL=String(window.OOPS_WRITING_API_URL||"https://oops-writing-ai.linhtranpham1703.workers.dev").replace(/\/+$/,"");
-const API_TIMEOUT_MS=90000;
+const API_TIMEOUT_MS=120000;
 let seconds=minutes*60,timer=null,running=false,history=[],historyIndex=-1,submitting=false;
 $("taskLabel").textContent="WRITING TASK "+(task==="task1"?1:2)+" · PRACTICE";
 $("title").textContent=title;$("promptText").textContent=prompt;
@@ -112,7 +112,7 @@ $("submitBtn").addEventListener("click",async()=>{
   $("submitBtn").textContent="AI đang chấm…";
   $("result").classList.add("hidden");
   $("result").innerHTML="";
-  showStatus("Đang gửi bài đến Oops! AI. Quá trình có thể mất khoảng 10–60 giây.");
+  showStatus("Đang gửi bài đến Oops! AI. Quá trình có thể mất khoảng 10–90 giây.");
   let timeoutId=null;
   const controller=new AbortController();
   try{
@@ -136,7 +136,7 @@ $("submitBtn").addEventListener("click",async()=>{
     showStatus("Đã chấm xong! Kết quả mới nằm ngay bên dưới bài viết.");
     $("result").scrollIntoView({behavior:"smooth",block:"start"});
   }catch(error){
-    if(error&&error.name==="AbortError")showStatus("Yêu cầu chấm bài đã quá 90 giây. Hãy kiểm tra Worker/Gemini rồi thử lại.",true);
+    if(error&&error.name==="AbortError")showStatus("Yêu cầu chấm bài đã quá 120 giây. Hãy kiểm tra Worker/Gemini rồi thử lại.",true);
     else showStatus((error&&error.message)||"Không thể kết nối dịch vụ chấm bài. Hãy kiểm tra mạng và thử lại.",true);
   }finally{
     if(timeoutId)clearTimeout(timeoutId);
