@@ -68,15 +68,6 @@ body.accessible .cefr-card,body.accessible .lesson-card{background:#111!importan
 body.accessible .lesson-title{color:#fff!important}
 </style>
 <link rel="stylesheet" href="theme-fix.css?v=20261204-unified">
-<style id="oops-grammar-theme">
-/* Final page-shell override: keep the whole Grammar page on Oops! dark canvas */
-html,html body,body{background-color:#0d1d1b!important;background-image:none!important;color:#f4f8f5!important}
-body:not(.accessible) .topbar{background-color:#0d1d1b!important;background-image:none!important;color:#f4f8f5!important;border-bottom:1px solid rgba(190,220,210,.18)!important}
-body:not(.accessible) .topbar .pill-btn{background-color:#143b37!important;color:#f4f8f5!important}
-body:not(.accessible) .topbar .logo{color:#fffdf5!important}
-body:not(.accessible) main{background:transparent!important}
-body.accessible,body.accessible html{background:#000!important;color:#fff!important}
-</style>
 </head>
 <body>
 <header class="topbar">
@@ -227,45 +218,50 @@ body.accessible,body.accessible html{background:#000!important;color:#fff!import
 })();
 </script>
 
-<style id="oops-grammar-canvas-final">
-/* Highest-priority canvas override; placed after page CSS */
-html, body { min-height:100%; background:#0d1d1b !important; }
-body:not(.accessible) { background:#0d1d1b !important; background-color:#0d1d1b !important; background-image:none !important; }
-body.accessible { background:#000 !important; background-color:#000 !important; }
-</style>
 
-<style id="oops-grammar-visual-fix">
-/* Repair contrast issues visible on the live Grammar page */
-html body:not(.accessible) #main-content .section-title,
-html body:not(.accessible) #main-content h2.section-title { color:#f4f8f5 !important; }
-html body:not(.accessible) #main-content .filter-bar {
-  background:#e9f4e9 !important; border-color:#c9ddd3 !important;
+<style id="oops-grammar-final-theme">
+/* Oops! Grammar page — unified, readable component palette */
+html, body { min-height:100%; background:#0d1d1b !important; }
+body:not(.accessible) { background:#0d1d1b !important; color:#f4f8f5 !important; }
+body:not(.accessible) .topbar { background:#0d1d1b !important; color:#f4f8f5 !important; border-bottom:1px solid rgba(190,220,210,.18) !important; }
+body:not(.accessible) .topbar .logo { color:#fffdf5 !important; }
+body:not(.accessible) .topbar .pill-btn { background:#e9f4e9 !important; color:#123d38 !important; border:1px solid #b9d9cc !important; }
+body:not(.accessible) #main-content { background:transparent !important; }
+body:not(.accessible) #main-content .section-title,
+body:not(.accessible) #main-content h2 { color:#f4f8f5 !important; }
+body:not(.accessible) #main-content .cefr-card:not(.active) {
+  background:#f1f7f2 !important; color:#123d38 !important; border:1px solid #c9ddd3 !important;
 }
-html body:not(.accessible) #main-content .topic-pills button.topic-pill {
-  background:#dcebe2 !important; background-color:#dcebe2 !important;
-  color:#103f3d !important; border:1px solid #b9d9cc !important;
-  opacity:1 !important; text-shadow:none !important; box-shadow:none !important;
+body:not(.accessible) #main-content .cefr-card:not(.active) .cefr-level { color:#249f91 !important; }
+body:not(.accessible) #main-content .cefr-card:not(.active) .cefr-name { color:#123d38 !important; }
+body:not(.accessible) #main-content .cefr-card:not(.active) .cefr-progress { color:#58716a !important; }
+body:not(.accessible) #main-content .cefr-card.active { background:#073d3b !important; color:#fff !important; border-color:#2cb5a3 !important; }
+body:not(.accessible) #main-content .filter-bar { background:#f1f7f2 !important; border:1px solid #c9ddd3 !important; }
+body:not(.accessible) #topicPills .topic-pill {
+  background:#e1eee6 !important; background-color:#e1eee6 !important; color:#123d38 !important;
+  border:1px solid #b9d9cc !important; opacity:1 !important; text-shadow:none !important;
 }
-html body:not(.accessible) #main-content .topic-pills button.topic-pill.active {
-  background:#073d3b !important; background-color:#073d3b !important;
-  color:#ffffff !important; border-color:#43c7b6 !important;
+body:not(.accessible) #topicPills .topic-pill.active {
+  background:#07534d !important; background-color:#07534d !important; color:#fff !important;
+  border-color:#07534d !important;
 }
-html body:not(.accessible) #main-content .topic-pills button.topic-pill:hover {
+body:not(.accessible) #topicPills .topic-pill:hover {
   background:#cce9dc !important; color:#073d3b !important; border-color:#43c7b6 !important;
 }
-html body:not(.accessible) #main-content .cefr-card:not(.active) {
-  background:#e9f4e9 !important; color:#103f3d !important;
+body:not(.accessible) #grammarSearch { background:#fff !important; color:#123d38 !important; border:1px solid #9ab8ad !important; }
+body:not(.accessible) #main-content .lesson-card { background:#f1f7f2 !important; color:#123d38 !important; border:1px solid #c9ddd3 !important; }
+body:not(.accessible) #main-content .lesson-title { color:#123d38 !important; }
+body:not(.accessible) #main-content .lesson-meta { color:#58716a !important; }
+body.accessible, body.accessible html { background:#000 !important; color:#fff !important; }
+body.accessible #main-content .section-title,
+body.accessible #main-content h2 { color:#ffeb3b !important; }
+body.accessible #topicPills .topic-pill,
+body.accessible #main-content .filter-bar,
+body.accessible #main-content .cefr-card,
+body.accessible #main-content .lesson-card {
+  background:#111 !important; color:#fff !important; border:2px solid #fff !important;
 }
-html body:not(.accessible) #main-content .cefr-card:not(.active) .cefr-progress {color:#526e68 !important}
-html body:not(.accessible) #main-content .lesson-card {
-  background:#e9f4e9 !important; color:#103f3d !important;
-}
-html body:not(.accessible) #main-content .lesson-card .lesson-title {color:#103f3d !important}
-html body.accessible #main-content .section-title {color:#ffffff !important}
-html body.accessible #main-content .filter-bar,
-html body.accessible #main-content .topic-pills button.topic-pill {
-  background:#111 !important; color:#fff !important; border:2px solid #ffeb3b !important;
-}
+body.accessible #topicPills .topic-pill.active { color:#ffeb3b !important; border-color:#ffeb3b !important; }
 </style>
 </body>
 </html>
