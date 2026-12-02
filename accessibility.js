@@ -130,27 +130,64 @@
     if (target === "en-gb") return matches.find(v => /en[-_]gb/i.test(v.lang) && /microsoft.*(jenny|aria|guy|sara|david)|natural|online/i.test(v.name)) || matches.find(v => /en[-_]gb/i.test(v.lang)) || matches.find(v => /natural|online/i.test(v.name)) || matches[0];
     return matches.find(v => /microsoft.*(hoai.?my|an|nam)|natural|online/i.test(v.name)) || matches[0];
   }
-  function speak(text, lang) {
-    if (!("speechSynthesis" in window) || !text) {
-      announce(t("Trình duyệt này không hỗ trợ đọc văn bản.", "Text-to-speech is not supported by this browser."));
+  function splitSpeechText(text, maxLength = 260) {
+    const sentences = String(text || "").replace(/\\s+/g, " ").trim().match(/[^.!?]+[.!?]*/g) || [String(text || "")];
+    const chunks = [];
+    let current = "";
+    sentences.forEach(sentence => {
+      const part = sentence.trim();
+      if (!part) return;
+      if ((current + " " + part).trim().length <= maxLength) current = (current + " " + part).trim();
+      else {
+        if (current) chunks.push(current);
+        if (part.length <= maxLength) current = part;
+        else {
+          for (let i = 0; i < part.length; i += maxLength) chunks.push(part.slice(i, i + maxLength));
+          current = "";
+        }
+      }
+    });
+    if (current) chunks.push(current);
+    return chunks;
+  }
+  function speakSequence(items, lang) {
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+      announce(t("Trình duyệt không hỗ trợ đọc văn bản.", "This browser does not support text-to-speech."));
       return;
     }
-    window.speechSynthesis.cancel();
-    const spokenText = String(text).slice(0, 7000);
-    const targetLang = normalizeLang(lang, spokenText);
-    const utterance = new SpeechSynthesisUtterance(spokenText);
-    const voice = selectedVoice(targetLang, spokenText);
-    utterance.lang = targetLang;
-    if (voice) utterance.voice = voice;
-    utterance.rate = rate;
-    utterance.onstart = () => announce(t("Đang đọc nội dung.", "Reading page content."));
-    utterance.onerror = event => announce(t("Không thể phát giọng đọc (" + event.error + "). Kiểm tra giọng đọc trong cài đặt thiết bị.", "Speech playback failed (" + event.error + "). Check your device speech settings."));
-    window.speechSynthesis.speak(utterance);
-    if (!voice && !getVoices().some(v => String(v.lang || "").toLowerCase().startsWith(targetLang.slice(0, 2)))) {
-      announce(targetLang.startsWith("vi")
-        ? t("Chưa tìm thấy giọng đọc tiếng Việt. Hãy cài giọng Tiếng Việt trên Windows.", "No Vietnamese voice found. Install a Vietnamese voice in Windows.")
-        : t("Chưa tìm thấy giọng đọc tiếng Anh. Hãy cài English (United States) hoặc English (United Kingdom) trong Windows.", "No English voice found. Install English (United States) or English (United Kingdom) in Windows."));
+    const clean = items.map(x => String(x || "").trim()).filter(Boolean);
+    const text = clean.join(" ");
+    if (!text) {
+      announce(t("Không tìm thấy nội dung để đọc.", "No readable passage text was found."));
+      return;
     }
+    const targetLang = normalizeLang(lang, text);
+    const voice = selectedVoice(targetLang, text);
+    const chunks = clean.flatMap(item => splitSpeechText(item));
+    window.speechSynthesis.cancel();
+    let index = 0;
+    const playNext = () => {
+      if (index >= chunks.length) {
+        announce(t("Đã đọc xong nội dung.", "Finished reading."));
+        return;
+      }
+      const utterance = new SpeechSynthesisUtterance(chunks[index++]);
+      utterance.lang = targetLang;
+      if (voice) utterance.voice = voice;
+      utterance.rate = rate;
+      utterance.onstart = () => announce(t("Đang đọc nội dung.", "Reading passage."));
+      utterance.onerror = event => announce(t("Lỗi đọc: " + event.error + ". Hãy kiểm tra giọng đọc trong cài đặt Windows.", "Speech error: " + event.error + ". Check Windows speech settings."));
+      utterance.onend = playNext;
+      window.speechSynthesis.speak(utterance);
+    };
+    // Chrome may discard speech queued immediately after cancel(); wait briefly and resume.
+    window.setTimeout(() => {
+      window.speechSynthesis.resume();
+      playNext();
+    }, 100);
+  }
+  function speak(text, lang) {
+    speakSequence([String(text || "").slice(0, 20000)], lang);
   }
   function passageText(el) {
     const clone = el.cloneNode(true);
