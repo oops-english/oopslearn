@@ -245,7 +245,7 @@ function renderQuestion(){
  $("bar").style.width=((current+1)/20*100)+"%";
  const passage=$("readingPassage");
  passage.hidden=!(current>=14&&selectedTest.passage);
- passage.textContent=passage.hidden?"":selectedTest.passage;
+ passage.textContent=passage.hidden?"":"READING PASSAGE · Đọc đoạn văn sau để trả lời câu 15–20.\n\n"+selectedTest.passage;
  const box=$("quiz");box.innerHTML="";
  const heading=document.createElement("h3");heading.textContent=q.n+". "+q.q;box.append(heading);
  q.options.forEach((option,index)=>{
@@ -279,6 +279,10 @@ const advice={
  "C1/C2":{intro:"Kết quả cho thấy khả năng xử lý nhiều nội dung nâng cao. Hãy tiếp tục duy trì độ chính xác, sự linh hoạt và vốn hiểu biết ngôn ngữ ở nhiều lĩnh vực.",items:[["Duy trì độ chính xác","Rà soát các lỗi nhỏ về kết hợp từ, sắc thái và cấu trúc câu phức."],["Mở rộng ngữ vực","Thực hành văn phong học thuật, trang trọng, bán trang trọng và giao tiếp tự nhiên."],["Đọc chuyên sâu","Đọc các văn bản dài, đa lĩnh vực; phân tích hàm ý, lập luận và lựa chọn ngôn từ."],["Đánh giá định kỳ","Làm các đề khác nhau, so sánh kết quả và chọn nội dung cần cải thiện."]]}
 };
 function showResult(){
+ if(!selectedTest||!Array.isArray(selectedTest.questions)||selectedTest.questions.length!==20){
+  alert("Đề thi chưa tải đủ dữ liệu. Vui lòng quay lại chọn đề và thử lại.");
+  return;
+ }
  const correct=selectedTest.questions.map((q,i)=>answers[i]===q.a);
  const score=correct.filter(Boolean).length,level=getLevel(score,correct),plan=advice[level];
  $("quizPanel").hidden=true;$("result").hidden=false;
@@ -296,8 +300,16 @@ function showResult(){
   row.append(h,p);if(!correct[i]&&answers[i]!==null){const yours=document.createElement("p");yours.textContent="Bạn chọn: "+letters[answers[i]]+". "+q.options[answers[i]];row.append(yours);}
   review.append(row);
  });
- localStorage.setItem("oopsEstimatedLevel",level);localStorage.setItem("oopsPlacementScore",String(score));localStorage.setItem("oopsPlacementTotal","20");localStorage.setItem("oopsPlacementTest",String(selectedTest.id));localStorage.setItem("oopsPlacementDate",new Date().toISOString());
- window.scrollTo({top:0,behavior:"smooth"});
+ try{
+  localStorage.setItem("oopsEstimatedLevel",level);
+  localStorage.setItem("oopsPlacementScore",String(score));
+  localStorage.setItem("oopsPlacementTotal","20");
+  localStorage.setItem("oopsPlacementTest",String(selectedTest.id));
+  localStorage.setItem("oopsPlacementDate",new Date().toISOString());
+ }catch(storageError){console.warn("Không lưu được tiến độ trên trình duyệt:",storageError);}
+ $("result").setAttribute("tabindex","-1");
+ $("result").scrollIntoView({behavior:"smooth",block:"start"});
+ $("result").focus({preventScroll:true});
 }
 $("back").addEventListener("click",()=>{if(current>0){current--;renderQuestion();}});
 $("next").addEventListener("click",()=>{
