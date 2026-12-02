@@ -176,8 +176,8 @@ function renderQuestionPane(){
  questionLines.forEach(raw=>{
   const line=raw.trim();
   if(!line)return;
-  const paired=line.match(/^(\\d{1,2})\\s*[-–]\\s*(\\d{1,2})\\s+(.+)$/);
-  const numbered=line.match(/^(\\d{1,2})[.)]?\\s+(.+)$/);
+  const paired=line.match(/^(\d{1,2})\s*[-–]\s*(\d{1,2})\s+(.+)$/);
+  const numbered=line.match(/^(\d{1,2})[.)]?\s+(.+)$/);
   if(paired){
    const nums=[Number(paired[1]),Number(paired[2])],block=document.createElement("div");block.className="exam-question-block";
    const stem=document.createElement("div");stem.className="exam-question-stem";stem.textContent=nums[0]+"–"+nums[1]+" "+paired[3];block.append(stem);
@@ -191,7 +191,7 @@ function renderQuestionPane(){
    const slot=document.createElement("label");slot.className="exam-inline-answer";slot.append(document.createTextNode("Answer "+n+": "),makeAnswerControl(n));block.append(slot);
    questionPane.append(block);currentBlock=block;return;
   }
-  if(currentBlock && !/^Questions?\\s+\\d+/i.test(line)){
+  if(currentBlock && !/^Questions?\s+\d+/i.test(line)){
    const continuation=document.createElement("div");continuation.className="exam-question-continuation";continuation.textContent=line;currentBlock.insertBefore(continuation,currentBlock.lastElementChild);
   }else{addText(line);currentBlock=null;}
  });
