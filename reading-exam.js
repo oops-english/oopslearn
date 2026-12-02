@@ -46,7 +46,7 @@ toolbar.insertBefore(startBtn,$("showKey"));
 const exam=document.createElement("section");
 exam.className="panel hidden";exam.id="readingExam";
 exam.innerHTML=`
- <div class="exam-head"><h2>Reading answer sheet</h2><span class="exam-timer" id="readingTimer">60:00</span></div>
+ <div class="exam-head"><h2>Reading answer sheet</h2><span class="exam-timer" id="readingTimer" aria-label="Time remaining" aria-live="off">60:00</span></div>
  <p class="exam-hint">IELTS Academic Reading · 60 minutes · 40 questions</p>
  <div class="exam-nav" id="readingNav"></div>
  <p class="exam-legend">Green = answered · Purple outline = selected</p>
@@ -62,14 +62,14 @@ function draw(){
  const nav=$("readingNav"),box=$("readingAnswers");
  nav.innerHTML="";box.innerHTML="";
  for(let n=1;n<=40;n++){
-  const b=document.createElement("button");b.type="button";b.textContent=n;
+  const b=document.createElement("button");b.type="button";b.textContent=n;b.setAttribute("aria-label","Question "+n+(answers[n]?" — answered":" — not answered"));
   if(answers[n])b.classList.add("answered");if(n===current)b.classList.add("current");
   b.addEventListener("click",()=>{current=n;draw();const input=$("reading-answer-"+n);if(input)input.focus();});
   nav.append(b);
   const label=document.createElement("label");label.className="exam-answer";label.textContent=n+".";
   const input=document.createElement("input");input.id="reading-answer-"+n;input.type="text";input.autocomplete="off";input.value=answers[n]||"";input.setAttribute("aria-label","Answer for question "+n);
   input.addEventListener("focus",()=>{current=n;nav.querySelectorAll("button").forEach((x,i)=>x.classList.toggle("current",i===n-1));});
-  input.addEventListener("input",()=>{answers[n]=input.value;nav.children[n-1].classList.toggle("answered",!!input.value.trim());});
+  input.addEventListener("input",()=>{answers[n]=input.value;nav.children[n-1].classList.toggle("answered",!!input.value.trim());nav.children[n-1].setAttribute("aria-label","Question "+n+(input.value.trim()?" — answered":" — not answered"));});
   label.append(input);box.append(label);
  }
 }
@@ -89,14 +89,14 @@ function finish(auto=false){
   if(ok)score++;review.push({n,actual,expected,ok,status:ok?"ok":"bad"});
  }
  const estimate=band(score);
- const result=$("readingResult");result.classList.remove("hidden");
+ const result=$("readingResult");result.classList.remove("hidden");result.setAttribute("role","status");result.setAttribute("aria-live","polite");result.setAttribute("aria-atomic","true");
  result.innerHTML="";
  const heading=document.createElement("h3");heading.textContent=auto?"Time is up · Test submitted":"Test submitted";
  const scoreLine=document.createElement("p");scoreLine.innerHTML="<strong>"+score+" / "+marked+"</strong> correct · Estimated Academic band: "+estimate.toFixed(1);
  const note=document.createElement("p");note.className="exam-hint";note.textContent="Band conversion is approximate. It is not an official IELTS result.";
  const list=document.createElement("div");list.className="exam-review";
  review.forEach(item=>{const row=document.createElement("div");row.className=item.status==="ok"?"ok":item.status==="bad"?"bad":"";row.textContent="Q"+item.n+": "+(item.actual||"No answer")+" · "+(item.expected===null?"Not scored (key unavailable)":item.ok?"Correct":"Key: "+item.expected.replace(/|/g," / "));list.append(row);});
- result.append(heading,scoreLine,note,list);
+ result.append(heading,scoreLine,note,list);heading.tabIndex=-1;heading.focus();
  $("readingSubmit").disabled=true;$("readingSubmit").textContent="Submitted";
  $("showKey").classList.remove("hidden");$("showKey").disabled=false;
 }
