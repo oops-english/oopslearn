@@ -1,7 +1,7 @@
 /* Oops! IELTS Writing Lab */
 (() => {
 "use strict";
-const API_URL = "PASTE_CLOUDFLARE_WORKER_URL_HERE";
+const API_URL = "https://oops-writing-ai.linhtranpham1703.workers.dev";
 const $ = id => document.getElementById(id);
 let task = "task1", timerId = null, seconds = 1200, started = false;
 const storeKey = "oops-writing-draft-v1";
