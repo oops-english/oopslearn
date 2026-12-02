@@ -885,3 +885,5 @@ body.accessible .oops-passage-tools button {
   color:#111 !important;
   border-color:#111 !important;
 }
+
+body:not(.accessible) .oops-passage-tools { display:none !important; }
