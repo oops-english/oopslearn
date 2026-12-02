@@ -112,7 +112,7 @@
     const value = String(lang || "").toLowerCase().replace(/_/g, "-");
     const hasVietnameseMarks = /[ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủụứừửữựýỳỷỹỵ]/i.test(String(text || ""));
     if (value.startsWith("en")) return value.startsWith("en-gb") ? "en-GB" : "en-US";
-    if (value.startsWith("vi")) return hasVietnameseMarks ? "vi-VN" : "en-US";
+    if (value.startsWith("vi")) return "vi-VN";
     return hasVietnameseMarks ? "vi-VN" : "en-US";
   }
   function selectedVoice(lang, text) {
@@ -212,6 +212,14 @@
       if (!getMode()) return;
       const el = targetFromEvent(event.target) || event.target;
       if (el && !el.closest?.("#oops-a11y-dock")) readTarget(el);
+    });
+    document.addEventListener("change", event => {
+      if (!getMode()) return;
+      const el = targetFromEvent(event.target);
+      if (el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) {
+        const value = textForTarget(el);
+        if (value) speak(value, el.closest("[lang]")?.getAttribute("lang") || el.lang || document.documentElement.lang || "");
+      }
     });
   }
   function stopReading() {
@@ -318,11 +326,13 @@
     bindHoverReading();
     setFontScale(fontScale); setSpacing(spacing);
     applyMode(getMode());
-    const control = $("modeBtn");
-    if (control && !control.dataset.oopsA11yBound) {
-      control.dataset.oopsA11yBound = "true";
-      control.addEventListener("click", toggleMode);
-    }
+    ["modeBtn", "accessibilityToggle"].forEach(id => {
+      const control = $(id);
+      if (control && !control.dataset.oopsA11yBound) {
+        control.dataset.oopsA11yBound = "true";
+        control.addEventListener("click", toggleMode);
+      }
+    });
     document.addEventListener("keydown", e => {
       if (e.altKey && e.key.toLowerCase() === "a") { e.preventDefault(); toggleMode(); }
       if (e.key === "Escape") stopReading();
