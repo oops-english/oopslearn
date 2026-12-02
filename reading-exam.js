@@ -43,7 +43,8 @@ style.textContent+=`
 #readingExam .exam-answer select{min-width:0;width:100%;height:39px;border:1px solid #888;border-radius:4px;padding:5px 8px;background:#fff;color:#111;font:15px Arial,sans-serif}
 body.reading-exam-active #readingExam .exam-answer select{height:39px;border-radius:4px}
 #readingExam .exam-answer input::placeholder{color:#777}
-`;\ndocument.head.append(style);
+`;
+document.head.append(style);
 const examSkin=document.createElement("style");
 examSkin.textContent=`
 body.reading-exam-active{overflow:hidden!important;background:#f5f6f7!important;color:#111!important}
