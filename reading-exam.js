@@ -67,7 +67,7 @@ body.reading-exam-active #readingExam .exam-warning{display:none!important}
 #readingExamFooter{display:none}
 body.reading-exam-active #readingExamTopbar{position:fixed!important;z-index:1100!important;top:0!important;left:0!important;right:0!important;height:68px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;padding:0 22px!important;background:#fff!important;border-bottom:1px solid #ccc!important;color:#111!important;font:600 15px Arial,sans-serif!important}
 #readingExamTopbar .exam-brand{font-size:17px!important;font-weight:800!important}
-#readingExamTopbar .exam-clock{font-size:19px!important;font-weight:700!important;font-variant-numeric:tabular-nums!important}
+#readingExamTopbar .exam-clock{font-size:19px!important;font-weight:700!important;font-variant-numeric:tabular-nums!important}#readingExamTopbar #examStartNow{min-height:38px!important;padding:0 18px!important;border:0!important;border-radius:4px!important;background:#087f70!important;color:#fff!important;font-weight:700!important;cursor:pointer!important}
 body.reading-exam-active #readingExamFooter{position:fixed!important;z-index:1100!important;left:0!important;right:0!important;bottom:0!important;height:62px!important;display:flex!important;align-items:center!important;gap:12px!important;padding:7px 18px!important;background:#f8f9fa!important;border-top:1px solid #d5d5d5!important;color:#111!important;overflow-x:auto!important}
 #readingExamFooter .footer-label{font-weight:800!important;white-space:nowrap!important}
 #readingExamFooter .footer-numbers{display:flex!important;align-items:center!important;gap:5px!important;flex:1!important;overflow-x:auto!important}
@@ -81,7 +81,7 @@ body.reading-exam-active #readingExamDivider:after{content:"↔";position:absolu
 @media(max-width:800px){body.reading-exam-active main{grid-template-columns:1fr!important;overflow:auto!important}body.reading-exam-active main>#paper{display:none!important}body.reading-exam-active main>#readingExam{grid-column:1!important}body.reading-exam-active #readingExamDivider{display:none!important}body.reading-exam-active>header p{display:none!important}}
 `;
 document.head.append(examSkin);
-const examTopbar=document.createElement("div");examTopbar.id="readingExamTopbar";examTopbar.innerHTML='<span class="exam-brand">Oops! IELTS · Reading · VOL 9 · Test '+test+'</span><span id="readingTopClock" class="exam-clock">60:00 remaining</span>';
+const examTopbar=document.createElement("div");examTopbar.id="readingExamTopbar";examTopbar.innerHTML='<span class="exam-brand">Oops! IELTS · Reading · VOL 9 · Test '+test+'</span><span id="readingTopClock" class="exam-clock">60:00</span><button id="examStartNow" type="button">Start test</button>';
 document.body.append(examTopbar);
 const examFooter=document.createElement("div");examFooter.id="readingExamFooter";examFooter.innerHTML='<span class="footer-label">Part 1</span><div class="footer-numbers" id="readingFooterNumbers"></div><button class="finish-exam" id="readingFooterFinish" aria-label="Submit test">✓</button>';
 document.body.append(examFooter);
@@ -175,12 +175,29 @@ function begin(){
  if(clock)clearInterval(clock);prepareExamContent();remaining=3600;submitted=false;current=1;answers={};timer();draw();
  document.body.classList.add("reading-exam-active");document.querySelector("main").classList.add("reading-exam-active");
  $("readingExam").classList.remove("hidden");$("key").classList.add("hidden");$("readingExamTopbar").style.display="flex";$("readingExamFooter").style.display="flex";$("readingFooterNumbers").innerHTML="";for(let n=1;n<=40;n++){const fb=document.createElement("button");fb.type="button";fb.textContent=n;fb.addEventListener("click",()=>{current=n;const inp=$("reading-answer-"+n);if(inp)inp.focus();$("readingFooterNumbers").querySelectorAll("button").forEach((x,i)=>x.classList.toggle("current",i===n-1));});$("readingFooterNumbers").append(fb);}
- $("showKey").classList.add("hidden");$("showPaper").classList.add("active");$("showKey").classList.remove("active");
+ $("showKey").classList.add("hidden");$("showPaper").classList.add("active");$("showKey").classList.remove("active");$("examStartNow").textContent="Restart test";
  startBtn.classList.add("active");startBtn.textContent="Restart timed practice";
  clock=setInterval(()=>{if(submitted)return;remaining--;timer();if(remaining<=0)finish(true);},1000);
 }
-startBtn.addEventListener("click",()=>{if(!submitted&&clock){if(confirm("Restart this test? Your current answers will be cleared."))begin();}else begin();});
+function startOrRestart(){if(!submitted&&clock){if(confirm("Restart this test? Your current answers will be cleared."))begin();}else begin();}\nstartBtn.addEventListener("click",startOrRestart);$("examStartNow").addEventListener("click",startOrRestart);
 $("readingFooterFinish").addEventListener("click",()=>$("readingSubmit").click());
 $("readingSubmit").addEventListener("click",()=>{const blank=40-Object.values(answers).filter(v=>String(v).trim()).length;if(confirm("Submit your Reading test now? "+blank+" questions are blank."))finish(false);});
 $("readingExit").addEventListener("click",()=>{if(!submitted&&!confirm("Exit timed practice? Your answers will be lost."))return;clearInterval(clock);clock=null;document.querySelector("main").classList.remove("reading-exam-active");document.body.classList.remove("reading-exam-active");exam.classList.add("hidden");$("readingExamTopbar").style.display="none";$("readingExamFooter").style.display="none";startBtn.classList.remove("active");startBtn.textContent="Start timed practice · 60:00";$("showKey").classList.remove("hidden");});
-})();
+
+/* Open directly in the computer-based Reading layout; timer starts only on user action. */
+prepareExamContent();
+draw();
+document.body.classList.add("reading-exam-active");
+document.querySelector("main").classList.add("reading-exam-active");
+exam.classList.remove("hidden");
+$("key").classList.add("hidden");
+$("readingExamTopbar").style.display="flex";
+$("readingExamFooter").style.display="flex";
+timer();
+for(let n=1;n<=40;n++){
+ const fb=document.createElement("button");fb.type="button";fb.textContent=n;
+ fb.addEventListener("click",()=>{current=n;const inp=$("reading-answer-"+n);if(inp)inp.focus();$("readingFooterNumbers").querySelectorAll("button").forEach((x,i)=>x.classList.toggle("current",i===n-1));});
+ $("readingFooterNumbers").append(fb);
+}
+$("showKey").classList.add("hidden");
+\n})();
