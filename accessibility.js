@@ -175,13 +175,29 @@
       parts.type = "button"; parts.textContent = t("Nghe từng đoạn", "Read paragraph by paragraph");
       parts.addEventListener("click", () => {
         const paragraphs = Array.from(el.querySelectorAll("p")).map(p => p.innerText.trim()).filter(Boolean);
-        speak(paragraphs.length ? paragraphs.join("\\n\\n") : passageText(el), el.closest("[lang]")?.getAttribute("lang") || "");
+        speakSequence(paragraphs.length ? paragraphs : [passageText(el)], el.closest("[lang]")?.getAttribute("lang") || "");
       });
       const stop = document.createElement("button");
       stop.type = "button"; stop.textContent = t("Dừng đọc", "Stop");
       stop.addEventListener("click", stopReading);
       tools.append(whole, parts, stop);
       el.insertBefore(tools, el.firstChild);
+    });
+  }
+  function speakSequence(items, lang) {
+    if (!("speechSynthesis" in window) || !items.length) return;
+    window.speechSynthesis.cancel();
+    const clean = items.map(x => String(x || "").trim()).filter(Boolean);
+    if (!clean.length) return;
+    const targetLang = normalizeLang(lang, clean.join(" "));
+    const voice = selectedVoice(targetLang, clean.join(" "));
+    clean.forEach((part, index) => {
+      const utterance = new SpeechSynthesisUtterance(part);
+      utterance.lang = targetLang;
+      if (voice) utterance.voice = voice;
+      utterance.rate = rate;
+      if (index === 0) utterance.onstart = () => announce(t("Đang đọc từng đoạn.", "Reading paragraph by paragraph."));
+      window.speechSynthesis.speak(utterance);
     });
   }
   function readMain() {
@@ -216,7 +232,7 @@
     } else if (tag === "SELECT") {
       const selected = el.options?.[el.selectedIndex]?.text || "";
       value = (labelled() || t("Danh sách lựa chọn", "Selection list")) + (selected ? t(", đang chọn: ", ", selected: ") + selected : "");
-    } else value = el.getAttribute("aria-label") || el.innerText || el.textContent || "";
+    } else value = (el.matches && el.matches(".passage,.reading-passage,.source,[data-reading-passage]")) ? passageText(el) : (el.getAttribute("aria-label") || el.innerText || el.textContent || "");
     return String(value).replace(/\s+/g, " ").trim().slice(0, 3000);
   }
   function readTarget(el) {
