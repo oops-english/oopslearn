@@ -887,3 +887,132 @@ body.accessible .oops-passage-tools button {
 }
 
 body:not(.accessible) .oops-passage-tools { display:none !important; }
+
+
+/* IELTS Reading paper pages: focused exam workspace */
+body:has(#paper) {
+  background: #edf4f0 !important;
+  color: #173f3a !important;
+  min-height: 100vh;
+}
+body:has(#paper) header:not(.site-header) {
+  position: relative !important;
+  display: block !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 30px 24px 27px !important;
+  text-align: center !important;
+  background: linear-gradient(115deg, #073d3b 0%, #0b5c55 58%, #128778 100%) !important;
+  color: #fff !important;
+}
+body:has(#paper) header:not(.site-header) > a:first-child {
+  position: absolute !important;
+  left: clamp(18px, 5vw, 76px) !important;
+  top: 24px !important;
+  margin: 0 !important;
+  min-height: 42px !important;
+  padding: 0 16px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  border-radius: 999px !important;
+  background: #f1f7f3 !important;
+  color: #103f3d !important;
+  border: 1px solid #c8e1d7 !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+}
+body:has(#paper) header:not(.site-header) h1 {
+  margin: 0 auto 7px !important;
+  max-width: 900px !important;
+  color: #fff !important;
+  font-size: clamp(27px, 3.5vw, 39px) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -.7px !important;
+}
+body:has(#paper) header:not(.site-header) p {
+  margin: 0 auto !important;
+  color: #dceee8 !important;
+  font-size: 14px !important;
+}
+body:has(#paper) main {
+  width: min(1240px, calc(100% - 40px)) !important;
+  max-width: 1240px !important;
+  margin: 26px auto 64px !important;
+  padding: 0 !important;
+}
+body:has(#paper) .toolbar {
+  position: sticky !important;
+  top: 10px !important;
+  z-index: 20 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-height: 68px !important;
+  padding: 11px 14px !important;
+  margin: 0 0 18px !important;
+  border: 1px solid #d6e6df !important;
+  border-radius: 18px !important;
+  background: rgba(255,255,255,.96) !important;
+  box-shadow: 0 8px 24px rgba(12,55,48,.08) !important;
+  backdrop-filter: blur(12px);
+}
+body:has(#paper) .toolbar button {
+  min-height: 44px !important;
+  padding: 0 19px !important;
+  border: 1px solid #d7e7e0 !important;
+  border-radius: 12px !important;
+  background: #edf5f1 !important;
+  color: #17443e !important;
+  font: inherit !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+}
+body:has(#paper) .toolbar button.active,
+body:has(#paper) .toolbar button[aria-pressed="true"] {
+  background: #087f70 !important;
+  border-color: #087f70 !important;
+  color: #fff !important;
+}
+body:has(#paper) .panel {
+  margin: 0 0 22px !important;
+  padding: clamp(22px, 3.2vw, 36px) !important;
+  border: 1px solid #dce9e3 !important;
+  border-radius: 22px !important;
+  background: #fff !important;
+  color: #1d3835 !important;
+  box-shadow: 0 12px 34px rgba(17,62,53,.07) !important;
+}
+body:has(#paper) .panel h2 {
+  margin: 0 0 10px !important;
+  color: #103f3d !important;
+  font-size: 25px !important;
+  font-weight: 850 !important;
+}
+body:has(#paper) .panel .note {
+  margin: 0 0 22px !important;
+  color: #607a74 !important;
+  font-size: 14px !important;
+}
+body:has(#paper) .source {
+  width: 100% !important;
+  max-width: 100% !important;
+  color: #263936 !important;
+  font-family: "Be Vietnam Pro", Arial, sans-serif !important;
+  font-size: 15.5px !important;
+  line-height: 1.85 !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+}
+body:has(#paper) .hidden { display: none !important; }
+@media (max-width: 700px) {
+  body:has(#paper) header:not(.site-header) { padding: 82px 18px 22px !important; }
+  body:has(#paper) header:not(.site-header) > a:first-child {
+    left: 18px !important; top: 18px !important;
+  }
+  body:has(#paper) main { width: calc(100% - 24px) !important; margin-top: 16px !important; }
+  body:has(#paper) .toolbar { top: 6px !important; gap: 7px !important; }
+  body:has(#paper) .toolbar button { padding: 0 13px !important; font-size: 13px !important; }
+  body:has(#paper) .panel { padding: 19px !important; border-radius: 17px !important; }
+  body:has(#paper) .source { font-size: 14px !important; line-height: 1.75 !important; }
+}
