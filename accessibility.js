@@ -147,7 +147,7 @@
   function init() {
     ensureAssistiveStructure();
     applyMode(getMode());
-    ["modeBtn", "accessibilityToggle"].forEach(id => {
+    ["modeBtn"].forEach(id => {
       const control = $(id);
       if (control && !control.dataset.oopsA11yBound) {
         control.dataset.oopsA11yBound = "true";
