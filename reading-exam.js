@@ -43,7 +43,7 @@ document.head.append(style);
 const examSkin=document.createElement("style");
 examSkin.textContent=`
 body.reading-exam-active{overflow:hidden!important;background:#f5f6f7!important;color:#111!important}
-body.reading-exam-active>header{position:fixed!important;z-index:1000!important;top:0!important;left:0!important;right:0!important;height:68px!important;min-height:68px!important;padding:8px 22px 8px 112px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;background:#fff!important;color:#111!important;border-bottom:1px solid #d5d5d5!important;box-shadow:0 1px 4px #00000012!important}
+body.reading-exam-active>header{display:none!important}
 body.reading-exam-active>header>a:first-child{display:none!important}
 body.reading-exam-active>header h1{margin:0!important;font-size:18px!important;line-height:1.25!important;color:#111!important;text-align:left!important}
 body.reading-exam-active>header p{margin:0!important;color:#222!important;font-size:14px!important;white-space:nowrap!important}
@@ -58,7 +58,7 @@ body.reading-exam-active #readingExam .exam-timer{font-size:22px!important;color
 body.reading-exam-active #readingExam .exam-hint{color:#333!important}
 body.reading-exam-active #readingExam .exam-nav{display:none!important}
 body.reading-exam-active #readingExam .exam-legend{display:none!important}
-body.reading-exam-active #readingExam .exam-answers{grid-template-columns:1fr!important;gap:9px!important}
+body.reading-exam-active #readingExam .exam-question-content{margin:8px 0 20px!important;padding:0 0 16px!important;border-bottom:1px solid #ddd!important;white-space:pre-wrap!important;font:15px/1.55 Arial,sans-serif!important;color:#111!important}body.reading-exam-active #readingExam .exam-answers{grid-template-columns:1fr!important;gap:9px!important}
 body.reading-exam-active #readingExam .exam-answer{display:grid!important;grid-template-columns:34px minmax(0,1fr)!important;align-items:center!important;gap:8px!important;font-size:14px!important;color:#111!important}
 body.reading-exam-active #readingExam .exam-answer input{height:39px!important;border:1px solid #888!important;border-radius:4px!important;background:#fff!important;color:#111!important;font-size:15px!important}
 body.reading-exam-active #readingExam .exam-actions{position:sticky!important;bottom:-34px!important;padding:12px 0!important;background:#fff!important;border-top:1px solid #ddd!important}
@@ -81,7 +81,7 @@ body.reading-exam-active #readingExamDivider:after{content:"↔";position:absolu
 @media(max-width:800px){body.reading-exam-active main{grid-template-columns:1fr!important;overflow:auto!important}body.reading-exam-active main>#paper{display:none!important}body.reading-exam-active main>#readingExam{grid-column:1!important}body.reading-exam-active #readingExamDivider{display:none!important}body.reading-exam-active>header p{display:none!important}}
 `;
 document.head.append(examSkin);
-const examTopbar=document.createElement("div");examTopbar.id="readingExamTopbar";examTopbar.innerHTML='<span class="exam-brand">Oops! IELTS · Reading</span><span id="readingTopClock" class="exam-clock">60:00 remaining</span>';
+const examTopbar=document.createElement("div");examTopbar.id="readingExamTopbar";examTopbar.innerHTML='<span class="exam-brand">Oops! IELTS · Reading · VOL 9 · Test '+test+'</span><span id="readingTopClock" class="exam-clock">60:00 remaining</span>';
 document.body.append(examTopbar);
 const examFooter=document.createElement("div");examFooter.id="readingExamFooter";examFooter.innerHTML='<span class="footer-label">Part 1</span><div class="footer-numbers" id="readingFooterNumbers"></div><button class="finish-exam" id="readingFooterFinish" aria-label="Submit test">✓</button>';
 document.body.append(examFooter);
@@ -110,6 +110,24 @@ exam.innerHTML=`
 `;
 const paper=$("paper");
 paper.insertAdjacentElement("afterend",exam);
+const originalSource=paper.querySelector(".source");
+let examContentPrepared=false;
+function prepareExamContent(){
+ if(examContentPrepared||!originalSource)return;
+ const lines=originalSource.textContent.split("\\n"),passage=[],questions=[];
+ let inQuestions=false;
+ lines.forEach(line=>{
+  if(/^PASSAGE\\s+\\d+/i.test(line.trim()))inQuestions=false;
+  if(/^Questions?\\s+\\d+/i.test(line.trim()))inQuestions=true;
+  (inQuestions?questions:passage).push(line);
+ });
+ originalSource.textContent=passage.join("\\n").trim();
+ const questionPane=document.createElement("div");
+ questionPane.className="exam-question-content";
+ questionPane.textContent=questions.join("\\n").trim();
+ $("readingAnswers").before(questionPane);
+ examContentPrepared=true;
+}
 let remaining=3600,clock=null,submitted=false,current=1,answers={};
 function draw(){
  const nav=$("readingNav"),box=$("readingAnswers");
@@ -154,7 +172,7 @@ function finish(auto=false){
  $("showKey").classList.remove("hidden");$("showKey").disabled=false;
 }
 function begin(){
- if(clock)clearInterval(clock);remaining=3600;submitted=false;current=1;answers={};timer();draw();
+ if(clock)clearInterval(clock);prepareExamContent();remaining=3600;submitted=false;current=1;answers={};timer();draw();
  document.body.classList.add("reading-exam-active");document.querySelector("main").classList.add("reading-exam-active");
  $("readingExam").classList.remove("hidden");$("key").classList.add("hidden");$("readingExamTopbar").style.display="flex";$("readingExamFooter").style.display="flex";$("readingFooterNumbers").innerHTML="";for(let n=1;n<=40;n++){const fb=document.createElement("button");fb.type="button";fb.textContent=n;fb.addEventListener("click",()=>{current=n;const inp=$("reading-answer-"+n);if(inp)inp.focus();$("readingFooterNumbers").querySelectorAll("button").forEach((x,i)=>x.classList.toggle("current",i===n-1));});$("readingFooterNumbers").append(fb);}
  $("showKey").classList.add("hidden");$("showPaper").classList.add("active");$("showKey").classList.remove("active");
