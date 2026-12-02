@@ -18,7 +18,7 @@ body.accessible{--page:#000;--surface:#101010;--ink:#fff;--muted:#F0F0F0;--line:
 @media(max-width:850px){.site-header{flex-wrap:wrap;gap:10px}.main-nav{order:3;width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.main-nav a{white-space:nowrap}.profile-layout{grid-template-columns:1fr}.sidebar-card{position:static}.sidebar-card nav{display:grid;grid-template-columns:repeat(2,1fr)}.sidebar-note{margin-top:12px}}@media(max-width:560px){main{width:calc(100% - 26px);margin:28px auto 45px}.site-header{padding:11px 14px}.panel{padding:19px}.sidebar-card{padding:18px}.save-bar{align-items:flex-start;flex-direction:column}.save-bar .btn{width:100%}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 /* Contrast fixes for profile controls */\n.side-link,.side-link span{color:#355b54!important}.side-link.active,.side-link:hover{background:#d9f1e9!important;color:#073d3b!important}.side-link.active span{color:#073d3b!important}.btn-secondary{background:#073d3b!important;color:#fff!important;border-color:#073d3b!important}.btn-secondary:hover{background:#0d5552!important;color:#fff!important}\n</style>
   
-<link rel="stylesheet" href="theme-fix.css?v=20261204-unified">
+<link rel="stylesheet" href="theme-fix.css?v=20261205-accessible">
 </head>
 <body>
 <header class="site-header"><a class="logo" href="index.html" aria-label="Oops! Home">Oops<span>!</span></a>
@@ -32,7 +32,7 @@ body.accessible{--page:#000;--surface:#101010;--ink:#fff;--muted:#F0F0F0;--line:
 <section class="panel" id="accessibility"><div class="panel-heading"><div><h2 data-en="Accessibility" data-vi="Tính năng tiếp cận">Accessibility</h2><p data-en="Choose the display mode that makes learning more comfortable." data-vi="Chọn chế độ hiển thị giúp bạn học tập thuận tiện hơn.">Choose the display mode that makes learning more comfortable.</p></div><span class="section-tag">03 / 03</span></div><div class="setting-row"><div class="setting-copy"><strong data-en="Accessible Mode" data-vi="Chế độ tiếp cận">Accessible Mode</strong><p data-en="Enable high contrast and clearer visual emphasis. Keyboard navigation and screen-reader support remain available." data-vi="Tăng độ tương phản và làm rõ các thành phần giao diện. Hỗ trợ điều hướng bằng bàn phím và trình đọc màn hình.">Enable high contrast and clearer visual emphasis. Keyboard navigation and screen-reader support remain available.</p></div><button class="switch" id="accessibilityToggle" type="button" role="switch" aria-checked="false" aria-label="Toggle Accessible Mode"></button></div></section>
 <div><div class="save-bar"><div><strong data-en="All set?" data-vi="Đã hoàn tất?">All set?</strong><p data-en="Save your changes to apply your preferences." data-vi="Lưu thay đổi để áp dụng các tùy chọn của bạn.">Save your changes to apply your preferences.</p></div><button class="btn" id="saveSettings" type="button" data-en="Save changes" data-vi="Lưu thay đổi">Save changes</button></div><p id="saveMessage" role="status" aria-live="polite"></p></div>
 </div></div></main><footer>Oops! — Make mistakes. Make progress.</footer>
-<script src="accessibility.js"></script><script src="settings.js"></script>
+<script src="accessibility.js?v=20261205-accessible"></script><script src="settings.js"></script>
 <script>
 (()=>{'use strict';
 const PROFILE_KEY='oopsProfileSettings';
