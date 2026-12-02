@@ -26,13 +26,6 @@ main{width:min(1160px,90%);margin:auto;padding:48px 0 76px}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:38px 0 17px}
 .section-head h2{font:700 22px Lexend,sans-serif;margin:0;color:#f4f8f5}
 .section-head p{margin:4px 0 0;color:#9eb8ae;font-size:13px}
-.search-wrap{position:relative;margin:20px 0 18px}
-.search-wrap:before{content:"⌕";position:absolute;left:18px;top:50%;transform:translateY(-55%);font-size:27px;color:#6b8980;pointer-events:none}
-.search-wrap input{width:100%;padding:17px 20px 17px 52px;border:1px solid #cbded5;border-radius:15px;font:inherit;font-size:14px;background:#f7fbf8;color:#163d3b;outline-offset:3px;box-shadow:0 8px 25px #0001}
-.filters{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 23px}
-.filters button{border:1px solid #42635d;background:#143b37;color:#d9e9e2;border-radius:999px;padding:10px 17px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.2s}
-.filters button:hover{border-color:var(--mint);color:#fff}
-.filters button.active{background:var(--mint);border-color:var(--mint);color:#073d3b;box-shadow:0 5px 18px #43c7b633}
 .exam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .exam-card{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;min-height:260px;background:linear-gradient(145deg,#f1f8f1,#e4f1e8);color:var(--ink);padding:27px;border-radius:22px;border:1px solid #d2e6dc;box-shadow:0 12px 30px #0002;transition:transform .22s,box-shadow .22s}
 .exam-card:before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;background:linear-gradient(90deg,#39bda9,#a5ddc9)}
@@ -44,10 +37,7 @@ main{width:min(1160px,90%);margin:auto;padding:48px 0 76px}
 .exam-card p{color:var(--muted);font-size:13px;line-height:1.75;margin:0 0 22px;max-width:480px}
 .exam-card a{display:inline-flex;align-items:center;gap:9px;margin-top:auto;text-decoration:none;background:#073d3b;color:white;border-radius:12px;padding:11px 16px;font-size:13px;font-weight:800;transition:.2s}
 .exam-card a:hover{background:#0b5b51;transform:translateY(-1px)}
-.empty{padding:28px;border:1px dashed #55736b;border-radius:18px;color:#b9cbc5;text-align:center;grid-column:1/-1}
-.note{display:flex;gap:13px;align-items:flex-start;margin-top:17px;padding:17px 19px;border:1px solid #ffffff18;background:#12352f;border-radius:15px;color:#c9ddd5;font-size:12px}
-.note strong{display:block;color:#f0f8f4;margin-bottom:2px;font-size:13px}
-.note-icon{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:10px;background:#ffffff12;color:#f4c85c;font-weight:800}
+.exam-card .coming-label{display:inline-flex;align-items:center;margin-top:auto;background:#dce9e2;color:#60766d;border-radius:12px;padding:11px 16px;font-size:13px;font-weight:800}
 footer{text-align:center;padding:25px;color:#a9bbb5;border-top:1px solid #ffffff12;font-size:13px}
 [hidden]{display:none!important}
 body.accessible .hero,body.accessible .exam-card,body.accessible .note{border:2px solid #ffeb3b}
@@ -62,16 +52,12 @@ body.accessible .exam-card a{background:#ffeb3b;color:#000}
 <main>
 <section class="hero"><div class="eyebrow">PRACTICE WITH PURPOSE</div><h1>Ôn thi cùng Oops!</h1><p>Lựa chọn mục tiêu ôn tập phù hợp và tìm tài liệu luyện tập theo nhóm kỳ thi, môn học hoặc chủ đề.</p><div class="hero-note"><span>✓</span> Học có mục tiêu · Luyện tập có định hướng</div></section>
 <div class="section-head"><div><h2>Chọn mục tiêu ôn tập</h2><p>Chọn nhóm kỳ thi để khám phá khu vực tài liệu tương ứng.</p></div></div>
-<div class="search-wrap"><input id="examSearch" type="search" placeholder="Tìm đề thi, môn học, chủ đề..." aria-label="Tìm đề thi, môn học, chủ đề"></div>
-<div class="filters" role="group" aria-label="Lọc loại kỳ thi"><button class="active" data-filter="all">Tất cả</button><button data-filter="hsg">Ôn thi HSG</button><button data-filter="thpt">Ôn thi THPT</button></div>
 <section class="exam-grid" id="examGrid" aria-live="polite">
-<article class="exam-card" data-kind="hsg" data-search="hsg học sinh giỏi đề luyện tập chuyên đề"><div class="card-top"><span class="tag">HỌC SINH GIỎI</span><span class="card-symbol" aria-hidden="true">🏆</span></div><h2>Ôn thi HSG</h2><p>Khu vực tổng hợp đề thi, chuyên đề và tài liệu ôn luyện dành cho mục tiêu học sinh giỏi.</p><a href="#hsg-materials">Xem khu vực HSG →</a></article>
+<article class="exam-card" data-kind="hsg" data-search="hsg học sinh giỏi đề luyện tập chuyên đề"><div class="card-top"><span class="tag">HỌC SINH GIỎI</span><span class="card-symbol" aria-hidden="true">🏆</span></div><h2>Ôn thi HSG</h2><p>Khu vực tổng hợp đề thi, chuyên đề và tài liệu ôn luyện dành cho mục tiêu học sinh giỏi.</p><span class="coming-label">Đang cập nhật</span></article>
 <article class="exam-card" data-kind="thpt" data-search="thpt tốt nghiệp trung học phổ thông đề minh họa luyện đề"><div class="card-top"><span class="tag">THPT</span><span class="card-symbol" aria-hidden="true">📚</span></div><h2>Ôn thi THPT</h2><p>Khu vực luyện tập theo dạng đề, chủ đề và mục tiêu kỳ thi THPT.</p><a href="thpt-hub.html">Xem khu vực THPT →</a></article>
 <div class="empty" id="noResults" hidden>Không tìm thấy nội dung phù hợp. Thử từ khóa khác nhé.</div>
 </section>
-<div class="note" id="hsg-materials"><span class="note-icon">i</span><div><strong>Kho tài liệu HSG</strong>Nội dung và tài liệu ôn luyện sẽ được cập nhật tại khu vực này.</div></div>
+</div>
 
 </main><footer>Oops! — Make mistakes. Make progress.</footer>
-<script>
-(()=>{const input=document.getElementById('examSearch'),cards=[...document.querySelectorAll('.exam-card')],buttons=[...document.querySelectorAll('[data-filter]')],empty=document.getElementById('noResults');let filter='all';function render(){const q=input.value.trim().toLocaleLowerCase('vi');let count=0;cards.forEach(card=>{const matchKind=filter==='all'||card.dataset.kind===filter;const matchText=(card.dataset.search+' '+card.innerText).toLocaleLowerCase('vi').includes(q);card.hidden=!(matchKind&&matchText);if(!card.hidden)count++;});empty.hidden=count>0;}input.addEventListener('input',render);buttons.forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;buttons.forEach(x=>x.classList.toggle('active',x===b));render();}));render();})();
-</script><script src="accessibility.js"></script></body></html>
+<script src="accessibility.js"></script></body></html>
