@@ -283,11 +283,12 @@ function showResult(){
   alert("Đề thi chưa tải đủ dữ liệu. Vui lòng quay lại chọn đề và thử lại.");
   return;
  }
- const correct=selectedTest.questions.map((q,i)=>answers[i]===q.a);
+ const correct=selectedTest.questions.map((q,i)=>answers[i]!==null&&answers[i]===q.a);
+ const unanswered=answers.filter(a=>a===null).length;
  const score=correct.filter(Boolean).length,level=getLevel(score,correct),plan=advice[level];
  $("quizPanel").hidden=true;$("result").hidden=false;
  $("scoreResult").textContent=score+" / 20";$("levelResult").textContent=level;
- $("description").textContent="Bạn trả lời đúng "+score+" trên 20 câu trong Test "+selectedTest.id+". Trình độ dưới đây là mức ước tính theo thang quy đổi trong tài liệu, không thay thế chứng chỉ CEFR chính thức.";
+ $("description").textContent="Bạn trả lời đúng "+score+" trên 20 câu trong Test "+selectedTest.id+". "+(unanswered?"Bạn chưa trả lời "+unanswered+" câu. ":"")+"Trình độ dưới đây là mức ước tính theo thang quy đổi trong tài liệu, không thay thế chứng chỉ CEFR chính thức.";
  $("roadmapSummary").textContent=plan.intro;
  const list=$("adviceList");list.innerHTML="";
  plan.items.forEach(([title,desc])=>{const item=document.createElement("article");item.className="advice-item";const h=document.createElement("strong");h.textContent=title;const p=document.createElement("p");p.textContent=desc;item.append(h,p);list.append(item);});
@@ -297,7 +298,7 @@ function showResult(){
   const row=document.createElement("div");row.className="answer-review-item";
   const h=document.createElement("strong");h.textContent="Câu "+q.n+" · "+q.level+" · "+(correct[i]?"Đúng":"Cần ôn tập");
   const p=document.createElement("p");p.textContent="Đáp án đúng: "+letters[q.a]+". "+q.options[q.a];
-  row.append(h,p);if(!correct[i]&&answers[i]!==null){const yours=document.createElement("p");yours.textContent="Bạn chọn: "+letters[answers[i]]+". "+q.options[answers[i]];row.append(yours);}
+  row.append(h,p);if(answers[i]===null){const yours=document.createElement("p");yours.textContent="Bạn chưa trả lời câu này.";row.append(yours);}else if(!correct[i]){const yours=document.createElement("p");yours.textContent="Bạn chọn: "+letters[answers[i]]+". "+q.options[answers[i]];row.append(yours);}
   review.append(row);
  });
  try{
@@ -313,8 +314,9 @@ function showResult(){
 }
 $("back").addEventListener("click",()=>{if(current>0){current--;renderQuestion();}});
 $("next").addEventListener("click",()=>{
+ if(current===19){showResult();return;}
  if(answers[current]===null){alert("Please select an answer before continuing.");return;}
- if(current<19){current++;renderQuestion();}else{showResult();}
+ current++;renderQuestion();
 });
 $("exitTest").addEventListener("click",()=>{$("quizPanel").hidden=true;$("testPicker").hidden=false;window.scrollTo({top:0,behavior:"smooth"});});
 $("retake").addEventListener("click",()=>startTest(selectedTest.id));
