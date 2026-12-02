@@ -179,7 +179,7 @@
       const selected = el.options?.[el.selectedIndex]?.text || "";
       value = (labelled() || t("Danh sách lựa chọn", "Selection list")) + (selected ? t(", đang chọn: ", ", selected: ") + selected : "");
     } else value = el.getAttribute("aria-label") || el.innerText || el.textContent || "";
-    return String(value).replace(/\s+/g, " ").trim().slice(0, 500);
+    return String(value).replace(/\s+/g, " ").trim().slice(0, 3000);
   }
   function readTarget(el) {
     if (!getMode()) return;
@@ -192,7 +192,7 @@
   }
   function targetFromEvent(target) {
     if (!(target instanceof Element)) return null;
-    return target.closest("h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,blockquote,summary,label,button,a,img,input,textarea,select,[role='heading'],[role='button'],[role='option'],[role='radio'],[role='checkbox'],[data-speech]");
+    return target.closest("h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,blockquote,summary,label,button,a,img,input,textarea,select,[role='heading'],[role='button'],[role='option'],[role='radio'],.source,.passage,.reading-passage,.question,.exam-review,.review-row,[role='checkbox'],[data-speech]");
   }
   function bindHoverReading() {
     document.addEventListener("pointerover", event => {
