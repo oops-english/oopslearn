@@ -1,39 +1,101 @@
 (function () {
   "use strict";
   const STORAGE_KEY = "oopsAccessibleMode";
-  const PROFILE_KEY = "oopsAccessibilityProfile"; // 'blind', 'deaf', 'dyslexia', 'all'
   const TTS_RATE_KEY = "oopsTtsRate";
-
-  let currentProfile = localStorage.getItem(PROFILE_KEY) || "all";
   let ttsRate = parseFloat(localStorage.getItem(TTS_RATE_KEY)) || 1.0;
+  let cachedVoices = [];
 
-  function loadMode() {
-    try { return localStorage.getItem(STORAGE_KEY) === "true"; }
-    catch (_) { return false; }
+  function loadVoices() {
+    if (!("speechSynthesis" in window)) return;
+    cachedVoices = window.speechSynthesis.getVoices() || [];
+  }
+  if ("speechSynthesis" in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
   }
 
-  function isVietnamese() {
+  // Chọn giọng bản ngữ chuẩn nhất trên máy (ưu tiên giọng Microsoft / Google tự nhiên)
+  function pickBestVoice(langCode) {
+    if (!cachedVoices.length) loadVoices();
+    const target = langCode.toLowerCase();
+    const matches = cachedVoices.filter(v => v.lang.toLowerCase().replace("_", "-").startsWith(target));
+    if (!matches.length) return null;
+    return (
+      matches.find(v => /natural|online|google|hoaimy|namminh|an\b|aria|jenny/i.test(v.name)) ||
+      matches[0]
+    );
+  }
+
+  function isVietnameseText(str) {
+    return /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(str) ||
+           /\b(và|của|là|trong|cho|với|các|bài|câu|học|tập|ngữ|pháp|từ|vựng|trang|chủ|chế|độ)\b/i.test(str);
+  }
+
+  // Tách câu song ngữ thành từng đoạn Việt - Anh riêng biệt để đọc không bị lớ
+  function splitBilingualSegments(text) {
+    const clean = String(text || "").replace(/\s+/g, " ").trim();
+    if (!clean) return [];
+    // Tách theo dấu ngoặc đơn hoặc dấu gạch ngang ngăn cách Anh - Việt
+    const parts = clean.split(/(\([^)]+\)|[–—|·])/).map(s => s.trim()).filter(Boolean);
+    const segments = [];
+
+    parts.forEach(part => {
+      if (/^[–—|·]$/.test(part)) return;
+      const stripped = part.replace(/^\(|\)$/g, "").trim();
+      if (!stripped) return;
+      const lang = isVietnameseText(stripped) ? "vi-VN" : "en-US";
+      if (segments.length && segments[segments.length - 1].lang === lang) {
+        segments[segments.length - 1].text += ", " + stripped;
+      } else {
+        segments.push({ text: stripped, lang });
+      }
+    });
+    return segments.length ? segments : [{ text: clean, lang: isVietnameseText(clean) ? "vi-VN" : "en-US" }];
+  }
+
+  function speakText(text, forceLang) {
+    if (!("speechSynthesis" in window) || !text) return;
+    window.speechSynthesis.cancel();
+
+    const segments = forceLang
+      ? [{ text: String(text).trim(), lang: forceLang }]
+      : splitBilingualSegments(text);
+
+    segments.forEach(seg => {
+      if (!seg.text) return;
+      const utt = new SpeechSynthesisUtterance(seg.text);
+      utt.lang = seg.lang;
+      utt.rate = ttsRate;
+      const voice = pickBestVoice(seg.lang.slice(0, 2));
+      if (voice) utt.voice = voice;
+      window.speechSynthesis.speak(utt);
+    });
+  }
+
+  function loadMode() {
+    try { return localStorage.getItem(STORAGE_KEY) === "true"; } catch (_) { return false; }
+  }
+
+  function isPageVi() {
     return (document.documentElement.lang || "").toLowerCase().startsWith("vi");
   }
 
   function modeLabel(enabled) {
-    const vi = isVietnamese();
+    const vi = isPageVi();
     return enabled ? (vi ? "Chế độ thường" : "Normal Mode") : (vi ? "Chế độ tiếp cận" : "Accessible Mode");
   }
 
-  // 1. HỆ THỐNG ĐỌC VĂN BẢN THÔNG MINH (WEB SPEECH API CHO NGƯỜI KHIẾM THỊ)
-  function speakText(text, lang = "en-US") {
-    if (!("speechSynthesis" in window) || !text) return;
-    window.speechSynthesis.cancel(); // Dừng câu đang đọc dở
-    const utterance = new SpeechSynthesisUtterance(text.trim());
-    utterance.lang = lang;
-    utterance.rate = ttsRate;
-    window.speechSynthesis.speak(utterance);
+  function handleElementFocus(e) {
+    const el = e.target;
+    if (!el || el.closest("#oops-a11y-dock")) return;
+    const textToRead = el.getAttribute("aria-label") || el.innerText || el.placeholder || el.alt;
+    if (textToRead && textToRead.length < 300) {
+      speakText(textToRead);
+    }
   }
 
-  // Tự động đọc khi người khiếm thị di chuyển chuột hoặc bấm phím Tab vào phần tử
   function bindAutoScreenReader(active) {
-    if (active && (currentProfile === "blind" || currentProfile === "all")) {
+    if (active) {
       document.addEventListener("focusin", handleElementFocus);
     } else {
       document.removeEventListener("focusin", handleElementFocus);
@@ -41,124 +103,38 @@
     }
   }
 
-  function handleElementFocus(e) {
-    const el = e.target;
-    if (!el || el.closest("#oops-a11y-dock")) return;
-    const textToRead = el.getAttribute("aria-label") || el.innerText || el.placeholder || el.alt;
-    if (textToRead && textToRead.length < 250) {
-      // Nhận diện tự động tiếng Việt hay tiếng Anh để chọn giọng đọc chuẩn
-      const hasVietnamese = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(textToRead);
-      speakText(textToRead, hasVietnamese ? "vi-VN" : "en-US");
-    }
-  }
-
-  // 2. PHẢN HỒI TRỰC QUAN CHO NGƯỜI KHIẾM THÍNH (VISUAL CUES & SUBTITLE BANNER)
-  function triggerVisualCue(message, type = "info") {
-    if (!loadMode() || (currentProfile !== "deaf" && currentProfile !== "all")) return;
-    let banner = document.getElementById("oops-visual-cue-banner");
-    if (!banner) {
-      banner = document.createElement("div");
-      banner.id = "oops-visual-cue-banner";
-      banner.style.cssText = `
-        position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
-        z-index: 10000; padding: 12px 24px; border-radius: 50px;
-        font-weight: 700; font-size: 16px; box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-        transition: opacity 0.3s ease; pointer-events: none;
-      `;
-      document.body.appendChild(banner);
-    }
-    const colors = {
-      success: "background: #10B981; color: #fff; border: 3px solid #065F46;",
-      error: "background: #EF4444; color: #fff; border: 3px solid #7F1D1D;",
-      info: "background: #1E293B; color: #FACC15; border: 3px solid #FACC15;"
-    };
-    banner.style.cssText += colors[type] || colors.info;
-    banner.textContent = "🔔 " + message;
-    banner.style.opacity = "1";
-    clearTimeout(banner._timer);
-    banner._timer = setTimeout(() => { banner.style.opacity = "0"; }, 3000);
-  }
-
-  // 3. BẢNG ĐIỀU KHIỂN NỔI ĐA HỒ SƠ (FLOATING ACCESSIBILITY DOCK)
-  function renderAccessibilityDock(active) {
+  function renderDock(active) {
     let dock = document.getElementById("oops-a11y-dock");
-    if (!active) {
-      if (dock) dock.remove();
-      return;
-    }
+    if (!active) { if (dock) dock.remove(); return; }
     if (dock) return;
 
     dock = document.createElement("div");
     dock.id = "oops-a11y-dock";
-    dock.setAttribute("role", "region");
-    dock.setAttribute("aria-label", "Bảng điều khiển hỗ trợ tiếp cận");
-    dock.style.cssText = `
-      position: fixed; bottom: 20px; right: 20px; z-index: 9999;
-      background: #0F172A; color: #F8FAFC; border: 2px solid #FACC15;
-      border-radius: 16px; padding: 14px; width: 290px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.4); font-family: system-ui, sans-serif;
-    `;
-
-    dock.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <strong style="color:#FACC15; font-size:14px;">♿ Hồ sơ Tiếp cận (Alt+A)</strong>
-        <button id="oops-dock-close" aria-label="Đóng bảng điều khiển" style="background:none; border:none; color:#fff; cursor:pointer; font-size:16px;">✕</button>
-      </div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:10px;">
-        <button class="oops-prof-btn" data-prof="all" style="padding:6px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:600;">Toàn diện</button>
-        <button class="oops-prof-btn" data-prof="blind" style="padding:6px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:600;">👁️ Khiếm thị</button>
-        <button class="oops-prof-btn" data-prof="deaf" style="padding:6px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:600;">👂 Khiếm thính</button>
-        <button class="oops-prof-btn" data-prof="dyslexia" style="padding:6px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:600;">📖 Khó đọc</button>
-      </div>
-      <div style="display:flex; align-items:center; justify-content:space-between; font-size:12px; border-top:1px solid #334155; padding-top:8px;">
-        <span>Tốc độ đọc: <b id="oops-rate-val">${ttsRate}x</b></span>
-        <div>
-          <button id="oops-rate-down" aria-label="Giảm tốc độ đọc" style="padding:2px 8px; border-radius:4px; cursor:pointer;">-</button>
-          <button id="oops-rate-up" aria-label="Tăng tốc độ đọc" style="padding:2px 8px; border-radius:4px; cursor:pointer;">+</button>
-        </div>
-      </div>
-    `;
+    dock.style.cssText = "position:fixed;bottom:18px;right:18px;z-index:9999;background:#0f172a;color:#fff;border:2px solid #facc15;border-radius:14px;padding:12px 14px;font-family:system-ui,sans-serif;font-size:13px;box-shadow:0 10px 28px rgba(0,0,0,.45)";
+    dock.innerHTML =
+      '<div style="font-weight:800;color:#facc15;margin-bottom:6px">♿ Hỗ trợ Thị lực (Alt+A)</div>' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px">' +
+        '<span>Tốc độ đọc: <b id="oops-rate-val">' + ttsRate + 'x</b></span>' +
+        '<div>' +
+          '<button id="oops-rate-down" type="button" style="padding:2px 9px;cursor:pointer;font-weight:700">-</button> ' +
+          '<button id="oops-rate-up" type="button" style="padding:2px 9px;cursor:pointer;font-weight:700">+</button>' +
+        '</div>' +
+      '</div>';
     document.body.appendChild(dock);
 
-    // Cập nhật trạng thái nút hồ sơ
-    function updateProfileButtons() {
-      dock.querySelectorAll(".oops-prof-btn").forEach(btn => {
-        const isSelected = btn.dataset.prof === currentProfile;
-        btn.style.background = isSelected ? "#FACC15" : "#1E293B";
-        btn.style.color = isSelected ? "#0F172A" : "#F8FAFC";
-        btn.style.border = isSelected ? "2px solid #fff" : "1px solid #475569";
-      });
-      document.body.dataset.a11yProfile = currentProfile;
-    }
-    updateProfileButtons();
-
-    dock.querySelectorAll(".oops-prof-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        currentProfile = btn.dataset.prof;
-        localStorage.setItem(PROFILE_KEY, currentProfile);
-        updateProfileButtons();
-        bindAutoScreenReader(true);
-        const names = { all: "Toàn diện", blind: "Hỗ trợ khiếm thị", deaf: "Hỗ trợ khiếm thính", dyslexia: "Hỗ trợ khó đọc" };
-        speakText("Đã chuyển sang chế độ " + names[currentProfile], "vi-VN");
-        triggerVisualCue("Chế độ: " + names[currentProfile], "info");
-      });
-    });
-
-    dock.querySelector("#oops-rate-up").addEventListener("click", () => {
-      ttsRate = Math.min(2.0, +(ttsRate + 0.2).toFixed(1));
+    dock.querySelector("#oops-rate-up").addEventListener("click", function () {
+      ttsRate = Math.min(1.8, +(ttsRate + 0.1).toFixed(1));
       localStorage.setItem(TTS_RATE_KEY, ttsRate);
       dock.querySelector("#oops-rate-val").textContent = ttsRate + "x";
       speakText("Tốc độ đọc " + ttsRate, "vi-VN");
     });
 
-    dock.querySelector("#oops-rate-down").addEventListener("click", () => {
-      ttsRate = Math.max(0.6, +(ttsRate - 0.2).toFixed(1));
+    dock.querySelector("#oops-rate-down").addEventListener("click", function () {
+      ttsRate = Math.max(0.6, +(ttsRate - 0.1).toFixed(1));
       localStorage.setItem(TTS_RATE_KEY, ttsRate);
       dock.querySelector("#oops-rate-val").textContent = ttsRate + "x";
       speakText("Tốc độ đọc " + ttsRate, "vi-VN");
     });
-
-    dock.querySelector("#oops-dock-close").addEventListener("click", () => dock.remove());
   }
 
   function applyMode(enabled) {
@@ -177,30 +153,15 @@
     const switchControl = document.getElementById("accessibilityToggle");
     if (switchControl) {
       switchControl.setAttribute("aria-checked", String(active));
-      switchControl.setAttribute("aria-label", active ? "Tắt chế độ tiếp cận" : "Bật chế độ tiếp cận");
     }
-
-    let status = document.getElementById("oops-accessibility-status");
-    if (!status) {
-      status = document.createElement("span");
-      status.id = "oops-accessibility-status";
-      status.className = "oops-visually-hidden";
-      status.setAttribute("role", "status");
-      status.setAttribute("aria-live", "polite");
-      document.body.appendChild(status);
-    }
-
-    const announcement = modeLabel(active) + (isVietnamese() ? " đã được kích hoạt." : " enabled.");
-    status.textContent = announcement;
 
     bindAutoScreenReader(active);
-    renderAccessibilityDock(active);
-    if (active) {
-      speakText(announcement, isVietnamese() ? "vi-VN" : "en-US");
-      triggerVisualCue(announcement, "info");
-    }
+    renderDock(active);
 
-    document.dispatchEvent(new CustomEvent("oops:accessibility-changed", { detail: { enabled: active, profile: currentProfile } }));
+    if (active) {
+      speakText(isPageVi() ? "Đã bật chế độ tiếp cận." : "Accessible mode enabled.", isPageVi() ? "vi-VN" : "en-US");
+    }
+    document.dispatchEvent(new CustomEvent("oops:accessibility-changed", { detail: { enabled: active } }));
   }
 
   function setMode(enabled) {
@@ -210,48 +171,20 @@
 
   function toggleMode() { setMode(!loadMode()); }
 
-  function addSkipLink() {
-    if (document.querySelector(".oops-skip-link")) return;
-    const main = document.querySelector("main") || document.querySelector('[role="main"]');
-    if (!main) return;
-    if (!main.id) main.id = "main-content";
-    if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
-    const link = document.createElement("a");
-link.className = "oops-skip-link";
-link.href = "#" + main.id;
-link.textContent = isVietnamese() ? "Bỏ qua đến nội dung chính" : "Skip to main content";
-link.addEventListener("click", () => main.focus({ preventScroll: true }));
-document.body.insertBefore(link, document.body.firstChild);
-}
-// 4. PHÍM TẮT TOÀN CỤC CHO NGƯỜI KHIẾM THỊ (ALT + A: BẬT/TẮT, ALT + S: ĐỌC LẠI)
-function bindGlobalShortcuts() {
-document.addEventListener("keydown", (e) => {
-if (e.altKey && e.key.toLowerCase() === "a") {
-e.preventDefault();
-toggleMode();
-}
-if (e.altKey && e.key.toLowerCase() === "s" && loadMode()) {
-e.preventDefault();
-const focused = document.activeElement;
-if (focused) handleElementFocus({ target: focused });
-}
-});
-}
-function init() {
-applyMode(loadMode());
-addSkipLink();
-bindGlobalShortcuts();
-const button = document.getElementById("modeBtn");
-if (button && !button.dataset.accessibilityBound) {
-button.dataset.accessibilityBound = "true";
-button.addEventListener("click", toggleMode);
-}
-}
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-else init();
-window.OopsAccessibility = {
-applyMode, loadMode, toggleMode, setMode,
-speakText, triggerVisualCue
-};
-})();
+  function init() {
+    applyMode(loadMode());
+    const button = document.getElementById("modeBtn");
+    if (button && !button.dataset.accessibilityBound) {
+      button.dataset.accessibilityBound = "true";
+      button.addEventListener("click", toggleMode);
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e.altKey && e.key.toLowerCase() === "a") { e.preventDefault(); toggleMode(); }
+    });
+  }
 
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+
+  window.OopsAccessibility = { applyMode, loadMode, toggleMode, setMode, speakText };
+})();
