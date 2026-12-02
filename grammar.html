@@ -233,5 +233,39 @@ html, body { min-height:100%; background:#0d1d1b !important; }
 body:not(.accessible) { background:#0d1d1b !important; background-color:#0d1d1b !important; background-image:none !important; }
 body.accessible { background:#000 !important; background-color:#000 !important; }
 </style>
+
+<style id="oops-grammar-visual-fix">
+/* Repair contrast issues visible on the live Grammar page */
+html body:not(.accessible) #main-content .section-title,
+html body:not(.accessible) #main-content h2.section-title { color:#f4f8f5 !important; }
+html body:not(.accessible) #main-content .filter-bar {
+  background:#e9f4e9 !important; border-color:#c9ddd3 !important;
+}
+html body:not(.accessible) #main-content .topic-pills button.topic-pill {
+  background:#dcebe2 !important; background-color:#dcebe2 !important;
+  color:#103f3d !important; border:1px solid #b9d9cc !important;
+  opacity:1 !important; text-shadow:none !important; box-shadow:none !important;
+}
+html body:not(.accessible) #main-content .topic-pills button.topic-pill.active {
+  background:#073d3b !important; background-color:#073d3b !important;
+  color:#ffffff !important; border-color:#43c7b6 !important;
+}
+html body:not(.accessible) #main-content .topic-pills button.topic-pill:hover {
+  background:#cce9dc !important; color:#073d3b !important; border-color:#43c7b6 !important;
+}
+html body:not(.accessible) #main-content .cefr-card:not(.active) {
+  background:#e9f4e9 !important; color:#103f3d !important;
+}
+html body:not(.accessible) #main-content .cefr-card:not(.active) .cefr-progress {color:#526e68 !important}
+html body:not(.accessible) #main-content .lesson-card {
+  background:#e9f4e9 !important; color:#103f3d !important;
+}
+html body:not(.accessible) #main-content .lesson-card .lesson-title {color:#103f3d !important}
+html body.accessible #main-content .section-title {color:#ffffff !important}
+html body.accessible #main-content .filter-bar,
+html body.accessible #main-content .topic-pills button.topic-pill {
+  background:#111 !important; color:#fff !important; border:2px solid #ffeb3b !important;
+}
+</style>
 </body>
 </html>
