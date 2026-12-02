@@ -122,7 +122,14 @@
     const target = normalizeLang(lang, text).toLowerCase();
     const matches = voices.filter(v => String(v.lang || "").toLowerCase().replace(/_/g, "-").startsWith(target.slice(0, 2)));
     if (!matches.length) return null;
-    return matches.find(v => /microsoft.*(jenny|aria|guy|sara|david)|natural|online/i.test(v.name)) || matches.find(v => /en[-_]gb/i.test(v.lang)) || matches[0];
+    // A manually selected voice is used only for matching-language content.
+    // This prevents a saved Vietnamese voice from speaking English passages.
+    if (key !== "auto-vi" && /^\\d+$/.test(key)) {
+      const chosen = voices[Number(key)];
+      if (chosen && String(chosen.lang || "").toLowerCase().replace(/_/g, "-").startsWith(target.slice(0, 2))) return chosen;
+    }
+    if (target === "en-gb") return matches.find(v => /en[-_]gb/i.test(v.lang) && /microsoft.*(jenny|aria|guy|sara|david)|natural|online/i.test(v.name)) || matches.find(v => /en[-_]gb/i.test(v.lang)) || matches.find(v => /natural|online/i.test(v.name)) || matches[0];
+    return matches.find(v => /microsoft.*(hoai.?my|an|nam)|natural|online/i.test(v.name)) || matches[0];
   }
   function speak(text, lang) {
     if (!("speechSynthesis" in window) || !text) {
@@ -145,6 +152,37 @@
         ? t("Chưa tìm thấy giọng đọc tiếng Việt. Hãy cài giọng Tiếng Việt trên Windows.", "No Vietnamese voice found. Install a Vietnamese voice in Windows.")
         : t("Chưa tìm thấy giọng đọc tiếng Anh. Hãy cài English (United States) hoặc English (United Kingdom) trong Windows.", "No English voice found. Install English (United States) or English (United Kingdom) in Windows."));
     }
+  }
+  function passageText(el) {
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll(".oops-passage-tools,button,script,style").forEach(x => x.remove());
+    return String(clone.innerText || clone.textContent || "").replace(/\\s+/g, " ").trim();
+  }
+  function installPassageTools(root) {
+    (root || document).querySelectorAll(".passage,.reading-passage,.source,[data-reading-passage]").forEach((el, index) => {
+      if (el.dataset.oopsPassageTools) return;
+      const content = passageText(el);
+      if (!content || content.length < 80) return;
+      el.dataset.oopsPassageTools = "true";
+      const tools = document.createElement("div");
+      tools.className = "oops-passage-tools";
+      tools.setAttribute("role", "group");
+      tools.setAttribute("aria-label", t("Công cụ nghe đoạn đọc", "Passage listening controls"));
+      const whole = document.createElement("button");
+      whole.type = "button"; whole.textContent = t("Nghe toàn bài", "Read full passage");
+      whole.addEventListener("click", () => speak(passageText(el), el.closest("[lang]")?.getAttribute("lang") || ""));
+      const parts = document.createElement("button");
+      parts.type = "button"; parts.textContent = t("Nghe từng đoạn", "Read paragraph by paragraph");
+      parts.addEventListener("click", () => {
+        const paragraphs = Array.from(el.querySelectorAll("p")).map(p => p.innerText.trim()).filter(Boolean);
+        speak(paragraphs.length ? paragraphs.join("\\n\\n") : passageText(el), el.closest("[lang]")?.getAttribute("lang") || "");
+      });
+      const stop = document.createElement("button");
+      stop.type = "button"; stop.textContent = t("Dừng đọc", "Stop");
+      stop.addEventListener("click", stopReading);
+      tools.append(whole, parts, stop);
+      el.insertBefore(tools, el.firstChild);
+    });
   }
   function readMain() {
     if (!getMode()) return;
@@ -260,7 +298,7 @@
     dock.innerHTML =
       '<div class="oops-a11y-heading"><div class="oops-a11y-heading-copy"><strong class="oops-a11y-title">' + t("Hỗ trợ tiếp cận", "Accessibility") + '</strong><span class="oops-a11y-hint">' + t("Rê chuột hoặc nhấn Tab để nghe", "Hover or press Tab to listen") + '</span></div><button type="button" id="oops-a11y-expand" class="oops-a11y-expand" aria-expanded="false">' + t("Mở", "Open") + ' +</button></div>' +
       '<div class="oops-a11y-content"><div class="oops-a11y-group"><span class="oops-a11y-label">' + t("Đọc nội dung", "Read aloud") + '</span><div class="oops-a11y-controls">' +
-      '<button type="button" id="oops-test-voice">' + t("Thử giọng Việt", "Test Vietnamese") + '</button><button type="button" id="oops-test-english">' + t("Thử giọng Anh", "Test English") + '</button><button type="button" id="oops-stop-reading">' + t("■ Dừng", "■ Stop") + '</button>' +
+      '<button type="button" id="oops-test-voice">' + t("Thử giọng Việt", "Test Vietnamese") + '</button><button type="button" id="oops-test-english">' + t("Thử giọng Anh-Anh", "Test British English") + '</button><button type="button" id="oops-stop-reading">' + t("■ Dừng", "■ Stop") + '</button>' +
       '<button type="button" id="oops-rate-down" aria-label="' + t("Giảm tốc độ đọc", "Decrease reading speed") + '">−</button><span id="oops-rate-val" aria-live="polite">' + rate.toFixed(1) + '×</span><button type="button" id="oops-rate-up" aria-label="' + t("Tăng tốc độ đọc", "Increase reading speed") + '">+</button></div>' +
       '<label class="oops-a11y-voice-label" for="oops-voice-select">' + t("Giọng đọc", "Voice") + '</label><select id="oops-voice-select" aria-describedby="oops-voice-note"></select><p id="oops-voice-note" class="oops-a11y-note"></p></div>' +
       '<div class="oops-a11y-group"><span class="oops-a11y-label">' + t("Hiển thị", "Display") + '</span><div class="oops-a11y-controls">' +
@@ -274,7 +312,7 @@
       e.currentTarget.textContent = expanded ? t("Thu gọn", "Close") + " −" : t("Mở", "Open") + " +";
     });
     $("oops-test-voice").addEventListener("click", () => speak("Xin chào! Đây là giọng đọc tiếng Việt của Oops. Bạn có thể điều chỉnh tốc độ đọc trong bảng công cụ tiếp cận.", "vi-VN"));
-    $("oops-test-english").addEventListener("click", () => speak("Welcome to Oops! Learn English step by step, improve your pronunciation, and make progress every day.", "en-US"));
+    $("oops-test-english").addEventListener("click", () => speak("Welcome to Oops! Learn English step by step, improve your pronunciation, and make progress every day.", "en-GB"));
     $("oops-stop-reading").addEventListener("click", stopReading);
     $("oops-rate-up").addEventListener("click", () => changeRate(.1));
     $("oops-rate-down").addEventListener("click", () => changeRate(-.1));
@@ -324,6 +362,11 @@
   function toggleMode() { setMode(!getMode()); }
   function init() {
     ensureAssistiveStructure();
+    installPassageTools(document);
+    const passageObserver = new MutationObserver(records => records.forEach(record => record.addedNodes.forEach(node => {
+      if (node.nodeType === 1) installPassageTools(node);
+    })));
+    passageObserver.observe(document.body, { childList: true, subtree: true });
     bindHoverReading();
     setFontScale(fontScale); setSpacing(spacing);
     applyMode(getMode());
