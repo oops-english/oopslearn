@@ -218,17 +218,23 @@
     dock = document.createElement("section");
     dock.id = "oops-a11y-dock";
     dock.setAttribute("aria-label", t("Bảng công cụ hỗ trợ tiếp cận", "Accessibility control panel"));
+    dock.classList.add("is-collapsed");
     dock.innerHTML =
-      '<div class="oops-a11y-heading"><strong class="oops-a11y-title">' + t("Công cụ tiếp cận", "Accessibility tools") + '</strong><span class="oops-a11y-hint">' + t("Có thể dùng phím Tab để di chuyển", "Use Tab to move between controls") + '</span></div>' +
-      '<div class="oops-a11y-group"><span class="oops-a11y-label">' + t("Đọc nội dung", "Read aloud") + '</span><div class="oops-a11y-controls">' +
+      '<div class="oops-a11y-heading"><div class="oops-a11y-heading-copy"><strong class="oops-a11y-title">' + t("Hỗ trợ tiếp cận", "Accessibility") + '</strong><span class="oops-a11y-hint">' + t("Rê chuột hoặc nhấn Tab để nghe", "Hover or press Tab to listen") + '</span></div><button type="button" id="oops-a11y-expand" class="oops-a11y-expand" aria-expanded="false">' + t("Mở", "Open") + ' +</button></div>' +
+      '<div class="oops-a11y-content"><div class="oops-a11y-group"><span class="oops-a11y-label">' + t("Đọc nội dung", "Read aloud") + '</span><div class="oops-a11y-controls">' +
       '<button type="button" id="oops-test-voice">' + t("Thử giọng Việt", "Test Vietnamese") + '</button><button type="button" id="oops-test-english">' + t("Thử giọng Anh", "Test English") + '</button><button type="button" id="oops-stop-reading">' + t("■ Dừng", "■ Stop") + '</button>' +
       '<button type="button" id="oops-rate-down" aria-label="' + t("Giảm tốc độ đọc", "Decrease reading speed") + '">−</button><span id="oops-rate-val" aria-live="polite">' + rate.toFixed(1) + '×</span><button type="button" id="oops-rate-up" aria-label="' + t("Tăng tốc độ đọc", "Increase reading speed") + '">+</button></div>' +
       '<label class="oops-a11y-voice-label" for="oops-voice-select">' + t("Giọng đọc", "Voice") + '</label><select id="oops-voice-select" aria-describedby="oops-voice-note"></select><p id="oops-voice-note" class="oops-a11y-note"></p></div>' +
       '<div class="oops-a11y-group"><span class="oops-a11y-label">' + t("Hiển thị", "Display") + '</span><div class="oops-a11y-controls">' +
       '<button type="button" id="oops-font-down">A−</button><span id="oops-font-val">' + Math.round(fontScale * 100) + '%</span><button type="button" id="oops-font-up">A+</button>' +
       '<button type="button" id="oops-space-toggle">' + t("Giãn dòng", "Line spacing") + '</button><span id="oops-space-val">' + (spacing > 1 ? t("Rộng", "Wide") : t("Chuẩn", "Normal")) + '</span>' +
-      '<button type="button" id="oops-underline-toggle" aria-pressed="false">' + t("Gạch chân liên kết", "Underline links") + '</button><button type="button" id="oops-a11y-reset">' + t("Đặt lại", "Reset") + '</button></div></div>';
+      '<button type="button" id="oops-underline-toggle" aria-pressed="false">' + t("Gạch chân liên kết", "Underline links") + '</button><button type="button" id="oops-a11y-reset">' + t("Đặt lại", "Reset") + '</button></div></div></div>';
     document.body.appendChild(dock);
+    $("oops-a11y-expand").addEventListener("click", e => {
+      const expanded = dock.classList.toggle("is-collapsed") === false;
+      e.currentTarget.setAttribute("aria-expanded", String(expanded));
+      e.currentTarget.textContent = expanded ? t("Thu gọn", "Close") + " −" : t("Mở", "Open") + " +";
+    });
     $("oops-test-voice").addEventListener("click", () => speak("Xin chào! Đây là giọng đọc tiếng Việt của Oops. Bạn có thể điều chỉnh tốc độ đọc trong bảng công cụ tiếp cận.", "vi-VN"));
     $("oops-test-english").addEventListener("click", () => speak("Welcome to Oops! Learn English step by step, improve your pronunciation, and make progress every day.", "en-US"));
     $("oops-stop-reading").addEventListener("click", stopReading);
