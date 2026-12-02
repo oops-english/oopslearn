@@ -31,6 +31,17 @@
   const voiceKey = () => { try { return localStorage.getItem(VOICE_KEY) || "auto-vi"; } catch (_) { return "auto-vi"; } };
 
   function ensureAssistiveStructure() {
+    // Exam pages are standalone and may not include the site's shared mode toggle.
+    if (!$("modeBtn") && !$("accessibilityToggle")) {
+      const toggle = document.createElement("button");
+      toggle.id = "modeBtn";
+      toggle.type = "button";
+      toggle.className = "oops-a11y-mode-toggle";
+      toggle.textContent = label(getMode());
+      toggle.setAttribute("aria-pressed", String(getMode()));
+      toggle.setAttribute("aria-label", label(getMode()));
+      document.body.appendChild(toggle);
+    }
     const main = document.querySelector("main") || document.querySelector('[role="main"]');
     if (main) {
       if (!main.id) main.id = "main-content";
