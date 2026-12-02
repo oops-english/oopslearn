@@ -6,7 +6,8 @@
   const SPACE_KEY = "oopsA11ySpacing";
   const VOICE_KEY = "oopsA11yVoice";
   let rate = 1, fontScale = 1, spacing = 1;
-  let autoReadTimer = null;
+  let hoverReadTimer = null;
+  let lastHoverTarget = null;
   try {
     rate = Math.min(1.8, Math.max(0.6, parseFloat(localStorage.getItem(RATE_KEY)) || 1));
     fontScale = Math.min(1.5, Math.max(1, parseFloat(localStorage.getItem(FONT_KEY)) || 1));
@@ -123,20 +124,56 @@
     if (!getMode()) return;
     const main = document.querySelector("main") || document.querySelector('[role="main"]');
     if (!main) return;
-    const clone = main.cloneNode(true);
-    clone.querySelectorAll("button,input,select,textarea,script,style,.oops-visually-hidden,.oops-a11y-skip,.no-speech,[aria-hidden='true']").forEach(n => n.remove());
-    const text = (clone.innerText || clone.textContent || "").replace(/\s+/g, " ").trim();
-    if (text) speak(text, "vi-VN");
+    const first = main.querySelector("h1,h2,h3,p,[role='heading']");
+    if (first) readTarget(first);
   }
-  function scheduleAutoRead() {
-    if (autoReadTimer) { clearTimeout(autoReadTimer); autoReadTimer = null; }
+  function textForTarget(el) {
+    if (!el || el.closest("#oops-a11y-dock") || el.closest(".oops-skip-link")) return "";
+    const tag = el.tagName;
+    if (/^(SCRIPT|STYLE|NOSCRIPT|SVG|PATH|INPUT|TEXTAREA|SELECT|OPTION)$/.test(tag)) return "";
+    if (el.getAttribute("aria-hidden") === "true" || el.closest("[aria-hidden='true']")) return "";
+    let value = "";
+    if (tag === "IMG") value = el.getAttribute("alt") || "";
+    else value = el.getAttribute("aria-label") || el.innerText || el.textContent || "";
+    return String(value).replace(/\s+/g, " ").trim().slice(0, 500);
+  }
+  function readTarget(el) {
+    if (!getMode()) return;
+    const value = textForTarget(el);
+    if (!value) return;
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    // Speak immediately during the user's mode-toggle click so Chromium
-    // recognizes the action as user-initiated audio playback.
-    if (getMode()) readMain();
+    const lang = el.closest("[lang]")?.getAttribute("lang") || el.lang ||
+      document.documentElement.lang || "vi-VN";
+    speak(value, lang);
+  }
+  function targetFromEvent(target) {
+    if (!(target instanceof Element)) return null;
+    return target.closest("h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,blockquote,summary,label,button,a,img,[role='heading'],[role='button'],[role='option'],[role='radio'],[role='checkbox'],[data-speech]");
+  }
+  function bindHoverReading() {
+    document.addEventListener("pointerover", event => {
+      if (!getMode()) return;
+      const el = targetFromEvent(event.target);
+      if (!el || el === lastHoverTarget || (event.relatedTarget instanceof Node && el.contains(event.relatedTarget))) return;
+      lastHoverTarget = el;
+      if (hoverReadTimer) clearTimeout(hoverReadTimer);
+      hoverReadTimer = setTimeout(() => readTarget(el), 180);
+    });
+    document.addEventListener("pointerout", event => {
+      const next = targetFromEvent(event.relatedTarget);
+      if (!next || next !== lastHoverTarget) {
+        if (hoverReadTimer) { clearTimeout(hoverReadTimer); hoverReadTimer = null; }
+      }
+    });
+    document.addEventListener("focusin", event => {
+      if (!getMode()) return;
+      const el = targetFromEvent(event.target) || event.target;
+      if (el && !el.closest?.("#oops-a11y-dock")) readTarget(el);
+    });
   }
   function stopReading() {
-    if (autoReadTimer) { clearTimeout(autoReadTimer); autoReadTimer = null; }
+    if (hoverReadTimer) { clearTimeout(hoverReadTimer); hoverReadTimer = null; }
+    lastHoverTarget = null;
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     announce(t("Đã dừng đọc.", "Reading stopped."));
   }
@@ -216,8 +253,8 @@
       if (id === "modeBtn") { control.setAttribute("aria-label", label(active)); control.textContent = label(active); }
     });
     renderDock(active);
-    if (active) scheduleAutoRead(); else stopReading();
-    announce(active ? t("Đã bật chế độ tiếp cận. Trang sẽ tự động đọc nội dung.", "Accessible mode enabled. The page will be read automatically.") : t("Đã tắt chế độ tiếp cận.", "Accessible mode disabled."));
+    if (!active) stopReading();
+    announce(active ? t("Đã bật chế độ tiếp cận. Di chuột hoặc dùng phím Tab đến nội dung để nghe đọc.", "Accessible mode enabled. Hover over content or use Tab to hear it read.") : t("Đã tắt chế độ tiếp cận.", "Accessible mode disabled."));
     document.dispatchEvent(new CustomEvent("oops:accessibility-changed", { detail: { enabled: active } }));
   }
   function setMode(enabled) {
@@ -228,6 +265,7 @@
   function toggleMode() { setMode(!getMode()); }
   function init() {
     ensureAssistiveStructure();
+    bindHoverReading();
     setFontScale(fontScale); setSpacing(spacing);
     applyMode(getMode());
     const control = $("modeBtn");
