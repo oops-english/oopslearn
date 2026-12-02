@@ -114,17 +114,17 @@ const originalSource=paper.querySelector(".source");
 let examContentPrepared=false;
 function prepareExamContent(){
  if(examContentPrepared||!originalSource)return;
- const lines=originalSource.textContent.split("\\n"),passage=[],questions=[];
+ const lines=originalSource.textContent.split("\n"),passage=[],questions=[];
  let inQuestions=false;
  lines.forEach(line=>{
-  if(/^PASSAGE\\s+\\d+/i.test(line.trim()))inQuestions=false;
-  if(/^Questions?\\s+\\d+/i.test(line.trim()))inQuestions=true;
+  if(/^PASSAGE\s+\d+/i.test(line.trim()))inQuestions=false;
+  if(/^Questions?\s+\d+/i.test(line.trim()))inQuestions=true;
   (inQuestions?questions:passage).push(line);
  });
- originalSource.textContent=passage.join("\\n").trim();
+ originalSource.textContent=passage.join("\n").trim();
  const questionPane=document.createElement("div");
  questionPane.className="exam-question-content";
- questionPane.textContent=questions.join("\\n").trim();
+ questionPane.textContent=questions.join("\n").trim();
  $("readingAnswers").before(questionPane);
  examContentPrepared=true;
 }
