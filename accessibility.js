@@ -2,13 +2,25 @@
   "use strict";
   const MODE_KEY = "oopsAccessibleMode";
   const RATE_KEY = "oopsTtsRate";
-  let rate = 1;
-  try { rate = Math.min(1.8, Math.max(0.6, parseFloat(localStorage.getItem(RATE_KEY)) || 1)); } catch (_) {}
-
-  const $ = (id) => document.getElementById(id);
-  const isVi = () => (document.documentElement.lang || "vi").toLowerCase().startsWith("vi");
-  const label = (on) => on ? (isVi() ? "Chế độ thường" : "Normal Mode") : (isVi() ? "Chế độ tiếp cận" : "Accessible Mode");
+  const FONT_KEY = "oopsA11yFont";
+  const SPACE_KEY = "oopsA11ySpacing";
+  const VOICE_KEY = "oopsA11yVoice";
+  let rate = 1, fontScale = 1, spacing = 1;
+  try {
+    rate = Math.min(1.8, Math.max(0.6, parseFloat(localStorage.getItem(RATE_KEY)) || 1));
+    fontScale = Math.min(1.5, Math.max(1, parseFloat(localStorage.getItem(FONT_KEY)) || 1));
+    spacing = Math.min(1.5, Math.max(1, parseFloat(localStorage.getItem(SPACE_KEY)) || 1));
+  } catch (_) {}
+  const $ = id => document.getElementById(id);
+  const uiVi = () => {
+    try { return (localStorage.getItem("oopsLang") || document.documentElement.lang || "vi").toLowerCase().startsWith("vi"); }
+    catch (_) { return (document.documentElement.lang || "vi").toLowerCase().startsWith("vi"); }
+  };
+  const t = (vi, en) => uiVi() ? vi : en;
+  const label = on => on ? t("Chế độ thường", "Normal Mode") : t("Chế độ tiếp cận", "Accessible Mode");
   const getMode = () => { try { return localStorage.getItem(MODE_KEY) === "true"; } catch (_) { return false; } };
+  const getVoices = () => ("speechSynthesis" in window ? window.speechSynthesis.getVoices() : []);
+  const voiceKey = () => { try { return localStorage.getItem(VOICE_KEY) || "auto-vi"; } catch (_) { return "auto-vi"; } };
 
   function ensureAssistiveStructure() {
     const main = document.querySelector("main") || document.querySelector('[role="main"]');
@@ -20,16 +32,11 @@
         skip = document.createElement("a");
         skip.className = "oops-skip-link";
         skip.href = "#" + main.id;
-        skip.textContent = isVi() ? "Bỏ qua điều hướng, đến nội dung chính" : "Skip navigation, go to main content";
+        skip.textContent = t("Bỏ qua điều hướng, đến nội dung chính", "Skip navigation, go to main content");
         document.body.insertBefore(skip, document.body.firstChild);
-      } else {
-        skip.href = "#" + main.id;
-      }
-      skip.addEventListener("click", () => {
-        window.setTimeout(() => { try { main.focus(); } catch (_) {} }, 0);
-      });
+      } else skip.href = "#" + main.id;
+      skip.addEventListener("click", () => setTimeout(() => main.focus(), 0));
     }
-
     if (!$("oops-a11y-announcer")) {
       const live = document.createElement("div");
       live.id = "oops-a11y-announcer";
@@ -39,8 +46,7 @@
       live.setAttribute("aria-atomic", "true");
       document.body.appendChild(live);
     }
-
-    document.querySelectorAll("button, a, input, select, textarea").forEach((el) => {
+    document.querySelectorAll("button, a, input, select, textarea").forEach(el => {
       if (!el.hasAttribute("aria-label") && !el.getAttribute("aria-labelledby")) {
         const title = el.getAttribute("title");
         const text = (el.innerText || el.value || "").trim();
@@ -48,93 +54,148 @@
       }
     });
   }
+  function announce(message) { const live = $("oops-a11y-announcer"); if (live) live.textContent = message; }
 
-  function getVoices() {
-    if (!("speechSynthesis" in window)) return [];
-    return window.speechSynthesis.getVoices() || [];
-  }
-  function voiceFor(lang) {
+  function voiceLabel(v) { return v.name + " — " + v.lang; }
+  function refreshVoiceOptions() {
+    const select = $("oops-voice-select");
+    if (!select) return;
     const voices = getVoices();
-    const prefix = lang.toLowerCase();
-    return voices.find(v => v.lang.toLowerCase().replace("_", "-").startsWith(prefix)) || null;
+    const saved = voiceKey();
+    select.innerHTML = "";
+    const auto = document.createElement("option");
+    auto.value = "auto-vi";
+    auto.textContent = t("Tự động — Tiếng Việt", "Automatic — Vietnamese");
+    select.appendChild(auto);
+    voices.forEach((v, i) => {
+      const option = document.createElement("option");
+      option.value = String(i);
+      option.textContent = voiceLabel(v);
+      select.appendChild(option);
+    });
+    select.value = saved;
+    if (select.value !== saved) select.value = "auto-vi";
+    const viVoice = voices.some(v => /^vi([_-]|$)/i.test(v.lang));
+    const note = $("oops-voice-note");
+    if (note) {
+      note.textContent = viVoice
+        ? t("Đã tìm thấy giọng đọc tiếng Việt trên thiết bị.", "A Vietnamese voice is available on this device.")
+        : t("Thiết bị chưa cung cấp giọng đọc tiếng Việt. Hãy cài giọng Tiếng Việt trong Cài đặt Windows > Thời gian & ngôn ngữ > Ngôn ngữ & khu vực > Tùy chọn ngôn ngữ > Văn bản thành giọng nói, sau đó mở lại trang.", "No Vietnamese system voice was found. Install a Vietnamese speech voice in your device settings, then reload this page.");
+      note.classList.toggle("is-warning", !viVoice);
+    }
+  }
+  function selectedVoice() {
+    const voices = getVoices(), key = voiceKey();
+    if (key !== "auto-vi" && /^\d+$/.test(key)) return voices[Number(key)] || null;
+    return voices.find(v => /^vi([_-]|$)/i.test(v.lang)) || null;
   }
   function speak(text, lang) {
     if (!("speechSynthesis" in window) || !text) {
-      announce(isVi() ? "Trình duyệt không hỗ trợ đọc văn bản." : "Text-to-speech is not supported by this browser.");
+      announce(t("Trình duyệt này không hỗ trợ đọc văn bản.", "Text-to-speech is not supported by this browser."));
       return;
     }
     window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(String(text).slice(0, 3500));
-    utterance.lang = lang || (isVi() ? "vi-VN" : "en-US");
-    utterance.rate = rate;
-    const voice = voiceFor(utterance.lang.slice(0, 2));
+    const utterance = new SpeechSynthesisUtterance(String(text).slice(0, 7000));
+    const voice = selectedVoice();
+    utterance.lang = voice ? voice.lang : (lang || "vi-VN");
     if (voice) utterance.voice = voice;
+    utterance.rate = rate;
+    utterance.onstart = () => announce(t("Đang đọc nội dung.", "Reading page content."));
+    utterance.onerror = event => announce(t("Không thể phát giọng đọc (" + event.error + "). Kiểm tra giọng đọc trong cài đặt thiết bị.", "Speech playback failed (" + event.error + "). Check your device speech settings."));
     window.speechSynthesis.speak(utterance);
-  }
-  function announce(message) {
-    const live = $("oops-a11y-announcer");
-    if (live) live.textContent = message;
+    if (!voice && !getVoices().some(v => /^vi([_-]|$)/i.test(v.lang))) {
+      announce(t("Chưa tìm thấy giọng đọc tiếng Việt. Trình duyệt có thể đọc bằng giọng mặc định không chuẩn tiếng Việt; hãy cài giọng Tiếng Việt trên Windows.", "No Vietnamese voice found. The browser may use a non-Vietnamese default voice; install a Vietnamese system voice."));
+    }
   }
   function readMain() {
     const main = document.querySelector("main") || document.querySelector('[role="main"]');
     if (!main) return;
     const clone = main.cloneNode(true);
-    clone.querySelectorAll("button,input,select,textarea,script,style,.oops-visually-hidden").forEach(n => n.remove());
+    clone.querySelectorAll("button,input,select,textarea,script,style,.oops-visually-hidden,.oops-a11y-skip,.no-speech,[aria-hidden='true']").forEach(n => n.remove());
     const text = (clone.innerText || clone.textContent || "").replace(/\s+/g, " ").trim();
-    if (text) speak(text);
+    if (text) speak(text, "vi-VN");
   }
   function stopReading() {
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    announce(isVi() ? "Đã dừng đọc." : "Reading stopped.");
-  }
-
-  function renderDock(active) {
-    let dock = $("oops-a11y-dock");
-    if (!active) { if (dock) dock.remove(); stopReading(); return; }
-    if (dock) return;
-    dock = document.createElement("section");
-    dock.id = "oops-a11y-dock";
-    dock.setAttribute("aria-label", isVi() ? "Công cụ hỗ trợ tiếp cận" : "Accessibility tools");
-    dock.innerHTML =
-      '<strong class="oops-a11y-title">' + (isVi() ? "Hỗ trợ tiếp cận" : "Accessibility tools") + '</strong>' +
-      '<div class="oops-a11y-controls">' +
-      '<button type="button" id="oops-read-main">' + (isVi() ? "Đọc nội dung" : "Read page") + '</button>' +
-      '<button type="button" id="oops-stop-reading">' + (isVi() ? "Dừng đọc" : "Stop") + '</button>' +
-      '<button type="button" id="oops-rate-down" aria-label="Giảm tốc độ đọc">−</button>' +
-      '<span id="oops-rate-val" aria-live="polite">' + rate.toFixed(1) + '×</span>' +
-      '<button type="button" id="oops-rate-up" aria-label="Tăng tốc độ đọc">+</button>' +
-      '</div>';
-    document.body.appendChild(dock);
-    $("oops-read-main").addEventListener("click", readMain);
-    $("oops-stop-reading").addEventListener("click", stopReading);
-    $("oops-rate-up").addEventListener("click", () => changeRate(0.1));
-    $("oops-rate-down").addEventListener("click", () => changeRate(-0.1));
+    announce(t("Đã dừng đọc.", "Reading stopped."));
   }
   function changeRate(delta) {
     rate = Math.min(1.8, Math.max(0.6, +(rate + delta).toFixed(1)));
     try { localStorage.setItem(RATE_KEY, String(rate)); } catch (_) {}
-    const value = $("oops-rate-val");
-    if (value) value.textContent = rate.toFixed(1) + "×";
-    announce((isVi() ? "Tốc độ đọc " : "Reading speed ") + rate.toFixed(1));
+    const value = $("oops-rate-val"); if (value) value.textContent = rate.toFixed(1) + "×";
+    announce(t("Tốc độ đọc ", "Reading speed ") + rate.toFixed(1));
   }
-
+  function setFontScale(value) {
+    fontScale = Math.min(1.5, Math.max(1, value));
+    document.documentElement.style.setProperty("--oops-a11y-font-scale", String(fontScale));
+    try { localStorage.setItem(FONT_KEY, String(fontScale)); } catch (_) {}
+    const valueEl = $("oops-font-val"); if (valueEl) valueEl.textContent = Math.round(fontScale * 100) + "%";
+    announce(t("Cỡ chữ ", "Text size ") + Math.round(fontScale * 100) + "%");
+  }
+  function setSpacing(value) {
+    spacing = value >= 1.4 ? 1.5 : 1;
+    document.documentElement.style.setProperty("--oops-a11y-line-scale", String(spacing));
+    try { localStorage.setItem(SPACE_KEY, String(spacing)); } catch (_) {}
+    const valueEl = $("oops-space-val"); if (valueEl) valueEl.textContent = spacing > 1 ? t("Rộng", "Wide") : t("Chuẩn", "Normal");
+    announce(t("Khoảng cách dòng ", "Line spacing ") + (spacing > 1 ? t("rộng", "wide") : t("chuẩn", "normal")));
+  }
+  function renderDock(active) {
+    let dock = $("oops-a11y-dock");
+    if (!active) { if (dock) dock.remove(); stopReading(); return; }
+    if (dock) { refreshVoiceOptions(); return; }
+    dock = document.createElement("section");
+    dock.id = "oops-a11y-dock";
+    dock.setAttribute("aria-label", t("Bảng công cụ hỗ trợ tiếp cận", "Accessibility control panel"));
+    dock.innerHTML =
+      '<div class="oops-a11y-heading"><strong class="oops-a11y-title">' + t("Công cụ tiếp cận", "Accessibility tools") + '</strong><span class="oops-a11y-hint">' + t("Có thể dùng phím Tab để di chuyển", "Use Tab to move between controls") + '</span></div>' +
+      '<div class="oops-a11y-group"><span class="oops-a11y-label">' + t("Đọc nội dung", "Read aloud") + '</span><div class="oops-a11y-controls">' +
+      '<button type="button" id="oops-read-main">' + t("▶ Đọc trang", "▶ Read page") + '</button><button type="button" id="oops-stop-reading">' + t("■ Dừng", "■ Stop") + '</button>' +
+      '<button type="button" id="oops-rate-down" aria-label="' + t("Giảm tốc độ đọc", "Decrease reading speed") + '">−</button><span id="oops-rate-val" aria-live="polite">' + rate.toFixed(1) + '×</span><button type="button" id="oops-rate-up" aria-label="' + t("Tăng tốc độ đọc", "Increase reading speed") + '">+</button></div>' +
+      '<label class="oops-a11y-voice-label" for="oops-voice-select">' + t("Giọng đọc", "Voice") + '</label><select id="oops-voice-select" aria-describedby="oops-voice-note"></select><p id="oops-voice-note" class="oops-a11y-note"></p></div>' +
+      '<div class="oops-a11y-group"><span class="oops-a11y-label">' + t("Hiển thị", "Display") + '</span><div class="oops-a11y-controls">' +
+      '<button type="button" id="oops-font-down">A−</button><span id="oops-font-val">' + Math.round(fontScale * 100) + '%</span><button type="button" id="oops-font-up">A+</button>' +
+      '<button type="button" id="oops-space-toggle">' + t("Giãn dòng", "Line spacing") + '</button><span id="oops-space-val">' + (spacing > 1 ? t("Rộng", "Wide") : t("Chuẩn", "Normal")) + '</span>' +
+      '<button type="button" id="oops-underline-toggle" aria-pressed="false">' + t("Gạch chân liên kết", "Underline links") + '</button><button type="button" id="oops-a11y-reset">' + t("Đặt lại", "Reset") + '</button></div></div>';
+    document.body.appendChild(dock);
+    $("oops-read-main").addEventListener("click", readMain);
+    $("oops-stop-reading").addEventListener("click", stopReading);
+    $("oops-rate-up").addEventListener("click", () => changeRate(.1));
+    $("oops-rate-down").addEventListener("click", () => changeRate(-.1));
+    $("oops-font-up").addEventListener("click", () => setFontScale(fontScale + .1));
+    $("oops-font-down").addEventListener("click", () => setFontScale(fontScale - .1));
+    $("oops-space-toggle").addEventListener("click", () => setSpacing(spacing > 1 ? 1 : 1.5));
+    $("oops-underline-toggle").addEventListener("click", e => {
+      const on = !document.body.classList.contains("oops-links-underlined");
+      document.body.classList.toggle("oops-links-underlined", on);
+      e.currentTarget.setAttribute("aria-pressed", String(on));
+      announce(on ? t("Đã bật gạch chân liên kết.", "Link underlining enabled.") : t("Đã tắt gạch chân liên kết.", "Link underlining disabled."));
+    });
+    $("oops-a11y-reset").addEventListener("click", () => {
+      setFontScale(1); setSpacing(1);
+      document.body.classList.remove("oops-links-underlined");
+      const b = $("oops-underline-toggle"); if (b) b.setAttribute("aria-pressed", "false");
+      announce(t("Đã đặt lại tùy chọn hiển thị.", "Display preferences reset."));
+    });
+    $("oops-voice-select").addEventListener("change", e => {
+      try { localStorage.setItem(VOICE_KEY, e.target.value); } catch (_) {}
+      const v = selectedVoice();
+      announce(v ? t("Đã chọn giọng ", "Selected voice ") + v.name : t("Đang dùng lựa chọn tự động tiếng Việt.", "Using automatic Vietnamese voice selection."));
+    });
+    setFontScale(fontScale); setSpacing(spacing); refreshVoiceOptions();
+  }
   function applyMode(enabled) {
     const active = Boolean(enabled);
     if (!document.body) return;
     document.body.classList.toggle("accessible", active);
     document.body.dataset.accessibleMode = active ? "on" : "off";
     document.documentElement.classList.toggle("accessible-mode", active);
-    ["modeBtn"].forEach(id => {
-      const control = $(id);
-      if (!control) return;
+    ["modeBtn", "accessibilityToggle"].forEach(id => {
+      const control = $(id); if (!control) return;
       control.setAttribute(control.getAttribute("role") === "switch" ? "aria-checked" : "aria-pressed", String(active));
-      if (id === "modeBtn") {
-        control.setAttribute("aria-label", label(active));
-        control.textContent = label(active);
-      }
+      if (id === "modeBtn") { control.setAttribute("aria-label", label(active)); control.textContent = label(active); }
     });
     renderDock(active);
-    announce(active ? (isVi() ? "Đã bật chế độ tiếp cận." : "Accessible mode enabled.") : (isVi() ? "Đã tắt chế độ tiếp cận." : "Accessible mode disabled."));
+    announce(active ? t("Đã bật chế độ tiếp cận.", "Accessible mode enabled.") : t("Đã tắt chế độ tiếp cận.", "Accessible mode disabled."));
     document.dispatchEvent(new CustomEvent("oops:accessibility-changed", { detail: { enabled: active } }));
   }
   function setMode(enabled) {
@@ -143,21 +204,20 @@
     applyMode(active);
   }
   function toggleMode() { setMode(!getMode()); }
-
   function init() {
     ensureAssistiveStructure();
+    setFontScale(fontScale); setSpacing(spacing);
     applyMode(getMode());
-    ["modeBtn"].forEach(id => {
-      const control = $(id);
-      if (control && !control.dataset.oopsA11yBound) {
-        control.dataset.oopsA11yBound = "true";
-        control.addEventListener("click", toggleMode);
-      }
-    });
+    const control = $("modeBtn");
+    if (control && !control.dataset.oopsA11yBound) {
+      control.dataset.oopsA11yBound = "true";
+      control.addEventListener("click", toggleMode);
+    }
     document.addEventListener("keydown", e => {
       if (e.altKey && e.key.toLowerCase() === "a") { e.preventDefault(); toggleMode(); }
       if (e.key === "Escape") stopReading();
     });
+    if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = refreshVoiceOptions;
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
