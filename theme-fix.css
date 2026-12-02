@@ -568,6 +568,7 @@ body.accessible a{color:#ffeb3b!important;text-decoration:underline!important;te
    ========================================================= */
 html.accessible-mode {
   --oops-a11y-font-scale: 1;
+  font-size: calc(16px * var(--oops-a11y-font-scale, 1)) !important;
   --oops-a11y-line-scale: 1;
   scroll-behavior: auto !important;
 }
@@ -582,7 +583,7 @@ body.accessible {
   --a11y-focus: #ffed63;
   background: var(--a11y-bg) !important;
   color: var(--a11y-text) !important;
-  font-size: calc(16px * var(--oops-a11y-font-scale, 1)) !important;
+  font-size: 1rem !important;
   line-height: calc(1.75 * var(--oops-a11y-line-scale, 1)) !important;
 }
 body.accessible :is(header, .site-header, .topbar, nav, footer, .hero, .intro, .page-hero, .hero-card,
