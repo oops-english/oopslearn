@@ -106,7 +106,7 @@
   }
   function selectedVoice(lang, text) {
     const voices = getVoices(), key = voiceKey();
-    if (key !== "auto-vi" && /^\\d+$/.test(key)) return voices[Number(key)] || null;
+    if (key !== "auto-vi" && /^\d+$/.test(key)) return voices[Number(key)] || null;
     const target = normalizeLang(lang, text).toLowerCase();
     const matches = voices.filter(v => String(v.lang || "").toLowerCase().replace(/_/g, "-").startsWith(target.slice(0, 2)));
     if (!matches.length) return null;
