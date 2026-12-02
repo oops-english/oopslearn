@@ -124,7 +124,7 @@
     document.body.classList.toggle("accessible", active);
     document.body.dataset.accessibleMode = active ? "on" : "off";
     document.documentElement.classList.toggle("accessible-mode", active);
-    ["modeBtn", "accessibilityToggle"].forEach(id => {
+    ["modeBtn"].forEach(id => {
       const control = $(id);
       if (!control) return;
       control.setAttribute(control.getAttribute("role") === "switch" ? "aria-checked" : "aria-pressed", String(active));
