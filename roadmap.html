@@ -137,6 +137,36 @@ body.accessible #result .roadmap-actions a.secondary-link{background:#000!import
 body.accessible #result .plan-item input{outline:2px solid #ffeb3b}
 @media(max-width:720px){#result .result-summary{grid-template-columns:1fr}#result .levels{grid-template-columns:1fr}#result .plan-list{grid-template-columns:1fr}}
 </style>
+
+<style>
+[hidden]{display:none!important}
+.test-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.test-card{min-height:118px;text-align:left;background:#123f3b;color:#f5fbf7;border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;border:2px solid transparent;transition:transform .15s,border-color .15s,background .15s}
+.test-card strong{font-size:20px;font-weight:800}
+.test-card span{color:#c6ddd4;font-size:15px}
+.test-card small{color:#9fc4b7;font-size:12px}
+.test-card:hover{background:#0b5149;transform:translateY(-2px)}
+.test-card:focus-visible{outline:3px solid #f6bd2f;outline-offset:3px}
+.quiz-top,.quiz-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.quiz-top h2{margin:3px 0 0}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;color:#4c8175}
+.reading-passage{padding:18px 20px;border-radius:14px;background:#edf5f0;border:1px solid #c7ddd2;color:#173f3a;line-height:1.8;margin:18px 0}
+.advice-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.advice-item{padding:16px;border:1px solid #d8e7df;border-radius:14px;background:#fff}
+.advice-item strong{color:#073d3b}
+.advice-item p{margin:6px 0 0;color:#526e68;font-size:14px}
+#result .answer-review-item{padding:12px 0;border-bottom:1px solid #d5e1d9}
+#result .answer-review-item p{margin:5px 0;color:#294b45}
+#result .roadmap-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+#result .roadmap-actions a{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:12px;background:#073d3b;color:#fff!important;text-decoration:none;font-weight:700}
+#result .roadmap-actions a.secondary-link{background:#e1f1e9;color:#073d3b!important;border:1px solid #c7ddd2}
+body.accessible .test-card{background:#000!important;color:#fff!important;border:2px solid #ffeb3b!important}
+body.accessible .test-card span,body.accessible .test-card small{color:#fff!important}
+body.accessible .reading-passage,body.accessible .advice-item{background:#000!important;color:#fff!important;border:2px solid #ffeb3b!important}
+body.accessible .advice-item strong,body.accessible .advice-item p{color:#fff!important}
+@media(max-width:720px){.test-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.advice-list{grid-template-columns:1fr}}
+@media(max-width:480px){.test-grid{grid-template-columns:1fr}.test-card{min-height:95px}}
+</style>
 </head>
 <body>
 <header>
@@ -158,210 +188,127 @@ body.accessible #result .plan-item input{outline:2px solid #ffeb3b}
 <strong>Every learner has a different starting point.</strong>
 </section>
 
-<section class="panel">
-<h2>English Placement Test</h2>
-<p>Answer the following questions to receive an estimated level. This short test is for demonstration and does not replace an official CEFR assessment.</p>
+<section class="panel" id="testPicker">
+<h2>Choose your placement test</h2>
+<p>Chọn một trong 20 đề để ước tính trình độ tiếng Anh theo khung CEFR. Mỗi đề gồm 20 câu: Từ vựng, Ngữ pháp và Đọc hiểu. Thời gian gợi ý: 15–20 phút.</p>
+<div class="test-grid" id="testGrid" aria-label="Danh sách 20 bài kiểm tra"></div>
+</section>
+<section class="panel" id="quizPanel" hidden>
+<div class="quiz-top"><div><span class="eyebrow">PLACEMENT TEST</span><h2 id="activeTestTitle">Test 1</h2></div><button class="secondary" id="exitTest" type="button">← Chọn đề khác</button></div>
 <div class="progress"><div class="bar" id="bar"></div></div>
-<p id="counter">Question 1 of 12</p>
+<p id="counter" aria-live="polite">Question 1 of 20</p>
+<div id="readingPassage" class="reading-passage" hidden></div>
 <div id="quiz"></div>
-<div style="display:flex;gap:10px;flex-wrap:wrap">
-<button class="secondary" id="back">Previous</button>
-<button class="primary" id="next">Next question →</button>
-</div>
+<div class="quiz-actions"><button class="secondary" id="back" type="button">Previous</button><button class="primary" id="next" type="button">Next question →</button></div>
 </section>
 
-<section class="panel" id="result">
-<h2>Your estimated level</h2>
+<section class="panel" id="result" hidden>
+<h2>Your test result</h2>
 <div class="result-summary">
-  <div class="score-tile"><strong id="scoreResult">--</strong><span>Correct answers</span></div>
-  <div><p class="card-label">Your estimated CEFR level</p><h1 id="levelResult"></h1><p id="description"></p></div>
+ <div class="score-tile"><strong id="scoreResult">--</strong><span>Correct answers</span></div>
+ <div><p class="card-label">YOUR ESTIMATED CEFR LEVEL</p><h1 id="levelResult"></h1><p id="description"></p></div>
 </div>
-<section class="answer-review" aria-labelledby="answerReviewTitle"><h3 id="answerReviewTitle">Xem lại câu trả lời và giải thích</h3><div id="answerReviewList"></div></section>
-<h3 class="roadmap-intro">Your suggested learning roadmap</h3>
-<p id="roadmapSummary" style="color:var(--muted)">A learning path based on your current result.</p>
-<div class="levels" id="roadmap"></div>
-<section class="plan-panel" aria-labelledby="planTitle">
-  <h3 id="planTitle">Your 4-week starter plan</h3>
-  <p>Tick each activity when you complete it. Your checklist is saved in this browser.</p>
-  <div class="plan-progress" role="progressbar" aria-label="Roadmap activities completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="planBar"></span></div>
-  <p id="planCount" aria-live="polite">0 of 4 activities completed</p>
-  <div class="plan-list" id="planList"></div>
-</section>
-<div class="roadmap-actions">
-  <a href="grammar.html">Study Grammar →</a>
-  <a href="vocabulary.html" class="secondary-link">Build Vocabulary →</a>
-  <a href="ielts.html" class="secondary-link">IELTS Practice →</a>
-  <button class="primary" id="retake" type="button">Retake test</button>
-</div>
+<div class="plan-panel"><h3>Lời khuyên và lộ trình học tập</h3><p id="roadmapSummary"></p><div id="adviceList" class="advice-list"></div></div>
+<div class="answer-review"><h3>Đáp án và phần cần xem lại</h3><p id="reviewNote"></p><div id="answerReviewList"></div></div>
+<div class="roadmap-actions"><button class="primary" id="retake" type="button">Làm lại đề này</button><button class="secondary" id="chooseAnother" type="button">Chọn đề khác</button><a href="grammar.html">Study Grammar →</a><a href="vocabulary.html" class="secondary-link">Build Vocabulary →</a></div>
 </section>
 </main>
 
 <footer>Oops! — Make mistakes. Make progress.</footer>
 
+<script src="roadmap-tests.js"></script>
 <script>
-const questions=[
-{q:"Choose the correct sentence.",options:["She go to school.","She goes to school.","She going to school.","She gone to school."],a:1},
-{q:"What is the past form of 'buy'?",options:["Buyed","Bought","Buying","Buys"],a:1},
-{q:"I have lived here _____ 2020.",options:["for","since","during","from"],a:1},
-{q:"If I _____ more time, I would learn another language.",options:["have","had","will have","having"],a:1},
-{q:"Choose the correct relative pronoun: The woman _____ lives next door is a doctor.",options:["which","who","where","whose"],a:1},
-{q:"The report _____ by the research team last week.",options:["prepared","was prepared","has prepare","is preparing"],a:1},
-{q:"Choose the closest meaning of 'significant'.",options:["Unimportant","Considerable","Ordinary","Temporary"],a:1},
-{q:"Hardly _____ the meeting started when the lights went out.",options:["had","has","did","was"],a:0},
-{q:"The proposal is worth _____ carefully.",options:["consider","considered","considering","to consider"],a:2},
-{q:"Choose the grammatically correct sentence.",options:["Despite of the rain, we went out.","Despite the rain, we went out.","Although the rain, we went out.","In spite the rain, we went out."],a:1},
-{q:"The findings are _____ with the original hypothesis.",options:["consistent","consistency","consistently","consisted"],a:0},
-{q:"The committee recommended that the proposal _____ revised.",options:["is","was","be","being"],a:2}
-];
-
-const levels=["A1","A2","B1","B2","C1","C2"];
-let answers=Array(questions.length).fill(null);
-let current=0;
-
-function render(){
- const q=questions[current];
- document.getElementById("counter").textContent="Question "+(current+1)+" of "+questions.length;
- document.getElementById("bar").style.width=((current+1)/questions.length*100)+"%";
- const container=document.getElementById("quiz");
- container.innerHTML="";
- const title=document.createElement("h3");
- title.textContent=q.q;
- container.append(title);
- q.options.forEach((option,index)=>{
-  const button=document.createElement("button");
-  button.className="option"+(answers[current]===index?" selected":"");
-  button.textContent=String.fromCharCode(65+index)+". "+option;
-  button.setAttribute("aria-pressed",String(answers[current]===index));
-  button.addEventListener("click",()=>{
-   answers[current]=index;
-   render();
-  });
-  container.append(button);
+const allTests=window.OOPS_CEFR_TESTS||[];
+let selectedTest=null,answers=[],current=0;
+const $=id=>document.getElementById(id);
+const letters=["A","B","C","D"];
+function buildTestGrid(){
+ const grid=$("testGrid");grid.innerHTML="";
+ allTests.forEach(test=>{
+  const card=document.createElement("button");card.type="button";card.className="test-card";
+  const name=document.createElement("strong");name.textContent="Test "+test.id;
+  const info=document.createElement("span");info.textContent="20 questions available";
+  const meta=document.createElement("small");meta.textContent="15–20 minutes · CEFR";
+  card.append(name,info,meta);card.addEventListener("click",()=>startTest(test.id));grid.append(card);
  });
- document.getElementById("back").disabled=current===0;
- document.getElementById("next").textContent=current===questions.length-1?"See my result":"Next question →";
 }
-
-function showResult(){
- const score=answers.reduce((total,answer,index)=>total+(answer===questions[index].a?1:0),0);
- const percent=score/questions.length;
- const level=percent<.25?"A1":percent<.42?"A2":percent<.59?"B1":percent<.75?"B2":percent<.92?"C1":"C2";
- document.getElementById("levelResult").textContent=level;
- document.getElementById("description").textContent=
- "Bạn trả lời đúng "+score+"/"+questions.length+" câu. Đây là mức đánh giá ban đầu dựa trên bài kiểm tra ngắn, không phải kết quả phân loại chính thức.";
-
- const reviewReasons = [
-  "Chủ ngữ She là ngôi thứ ba số ít nên động từ ở thì hiện tại đơn phải thêm -s/-es: goes.",
-  "Buy là động từ bất quy tắc; dạng quá khứ là bought, không phải buyed.",
-  "Since đi với mốc thời gian bắt đầu (2020); for đi với khoảng thời gian.",
-  "Câu điều kiện loại 2 dùng If + quá khứ đơn, would + động từ nguyên mẫu để nói về tình huống giả định ở hiện tại.",
-  "Who thay thế cho danh từ chỉ người và làm chủ ngữ trong mệnh đề quan hệ.",
-  "Câu bị động ở quá khứ đơn có cấu trúc was/were + quá khứ phân từ; The report là chủ ngữ số ít.",
-  "Significant có nghĩa là đáng kể/quan trọng; từ gần nghĩa nhất là considerable.",
-  "Đảo ngữ với Hardly: Hardly had + chủ ngữ + quá khứ phân từ when + mệnh đề quá khứ đơn.",
-  "Sau be worth, động từ theo sau ở dạng V-ing: worth considering.",
-  "Despite + danh từ/cụm danh từ; không dùng despite of. Có thể dùng in spite of + danh từ.",
-  "Sau be, cần tính từ để mô tả findings; consistent là tính từ, consistency là danh từ.",
-  "Sau recommend that, trong cấu trúc giả định trang trọng, động từ dùng dạng nguyên mẫu không to: be revised."
- ];
- const reviewList = document.getElementById("answerReviewList");
- reviewList.innerHTML = "";
- questions.forEach((q,i) => {
-  const item = document.createElement("article");
-  item.className = "answer-review-item";
-  const heading = document.createElement("strong");
-  heading.textContent = "Câu " + (i+1) + " · " + (answers[i] === q.a ? "Chính xác" : "Chưa chính xác");
-  const your = document.createElement("p");
-  your.textContent = "Bạn chọn: " + (answers[i] === null ? "Chưa trả lời" : q.options[answers[i]]);
-  const correct = document.createElement("p");
-  correct.textContent = "Đáp án đúng: " + q.options[q.a];
-  const why = document.createElement("p");
-  why.textContent = "Giải thích: " + reviewReasons[i];
-  item.append(heading,your,correct,why);
-  reviewList.append(item);
- });
-
- const index=levels.indexOf(level);
- const scoreResult=document.getElementById("scoreResult");
- scoreResult.textContent=score+" / "+questions.length;
- const roadmap=document.getElementById("roadmap");
- roadmap.innerHTML="";
- const levelDetails={
-  A1:{focus:"Xây dựng câu cơ bản; củng cố từ vựng giao tiếp hằng ngày, động từ to be, đại từ và thì hiện tại đơn.",next:"Hướng tới A2 bằng cách luyện mô tả thói quen, con người và những tình huống quen thuộc.",review:"Ôn lại nền tảng: trật tự từ trong câu, động từ to be và những từ vựng thiết yếu."},
-  A2:{focus:"Củng cố các thì quá khứ, tương lai, cấu trúc so sánh, danh từ đếm được và giao tiếp thường ngày.",next:"Hướng tới B1 bằng cách liên kết ý, kể lại trải nghiệm và đọc hiểu văn bản dài hơn.",review:"Ôn lại kiến thức A1 như cấu trúc câu cơ bản, đại từ và thì hiện tại đơn."},
-  B1:{focus:"Phát triển khả năng sử dụng các thì, câu điều kiện, mệnh đề quan hệ, cụm từ cố định và kỹ năng đọc/nghe tìm chi tiết.",next:"Hướng tới B2 bằng cách trình bày quan điểm, bảo vệ lập luận và hiểu các văn bản phức tạp hơn.",review:"Ôn lại ngữ pháp và từ vựng A2 ở những nội dung bạn vẫn thường mắc lỗi."},
-  B2:{focus:"Nâng cao khả năng sử dụng câu phức, lựa chọn từ chính xác, xây dựng lập luận và suy luận thông tin.",next:"Hướng tới C1 với cách diễn đạt tinh tế, từ vựng học thuật và kỹ năng đọc/nghe phản biện.",review:"Ôn lại cấu trúc B1 và luyện sử dụng chính xác trong những câu trả lời dài hơn."},
-  C1:{focus:"Hoàn thiện ngữ pháp nâng cao, văn phong, cụm từ cố định, tính liên kết và khả năng hiểu sắc thái ý nghĩa.",next:"Hướng tới C2 bằng cách phát triển độ chính xác, tính linh hoạt và khả năng nắm bắt sắc thái ý nghĩa.",review:"Ôn lại độ chính xác ở trình độ B2 và xác định những điểm yếu lặp lại khi sử dụng ngôn ngữ nâng cao."},
-  C2:{focus:"Duy trì độ chính xác, tính linh hoạt, khả năng lựa chọn văn phong và năng lực hiểu sâu trong nhiều ngữ cảnh.",next:"Tiếp tục hoàn thiện khả năng sử dụng tiếng Anh trong học thuật, công việc và các lĩnh vực chuyên môn.",review:"Ôn lại những sắc thái ngôn ngữ ở trình độ C1 và khắc phục các điểm còn hạn chế."}
- };
- const detail=levelDetails[level];
- document.getElementById("roadmapSummary").textContent="Kết quả gợi ý bạn có thể bắt đầu từ trình độ "+level+". Hãy xem lộ trình dưới đây như tài liệu tham khảo linh hoạt, không phải kết luận xếp loại chính thức.";
- const cards=[
-  {level:index>0?levels[index-1]:"A1 foundations",label:"Foundation review",text:detail.review,cls:""},
-  {level:level,label:"Your current focus",text:detail.focus,cls:"current"},
-  {level:index<5?levels[index+1]:"Beyond C2",label:"Next milestone",text:detail.next,cls:"future"}
- ];
- cards.forEach(item=>{
-  const card=document.createElement("article");card.className="level-card "+item.cls;
-  const label=document.createElement("span");label.className="card-label";label.textContent=item.label;
-  const strong=document.createElement("strong");strong.textContent=item.level;
-  const p=document.createElement("p");p.textContent=item.text;
-  card.append(label,strong,p);roadmap.append(card);
- });
- const plan=[
-  {title:"Week 1 · Review foundations",desc:detail.review},
-  {title:"Week 2 · Build vocabulary",desc:"Học 15–20 từ hữu ích theo một chủ đề quen thuộc và ôn tập bằng thẻ ghi nhớ."},
-  {title:"Week 3 · Practise actively",desc:"Hoàn thành hai phần luyện tập ngữ pháp hoặc từ vựng, sau đó đọc hoặc nghe một văn bản tiếng Anh ngắn."},
-  {title:"Week 4 · Check your progress",desc:"Xem lại lỗi sai, luyện lại những phần còn khó và thực hiện một bài kiểm tra tiến độ ngắn."}
- ];
- const planList=document.getElementById("planList");planList.innerHTML="";
- const planKey="oopsRoadmapPlan_"+level;
- let completed=[];try{completed=JSON.parse(localStorage.getItem(planKey)||"[]")}catch(_){}
- function updatePlan(){
-  const count=completed.length,percent=Math.round(count/plan.length*100);
-  document.getElementById("planBar").style.width=percent+"%";
-  document.querySelector("#result .plan-progress").setAttribute("aria-valuenow",String(percent));
-  document.getElementById("planCount").textContent=count+" of "+plan.length+" activities completed";
- }
- plan.forEach((item,i)=>{
-  const label=document.createElement("label");label.className="plan-item";
-  const checkbox=document.createElement("input");checkbox.type="checkbox";checkbox.checked=completed.includes(i);
-  checkbox.addEventListener("change",()=>{
-   completed=checkbox.checked?[...completed,i]:completed.filter(n=>n!==i);
-   localStorage.setItem(planKey,JSON.stringify(completed));updatePlan();
-  });
-  const wrap=document.createElement("span");const strong=document.createElement("strong");strong.textContent=item.title;
-  const desc=document.createElement("span");desc.textContent=item.desc;wrap.append(strong,desc);label.append(checkbox,wrap);planList.append(label);
- });
- updatePlan();
- document.getElementById("result").style.display="block";
- document.getElementById("result").scrollIntoView({behavior:"smooth"});
- localStorage.setItem("oopsEstimatedLevel",level);
- localStorage.setItem("oopsPlacementScore",score);
- localStorage.setItem("oopsPlacementTotal",questions.length);
- localStorage.setItem("oopsPlacementDate",new Date().toISOString());
-}
-
-document.getElementById("back").addEventListener("click",()=>{
- if(current>0){current--;render();}
-});
-document.getElementById("next").addEventListener("click",()=>{
- if(answers[current]===null){
-  alert("Please select an answer before continuing.");
-  return;
- }
- if(current<questions.length-1){current++;render();}
- else{showResult();}
-});
-document.getElementById("retake").addEventListener("click",()=>{
- answers=Array(questions.length).fill(null);
- current=0;
- document.getElementById("result").style.display="none";
- render();
+function startTest(id){
+ selectedTest=allTests.find(t=>t.id===id);if(!selectedTest)return;
+ answers=Array(20).fill(null);current=0;
+ $("testPicker").hidden=true;$("result").hidden=true;$("quizPanel").hidden=false;
+ $("activeTestTitle").textContent="Test "+id;renderQuestion();
  window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderQuestion(){
+ const q=selectedTest.questions[current];
+ $("counter").textContent="Question "+(current+1)+" of 20 · "+q.level;
+ $("bar").style.width=((current+1)/20*100)+"%";
+ const passage=$("readingPassage");
+ passage.hidden=!(current>=14&&selectedTest.passage);
+ passage.textContent=passage.hidden?"":selectedTest.passage;
+ const box=$("quiz");box.innerHTML="";
+ const heading=document.createElement("h3");heading.textContent=q.n+". "+q.q;box.append(heading);
+ q.options.forEach((option,index)=>{
+  const btn=document.createElement("button");btn.type="button";
+  btn.className="option"+(answers[current]===index?" selected":"");
+  btn.textContent=letters[index]+". "+option;
+  btn.setAttribute("aria-pressed",String(answers[current]===index));
+  btn.addEventListener("click",()=>{answers[current]=index;renderQuestion();});box.append(btn);
+ });
+ $("back").disabled=current===0;
+ $("next").textContent=current===19?"Submit test and view result":"Next question →";
+}
+function getLevel(score,answersCorrect){
+ const a1Correct=selectedTest.questions.filter((q,i)=>q.level==="A1"&&answersCorrect[i]).length;
+ const advancedCorrect=selectedTest.questions.filter((q,i)=>(q.level==="C1"||q.level==="C1/C2")&&answersCorrect[i]).length;
+ if(score<=2||a1Correct<1)return "Pre-A1";
+ if(score<=5)return "A1";
+ if(score<=9)return "A2";
+ if(score<=13)return "B1";
+ if(score<=16)return "B2";
+ if(score<=18)return "C1";
+ return advancedCorrect>=3?"C1/C2":"C1";
+}
+const advice={
+ "Pre-A1":{intro:"Bạn nên bắt đầu từ nền tảng tiếng Anh cơ bản, học chậm và chắc trước khi chuyển sang nội dung khó hơn.",items:[["Giai đoạn 1 · Nền tảng","Bảng chữ cái, số đếm, ngày tháng, màu sắc, đồ vật và các chủ đề quen thuộc."],["Giai đoạn 2 · Từ vựng thiết yếu","Học từ theo chủ đề: gia đình, trường học, thức ăn, hoạt động hằng ngày."],["Giai đoạn 3 · Ngữ pháp cơ bản","Đại từ, động từ to be, danh từ số ít/số nhiều và câu khẳng định, phủ định, nghi vấn."],["Giai đoạn 4 · Luyện tập","Luyện câu ngắn, nghe đoạn hội thoại đơn giản và làm lại bài kiểm tra sau khi ôn tập."]]},
+ "A1":{intro:"Bạn đã có một phần kiến thức nền. Hãy củng cố cấu trúc câu đơn và vốn từ thông dụng để sử dụng tiếng Anh trong tình huống quen thuộc.",items:[["Tuần 1 · Củng cố nền tảng","Ôn to be, hiện tại đơn, đại từ, mạo từ và trật tự từ trong câu."],["Tuần 2 · Mở rộng từ vựng","Học từ theo chủ đề gia đình, trường học, nhà cửa, thức ăn và hoạt động."],["Tuần 3 · Giao tiếp cơ bản","Luyện đặt câu hỏi, giới thiệu bản thân, mô tả thói quen và địa điểm."],["Tuần 4 · Kiểm tra tiến độ","Luyện bài đọc ngắn, nghe câu đơn giản và rà soát lỗi sai thường gặp."]]},
+ "A2":{intro:"Bạn có thể phát triển từ giao tiếp quen thuộc sang mô tả trải nghiệm và xử lý các tình huống thường ngày đa dạng hơn.",items:[["Tuần 1 · Ôn ngữ pháp","Ôn hiện tại, quá khứ đơn, tương lai, so sánh và danh từ đếm được/không đếm được."],["Tuần 2 · Tăng vốn từ","Học cụm từ theo chủ đề học tập, du lịch, sức khỏe, công việc và đời sống."],["Tuần 3 · Đọc và nghe","Luyện tìm ý chính, thông tin chi tiết trong đoạn văn và hội thoại ngắn."],["Tuần 4 · Viết và nói","Viết đoạn ngắn, kể trải nghiệm và trình bày kế hoạch cá nhân."]]},
+ "B1":{intro:"Bạn nên tập trung sử dụng tiếng Anh độc lập hơn, kết nối ý rõ ràng và hiểu các văn bản có nội dung quen thuộc lẫn một số chủ đề mới.",items:[["Tuần 1 · Ngữ pháp trọng tâm","Ôn các thì, câu điều kiện, mệnh đề quan hệ, câu bị động và dạng động từ."],["Tuần 2 · Từ vựng theo ngữ cảnh","Học collocations, phrasal verbs và cách dùng từ trong câu."],["Tuần 3 · Đọc hiểu có chiến lược","Luyện xác định ý chính, suy luận và đoán nghĩa từ ngữ cảnh."],["Tuần 4 · Diễn đạt quan điểm","Viết đoạn văn có luận điểm, giải thích và ví dụ; luyện nói có mở rộng ý."]]},
+ "B2":{intro:"Bạn nên nâng độ chính xác và chiều sâu lập luận, đồng thời mở rộng khả năng xử lý văn bản học thuật và chủ đề trừu tượng.",items:[["Tuần 1 · Cấu trúc nâng cao","Ôn đảo ngữ, câu điều kiện hỗn hợp, mệnh đề rút gọn và cấu trúc nhấn mạnh."],["Tuần 2 · Từ vựng nâng cao","Học collocations học thuật, sắc thái nghĩa và cách kết hợp từ."],["Tuần 3 · Đọc hiểu chuyên sâu","Luyện suy luận, thái độ tác giả, paraphrase và nhận diện lập luận."],["Tuần 4 · Lập luận mạch lạc","Viết bài có bố cục rõ, phát triển luận điểm và dùng dẫn chứng phù hợp."]]},
+ "C1":{intro:"Bạn nên tập trung vào độ tinh tế, chính xác và linh hoạt trong sử dụng ngôn ngữ, đặc biệt ở văn bản dài và nội dung học thuật.",items:[["Tuần 1 · Độ chính xác","Rà soát cấu trúc nâng cao, liên kết câu và những lỗi ngữ pháp khó nhận ra."],["Tuần 2 · Sắc thái từ vựng","Phân biệt từ gần nghĩa, collocations ít phổ biến và văn phong trang trọng."],["Tuần 3 · Phân tích văn bản","Luyện đọc văn bản dài, nhận diện hàm ý, lập trường và sắc thái."],["Tuần 4 · Sản sinh ngôn ngữ","Viết lập luận chuyên sâu và trình bày quan điểm linh hoạt trong nhiều ngữ cảnh."]]},
+ "C1/C2":{intro:"Kết quả cho thấy khả năng xử lý nhiều nội dung nâng cao. Hãy tiếp tục duy trì độ chính xác, sự linh hoạt và vốn hiểu biết ngôn ngữ ở nhiều lĩnh vực.",items:[["Duy trì độ chính xác","Rà soát các lỗi nhỏ về kết hợp từ, sắc thái và cấu trúc câu phức."],["Mở rộng ngữ vực","Thực hành văn phong học thuật, trang trọng, bán trang trọng và giao tiếp tự nhiên."],["Đọc chuyên sâu","Đọc các văn bản dài, đa lĩnh vực; phân tích hàm ý, lập luận và lựa chọn ngôn từ."],["Đánh giá định kỳ","Làm các đề khác nhau, so sánh kết quả và chọn nội dung cần cải thiện."]]}
+};
+function showResult(){
+ const correct=selectedTest.questions.map((q,i)=>answers[i]===q.a);
+ const score=correct.filter(Boolean).length,level=getLevel(score,correct),plan=advice[level];
+ $("quizPanel").hidden=true;$("result").hidden=false;
+ $("scoreResult").textContent=score+" / 20";$("levelResult").textContent=level;
+ $("description").textContent="Bạn trả lời đúng "+score+" trên 20 câu trong Test "+selectedTest.id+". Trình độ dưới đây là mức ước tính theo thang quy đổi trong tài liệu, không thay thế chứng chỉ CEFR chính thức.";
+ $("roadmapSummary").textContent=plan.intro;
+ const list=$("adviceList");list.innerHTML="";
+ plan.items.forEach(([title,desc])=>{const item=document.createElement("article");item.className="advice-item";const h=document.createElement("strong");h.textContent=title;const p=document.createElement("p");p.textContent=desc;item.append(h,p);list.append(item);});
+ $("reviewNote").textContent="Tài liệu nguồn cung cấp bảng đáp án nhưng không kèm lời giải chi tiết. Hãy dùng phần dưới để xác định câu cần ôn tập.";
+ const review=$("answerReviewList");review.innerHTML="";
+ selectedTest.questions.forEach((q,i)=>{
+  const row=document.createElement("div");row.className="answer-review-item";
+  const h=document.createElement("strong");h.textContent="Câu "+q.n+" · "+q.level+" · "+(correct[i]?"Đúng":"Cần ôn tập");
+  const p=document.createElement("p");p.textContent="Đáp án đúng: "+letters[q.a]+". "+q.options[q.a];
+  row.append(h,p);if(!correct[i]&&answers[i]!==null){const yours=document.createElement("p");yours.textContent="Bạn chọn: "+letters[answers[i]]+". "+q.options[answers[i]];row.append(yours);}
+  review.append(row);
+ });
+ localStorage.setItem("oopsEstimatedLevel",level);localStorage.setItem("oopsPlacementScore",String(score));localStorage.setItem("oopsPlacementTotal","20");localStorage.setItem("oopsPlacementTest",String(selectedTest.id));localStorage.setItem("oopsPlacementDate",new Date().toISOString());
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+$("back").addEventListener("click",()=>{if(current>0){current--;renderQuestion();}});
+$("next").addEventListener("click",()=>{
+ if(answers[current]===null){alert("Please select an answer before continuing.");return;}
+ if(current<19){current++;renderQuestion();}else{showResult();}
 });
-
-render();
+$("exitTest").addEventListener("click",()=>{$("quizPanel").hidden=true;$("testPicker").hidden=false;window.scrollTo({top:0,behavior:"smooth"});});
+$("retake").addEventListener("click",()=>startTest(selectedTest.id));
+$("chooseAnother").addEventListener("click",()=>{$("result").hidden=true;$("testPicker").hidden=false;window.scrollTo({top:0,behavior:"smooth"});});
+buildTestGrid();
+if(allTests.length!==20){$("testGrid").textContent="Không tải được dữ liệu 20 đề. Vui lòng tải lại trang.";}
 </script>
 
 <script src="accessibility.js"></script>
