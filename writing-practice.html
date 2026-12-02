@@ -58,7 +58,8 @@ const id=q.get("id")||"custom",title=q.get("title")||"IELTS Writing Practice";
 const $=id=>document.getElementById(id);
 const minutes=task==="task1"?20:40,target=task==="task1"?150:250;
 const draftKey="oops-writing-v2-"+task+"-"+id,resultKey="oopsWritingResults";
-const API_URL=window.OOPS_WRITING_API_URL||"https://oops-writing-ai.linhtranpham1703.workers.dev";
+const API_URL=String(window.OOPS_WRITING_API_URL||"https://oops-writing-ai.linhtranpham1703.workers.dev").replace(/\/+$/,"");
+const API_TIMEOUT_MS=90000;
 let seconds=minutes*60,timer=null,running=false,history=[],historyIndex=-1,submitting=false;
 $("taskLabel").textContent="WRITING TASK "+(task==="task1"?1:2)+" · PRACTICE";
 $("title").textContent=title;$("promptText").textContent=prompt;
@@ -101,12 +102,47 @@ $("collapseLeft").addEventListener("click",()=>document.querySelector(".shell").
 $("timerBtn").addEventListener("click",()=>running?stopTimer():startTimer());
 $("chartImage").addEventListener("change",()=>{const file=$("chartImage").files[0];if(!file){$("imagePreview").classList.add("hidden");return;}if(file.size>4*1024*1024){showStatus("Ảnh vượt quá 4 MB.",true);$("chartImage").value="";return;}const url=URL.createObjectURL(file);$("imagePreview").src=url;$("imagePreview").classList.remove("hidden");});
 $("submitBtn").addEventListener("click",async()=>{
-const essay=$("essay").value.trim();if(!essay){showStatus("Bạn chưa viết bài.",true);return;}if(submitting)return;
-if(API_URL.indexOf("PASTE_CLOUDFLARE")!==-1){showStatus("Chức năng chấm AI chưa được kết nối Cloudflare Worker. Bản nháp vẫn được lưu trên thiết bị.",true);return;}
-submitting=true;$("submitBtn").disabled=true;$("submitBtn").textContent="AI đang chấm…";showStatus("Đang gửi bài để đánh giá. Vui lòng không đóng trang.");
-try{const payload={task,prompt,essay};const file=$("chartImage").files[0];if(task==="task1"&&file)payload.image=await imageBase64(file);const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});let body={};try{body=await response.json();}catch(e){}if(!response.ok)throw new Error(body.error||"Không thể chấm bài (HTTP "+response.status+").");if(!body.result||!Array.isArray(body.result.criteria)||body.result.criteria.length!==4)throw new Error("Phản hồi chấm bài không đúng định dạng.");renderResult(body.result);showStatus("Đã nhận kết quả. Hãy đọc phần giải thích và tự chỉnh sửa bài viết.");}
-catch(error){showStatus(error.message||"Không thể kết nối dịch vụ chấm bài.",true);}
-finally{submitting=false;$("submitBtn").disabled=false;$("submitBtn").textContent="➤ Nộp bài viết";}
+  const essay=$("essay").value.trim();
+  if(!essay){showStatus("Bạn chưa viết bài.",true);$("essay").focus();return;}
+  if(submitting)return;
+  if(!API_URL||!API_URL.startsWith("https://")){showStatus("Địa chỉ Cloudflare Worker chưa được cấu hình đúng.",true);return;}
+  submitting=true;
+  $("submitBtn").disabled=true;
+  $("submitBtn").textContent="AI đang chấm…";
+  $("result").classList.add("hidden");
+  $("result").innerHTML="";
+  showStatus("Đang gửi bài đến Oops! AI. Quá trình có thể mất khoảng 10–60 giây.");
+  let timeoutId=null;
+  const controller=new AbortController();
+  try{
+    const payload={task,prompt,essay};
+    const file=$("chartImage").files[0];
+    if(task==="task1"&&file)payload.image=await imageBase64(file);
+    timeoutId=setTimeout(()=>controller.abort(),API_TIMEOUT_MS);
+    const response=await fetch(API_URL,{method:"POST",mode:"cors",cache:"no-store",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload),signal:controller.signal});
+    const rawText=await response.text();
+    let body={};
+    try{body=rawText?JSON.parse(rawText):{};}catch(parseError){throw new Error(rawText.trim().slice(0,240)||"Cloudflare Worker trả về dữ liệu không phải JSON.");}
+    if(!response.ok){
+      const message=body.error||body.message||("Máy chủ trả về HTTP "+response.status+".");
+      if(response.status===403)throw new Error("Cloudflare từ chối Origin website. Kiểm tra ALLOWED_ORIGIN trong Worker phải đúng https://oops-english.github.io. Chi tiết: "+message);
+      if(response.status===502)throw new Error("Gemini chưa xử lý được yêu cầu: "+message);
+      throw new Error(message);
+    }
+    const result=body.result;
+    if(!result||!Array.isArray(result.criteria)||result.criteria.length!==4||typeof result.overall!=="number")throw new Error("AI đã phản hồi nhưng cấu trúc kết quả chưa đủ 4 tiêu chí. Hãy thử nộp lại.");
+    renderResult(result);
+    showStatus("Đã chấm xong! Kết quả mới nằm ngay bên dưới bài viết.");
+    $("result").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(error){
+    if(error&&error.name==="AbortError")showStatus("Yêu cầu chấm bài đã quá 90 giây. Hãy kiểm tra Worker/Gemini rồi thử lại.",true);
+    else showStatus((error&&error.message)||"Không thể kết nối dịch vụ chấm bài. Hãy kiểm tra mạng và thử lại.",true);
+  }finally{
+    if(timeoutId)clearTimeout(timeoutId);
+    submitting=false;
+    $("submitBtn").disabled=false;
+    $("submitBtn").textContent="➤ Nộp bài viết";
+  }
 });
 let startFresh=false;try{startFresh=sessionStorage.getItem("oopsWritingStartFresh")==="1";sessionStorage.removeItem("oopsWritingStartFresh");}catch(e){}if(startFresh){try{localStorage.removeItem(draftKey);}catch(e){}}else{try{const saved=JSON.parse(localStorage.getItem(draftKey)||"null");if(saved&&typeof saved.essay==="string")$("essay").value=saved.essay;}catch(e){}}pushHistory();update();renderTime();
 })();
