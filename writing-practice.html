@@ -17,12 +17,97 @@ body{background:var(--oops-bg);color:var(--oops-text)}
 .editor{background:#fffdf9;color:#203c37;line-height:1.8}.editor::placeholder{color:#93a59d}.editor-foot{color:#637970}.status{background:#e9f4e9;color:#145e55}.status.error{background:#fff0e9;color:#9b432e}
 .result{background:#e9f4e9;color:#173e39;border-radius:18px;margin:0 28px 28px;padding:22px}
 @media(max-width:850px){.top{height:auto;min-height:70px;flex-wrap:wrap;padding:12px}.topinfo{order:3;flex-basis:100%}.shell{grid-template-columns:1fr!important}.pane{min-height:320px}}
+
+/* IELTS Writing assessment and responsive controls */
+.timer-control{border:1px solid var(--oops-line);border-radius:11px;background:#e9f4e9;color:var(--oops-ink);padding:10px 13px;font-weight:850;cursor:pointer}
+.image-upload{margin:14px 0 4px;padding:14px;border:1px dashed #8bb7a8;border-radius:14px;background:#f5faf7;color:#214b43}
+.image-upload label{display:block;font-weight:850;margin-bottom:8px}
+.image-upload input{display:block;max-width:100%;font-size:13px}
+.image-upload small{display:block;color:#61776e;margin-top:7px;line-height:1.5}
+.image-upload img{display:block;max-width:100%;max-height:260px;object-fit:contain;margin-top:12px;border-radius:10px}
+.result{background:var(--oops-card);color:var(--oops-ink);border:1px solid var(--oops-line);border-radius:18px;margin:0 28px 28px;padding:22px}
+.result h2,.result h3{color:var(--oops-ink)}
+.result-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.result-score{padding:14px;border-radius:13px;background:#edf6f1;border:1px solid #d6e8df;min-width:0}
+.result-score strong{display:block;font-size:26px}
+.result-score span{font-size:12px;font-weight:800;line-height:1.4;display:block}
+.result-block{padding:14px 0;border-top:1px solid #dce8e1}
+.result-block h3{margin:0 0 8px}
+.result-block p,.result-block li{line-height:1.7}
+.fix{padding:12px;margin:9px 0;border-left:4px solid #e0ad35;border-radius:8px;background:#fffaf0;overflow-wrap:anywhere}
+.fix del{color:#a54840}.fix ins{color:#08765f;text-decoration:none;font-weight:800}
+.improved{white-space:pre-wrap;background:#f4f8f5;padding:16px;border-radius:12px;line-height:1.8;overflow-wrap:anywhere}
+.result-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.result-actions button{border:1px solid #cbded4;background:#fff;color:#214b43;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}
+.result-actions button:hover,.timer-control:hover{border-color:var(--oops-mint)}
+@media(max-width:700px){.result{margin:0 12px 20px}.result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top .logo{font-size:23px}.topinfo{min-width:130px}}
+
 </style></head><body>
-<header class="top"><a class="logo" href="./index.html">Oops<span>!</span></a><a class="back" href="./writing.html">← Danh sách đề</a><div class="topinfo"><small id="taskLabel">WRITING TASK 1 · PRACTICE</small><strong id="title">IELTS Writing Practice</strong></div><div class="timer" id="timer">20:00</div><button class="submit" id="submitBtn">➤ Nộp bài viết</button></header>
-<div class="shell"><section class="pane"><div class="pane-head"><span class="pane-title">ĐỀ BÀI IELTS</span><button class="tool" id="collapseLeft" title="Ẩn/hiện đề">◧</button></div><div class="pane-scroll" id="promptPane"><span class="pill" id="meta">TASK 1 · 20 PHÚT · 150 TỪ</span><p class="prompt" id="promptText"></p><div id="visualArea"></div></div></section>
+<header class="top"><a class="logo" href="./index.html">Oops<span>!</span></a><a class="back" href="./writing.html">← Danh sách đề</a><div class="topinfo"><small id="taskLabel">WRITING TASK 1 · PRACTICE</small><strong id="title">IELTS Writing Practice</strong></div><div class="timer" id="timer" aria-live="off">20:00</div><button class="timer-control" id="timerBtn" type="button">Bắt đầu</button><button class="submit" id="submitBtn">➤ Nộp bài viết</button></header>
+<div class="shell"><section class="pane"><div class="pane-head"><span class="pane-title">ĐỀ BÀI IELTS</span><button class="tool" id="collapseLeft" title="Ẩn/hiện đề">◧</button></div><div class="pane-scroll" id="promptPane"><span class="pill" id="meta">TASK 1 · 20 PHÚT · 150 TỪ</span><p class="prompt" id="promptText"></p><div id="visualArea"></div><div id="imageUpload" class="image-upload hidden"><label for="chartImage">Tải ảnh đề Task 1 (nếu có)</label><input id="chartImage" type="file" accept="image/png,image/jpeg,image/webp"><small>PNG, JPG hoặc WEBP · tối đa 4 MB. Chỉ tải ảnh đề, không tải thông tin cá nhân.</small><img id="imagePreview" class="hidden" alt="Ảnh đề đã chọn"></div></div></section>
 <section class="pane"><div class="editor-head"><button class="tool" id="split">☰ Tự động chia đoạn</button><span class="word-pill" id="wordCount">0 / 150 từ</span><button class="tool" id="undo">↶</button><button class="tool" id="redo">↷</button><button class="tool" id="focus">⛶</button></div><textarea class="editor" id="essay" placeholder="Bắt đầu viết bài của bạn..."></textarea><div class="editor-foot"><div class="bottom-tools"><span id="paragraphs">0 đoạn</span><span>·</span><span id="avg">trung bình 0 từ/đoạn</span><span style="margin-left:auto">Bản nháp tự lưu trên thiết bị</span></div></div></section></div>
 <div class="status hidden" id="status" role="status" aria-live="polite"></div><section class="result hidden" id="result"></section>
 <script>
-(()=>{const q=new URLSearchParams(location.search),task=q.get("task")==="task2"?"task2":"task1",prompt=q.get("prompt")||"Chưa có nội dung đề. Hãy quay lại thư viện đề và chọn một đề.";const id=q.get("id")||"custom",title=q.get("title")||"IELTS Writing Practice";const $=x=>document.getElementById(x);$("taskLabel").textContent="WRITING "+task.toUpperCase().replace("TASK","TASK")+" · PRACTICE";$("title").textContent=title;$("promptText").textContent=prompt;const mins=task==="task1"?20:40,target=task==="task1"?150:250;$("timer").textContent=String(mins).padStart(2,"0")+":00";$("meta").textContent="TASK "+(task==="task1"?1:2)+" · "+mins+" PHÚT · "+target+" TỪ";$("wordCount").textContent="0 / "+target+" từ";if(task==="task1"&&/map|graph|chart|table|diagram|process|below show/i.test(prompt))$("visualArea").innerHTML='<div class="prompt-art" style="min-height:220px;display:grid;place-items:center;background:#f4f8f5;color:#668078;text-align:center;padding:20px">Đề này cần hình biểu đồ/bản đồ gốc.<br>Hình gốc sẽ hiển thị khi được bổ sung vào thư viện đề.</div>';const key="oops-writing-"+task+"-"+id;let seconds=mins*60,timer=null,history=[],hi=-1;function words(){return ($("essay").value.trim().match(/\S+/g)||[]).length}function update(){const n=words(),ps=$("essay").value.trim().split(/\n\s*\n/).filter(Boolean).length;$("wordCount").textContent=n+" / "+target+" từ";$("paragraphs").textContent=ps+" đoạn";$("avg").textContent="trung bình "+(ps?Math.round(n/ps):0)+" từ/đoạn";localStorage.setItem(key,$("essay").value);$("submitBtn").classList.toggle("ready",n>0)}function showStatus(t,e=false){$("status").textContent=t;$("status").classList.remove("hidden","error");if(e)$("status").classList.add("error")}function renderTime(){const m=Math.floor(seconds/60),s=seconds%60;$("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}function pushHistory(){const v=$("essay").value;if(history[hi]===v)return;history=history.slice(0,hi+1);history.push(v);hi=history.length-1}$("split").onclick=()=>{const v=$("essay").value.trim();if(!v)return;const chunks=v.split(/\n+/).join("\n\n");$("essay").value=chunks;update()};$("undo").onclick=()=>{if(hi>0){hi--;$("essay").value=history[hi];update()}};$("redo").onclick=()=>{if(hi<history.length-1){hi++;$("essay").value=history[hi];update()}};$("essay").addEventListener("input",()=>{pushHistory();update()});$("focus").onclick=()=>document.querySelector(".shell").classList.toggle("focus-mode");$("collapseLeft").onclick=()=>{const p=document.querySelector(".shell");p.classList.toggle("hide-left");if(p.classList.contains("hide-left"))p.style.gridTemplateColumns="0 minmax(420px,1fr)";else p.style.gridTemplateColumns=""};$("essay").value=localStorage.getItem(key)||"";pushHistory();update();renderTime();timer=setInterval(()=>{if(seconds>0){seconds--;renderTime()}else{clearInterval(timer);showStatus("Đã hết thời gian luyện tập. Bạn vẫn có thể nộp bài.")}},1000);
-$("submitBtn").onclick=async()=>{if(!$("essay").value.trim()){showStatus("Bạn chưa viết bài.",true);return}showStatus("Đang kiểm tra cấu hình chấm AI...");$("submitBtn").disabled=true;try{const r=await fetch("./api/writing",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task,prompt,essay:$("essay").value})});if(!r.ok)throw new Error("Backend chấm AI chưa được kết nối. Bài viết vẫn được lưu trên trình duyệt; hiện chưa thể trả điểm tự động.");const data=await r.json();$("result").classList.remove("hidden");$("result").textContent=JSON.stringify(data,null,2);showStatus("Đã nhận kết quả chấm.")}catch(e){showStatus(e.message,true)}finally{$("submitBtn").disabled=false}}})();
+(()=>{
+"use strict";
+const q=new URLSearchParams(location.search);
+const task=q.get("task")==="task2"?"task2":"task1";
+const prompt=q.get("prompt")||"Chưa có nội dung đề. Hãy quay lại thư viện đề và chọn một đề.";
+const id=q.get("id")||"custom",title=q.get("title")||"IELTS Writing Practice";
+const $=id=>document.getElementById(id);
+const minutes=task==="task1"?20:40,target=task==="task1"?150:250;
+const draftKey="oops-writing-"+task+"-"+id,resultKey="oopsWritingResults";
+const API_URL=window.OOPS_WRITING_API_URL||"PASTE_CLOUDFLARE_WORKER_URL_HERE";
+let seconds=minutes*60,timer=null,running=false,history=[],historyIndex=-1,submitting=false;
+$("taskLabel").textContent="WRITING TASK "+(task==="task1"?1:2)+" · PRACTICE";
+$("title").textContent=title;$("promptText").textContent=prompt;
+$("meta").textContent="TASK "+(task==="task1"?1:2)+" · "+minutes+" PHÚT · "+target+" TỪ";
+$("wordCount").textContent="0 / "+target+" từ";
+if(task==="task1")$("imageUpload").classList.remove("hidden");
+if(task==="task1"&&/map|graph|chart|table|diagram|process|below show/i.test(prompt)){
+$("visualArea").innerHTML='<div class="prompt-art" style="min-height:130px;display:grid;place-items:center;background:#f4f8f5;color:#668078;text-align:center;padding:20px">Đề dạng biểu đồ/bản đồ cần hình minh họa gốc. Nếu có ảnh đề, bạn có thể tải ảnh ở phần bên dưới.</div>';
+}
+function countWords(value){return (value.trim().match(/\S+/g)||[]).length;}
+function showStatus(message,error=false){$("status").textContent=message;$("status").classList.remove("hidden","error");if(error)$("status").classList.add("error");}
+function renderTime(){const m=Math.floor(seconds/60),s=seconds%60;$("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");}
+function stopTimer(){if(timer)clearInterval(timer);timer=null;running=false;$("timerBtn").textContent=seconds===0?"Hết giờ":"Tiếp tục";}
+function tick(){if(seconds>0){seconds--;renderTime();}if(seconds<=0){stopTimer();showStatus("Đã hết thời gian luyện tập. Bạn vẫn có thể hoàn thiện và nộp bài.");}}
+function startTimer(){if(running)return;if(seconds<=0){showStatus("Đã hết thời gian. Bạn vẫn có thể nộp bài.");return;}running=true;$("timerBtn").textContent="Tạm dừng";timer=setInterval(tick,1000);}
+function saveDraft(){try{localStorage.setItem(draftKey,JSON.stringify({essay:$("essay").value,updatedAt:new Date().toISOString()}));}catch(e){showStatus("Không thể tự lưu. Bộ nhớ trình duyệt có thể đã đầy.",true);}}
+function update(){const value=$("essay").value,n=countWords(value),paras=value.trim().split(/\n\s*\n/).filter(Boolean);$("wordCount").textContent=n+" / "+target+" từ";$("paragraphs").textContent=paras.length+" đoạn";$("avg").textContent="trung bình "+(paras.length?Math.round(n/paras.length):0)+" từ/đoạn";$("submitBtn").classList.toggle("ready",n>0);saveDraft();}
+function pushHistory(){const value=$("essay").value;if(history[historyIndex]===value)return;history=history.slice(0,historyIndex+1);history.push(value);historyIndex=history.length-1;if(history.length>80){history.shift();historyIndex--;}}
+function safe(value){return String(value===undefined||value===null?"":value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function list(items,ordered=false){if(!Array.isArray(items)||!items.length)return "<p>Chưa có nhận xét.</p>";const tag=ordered?"ol":"ul";return "<"+tag+">"+items.map(item=>"<li>"+safe(item)+"</li>").join("")+"</"+tag+">";}
+function renderResult(data){
+const criteria=Array.isArray(data.criteria)?data.criteria:[];
+const criterionHtml=criteria.map(c=>'<div class="result-score"><strong>'+safe(c.band)+'</strong><span>'+safe(c.name)+'</span></div>').join("");
+const feedback=criteria.map(c=>'<div class="fix"><b>'+safe(c.name)+' · Band '+safe(c.band)+'</b><p>'+safe(c.feedback)+'</p>'+list(c.evidence)+'</div>').join("");
+const fixes=Array.isArray(data.corrections)&&data.corrections.length?data.corrections.map(c=>'<div class="fix"><del>'+safe(c.original)+'</del><br><ins>'+safe(c.corrected)+'</ins><p>'+safe(c.reason)+' · '+safe(c.category)+'</p></div>').join(""):"<p>AI chưa chỉ ra lỗi câu cụ thể. Bạn vẫn nên đọc lại bài và đối chiếu với nhận xét.</p>";
+$("result").innerHTML='<div class="result-head"><p class="pane-title">KẾT QUẢ LUYỆN VIẾT · ƯỚC TÍNH</p><h2 style="font-size:25px;margin:6px 0">Band tổng: '+safe(data.overall===undefined?"—":data.overall)+'</h2><p>'+safe(data.task_coverage||"")+'</p></div><div class="result-grid">'+criterionHtml+'</div><div class="result-block"><h3>Nhận xét theo 4 tiêu chí</h3>'+feedback+'</div><div class="result-block"><h3>Điểm mạnh</h3>'+list(data.strengths)+'</div><div class="result-block"><h3>Ưu tiên cải thiện</h3>'+list(data.priorities,true)+'</div><div class="result-block"><h3>Chữa lỗi cụ thể</h3>'+fixes+'</div><div class="result-block"><h3>Bản viết tham khảo sau chỉnh sửa</h3><div class="improved">'+safe(data.improved_version||"Chưa có bản chỉnh sửa.")+'</div></div><p class="hint">'+safe(data.disclaimer||"Điểm do AI ước tính, không phải kết quả chấm thi IELTS chính thức.")+'</p><div class="result-actions"><button id="copyFeedback" type="button">Sao chép nhận xét</button><button id="downloadFeedback" type="button">Tải kết quả (.txt)</button></div>';
+$("result").classList.remove("hidden");$("result").scrollIntoView({behavior:"smooth",block:"start"});
+const plain="IELTS Writing · "+title+"\nBand tổng: "+data.overall+"\n\n"+criteria.map(c=>c.name+": "+c.band+"\n"+c.feedback).join("\n\n")+"\n\nĐiểm mạnh:\n"+(data.strengths||[]).join("\n- ")+"\n\nƯu tiên cải thiện:\n"+(data.priorities||[]).join("\n- ")+"\n\nBản viết tham khảo:\n"+(data.improved_version||"")+"\n\n"+(data.disclaimer||"Band ước tính, không phải điểm IELTS chính thức.");
+$("copyFeedback").onclick=async()=>{try{await navigator.clipboard.writeText(plain);showStatus("Đã sao chép nhận xét.");}catch(e){showStatus("Trình duyệt không cho phép sao chép tự động.",true);}};
+$("downloadFeedback").onclick=()=>{const blob=new Blob([plain],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Oops-Writing-"+task+"-"+id+"-feedback.txt";a.click();URL.revokeObjectURL(url);};
+try{const rows=JSON.parse(localStorage.getItem(resultKey)||"[]");rows.push({task,id,title,overall:data.overall,wordCount:countWords($("essay").value),date:new Date().toISOString()});localStorage.setItem(resultKey,JSON.stringify(rows.slice(-100)));if(window.OopsTracker&&typeof window.OopsTracker.recordActivity==="function")window.OopsTracker.recordActivity();}catch(e){}
+}
+function imageBase64(file){return new Promise((resolve,reject)=>{if(file.size>4*1024*1024)return reject(new Error("Ảnh vượt quá 4 MB."));if(["image/png","image/jpeg","image/webp"].indexOf(file.type)===-1)return reject(new Error("Chỉ hỗ trợ ảnh PNG, JPG hoặc WEBP."));const reader=new FileReader();reader.onload=()=>resolve({mimeType:file.type,data:String(reader.result).split(",")[1]});reader.onerror=()=>reject(new Error("Không đọc được ảnh."));reader.readAsDataURL(file);});}
+$("essay").addEventListener("input",()=>{pushHistory();update();});
+$("split").addEventListener("click",()=>{const value=$("essay").value.trim();if(!value)return;$("essay").value=value.split(/\n+/).join("\n\n");pushHistory();update();showStatus("Đã tách các dòng thành từng đoạn.");});
+$("undo").addEventListener("click",()=>{if(historyIndex>0){historyIndex--;$("essay").value=history[historyIndex];update();}});
+$("redo").addEventListener("click",()=>{if(historyIndex<history.length-1){historyIndex++;$("essay").value=history[historyIndex];update();}});
+$("focus").addEventListener("click",()=>document.querySelector(".shell").classList.toggle("focus-mode"));
+$("collapseLeft").addEventListener("click",()=>document.querySelector(".shell").classList.toggle("hide-left"));
+$("timerBtn").addEventListener("click",()=>running?stopTimer():startTimer());
+$("chartImage").addEventListener("change",()=>{const file=$("chartImage").files[0];if(!file){$("imagePreview").classList.add("hidden");return;}if(file.size>4*1024*1024){showStatus("Ảnh vượt quá 4 MB.",true);$("chartImage").value="";return;}const url=URL.createObjectURL(file);$("imagePreview").src=url;$("imagePreview").classList.remove("hidden");});
+$("submitBtn").addEventListener("click",async()=>{
+const essay=$("essay").value.trim();if(!essay){showStatus("Bạn chưa viết bài.",true);return;}if(submitting)return;
+if(API_URL.indexOf("PASTE_CLOUDFLARE")!==-1){showStatus("Chức năng chấm AI chưa được kết nối Cloudflare Worker. Bản nháp vẫn được lưu trên thiết bị.",true);return;}
+submitting=true;$("submitBtn").disabled=true;$("submitBtn").textContent="AI đang chấm…";showStatus("Đang gửi bài để đánh giá. Vui lòng không đóng trang.");
+try{const payload={task,prompt,essay};const file=$("chartImage").files[0];if(task==="task1"&&file)payload.image=await imageBase64(file);const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});let body={};try{body=await response.json();}catch(e){}if(!response.ok)throw new Error(body.error||"Không thể chấm bài (HTTP "+response.status+").");if(!body.result||!Array.isArray(body.result.criteria)||body.result.criteria.length!==4)throw new Error("Phản hồi chấm bài không đúng định dạng.");renderResult(body.result);showStatus("Đã nhận kết quả. Hãy đọc phần giải thích và tự chỉnh sửa bài viết.");}
+catch(error){showStatus(error.message||"Không thể kết nối dịch vụ chấm bài.",true);}
+finally{submitting=false;$("submitBtn").disabled=false;$("submitBtn").textContent="➤ Nộp bài viết";}
+});
+try{const saved=JSON.parse(localStorage.getItem(draftKey)||"null");if(saved&&typeof saved.essay==="string")$("essay").value=saved.essay;else if(typeof saved==="string")$("essay").value=saved;}catch(e){const old=localStorage.getItem(draftKey);if(old)$("essay").value=old;}
+pushHistory();update();renderTime();
+})();
 </script></body></html>
