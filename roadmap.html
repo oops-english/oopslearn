@@ -270,7 +270,7 @@ function renderQuestion(){
  const section=document.createElement("div");section.className="quiz-section-label";
  section.textContent=current<6?"PHẦN I · TỪ VỰNG (VOCABULARY)":current<14?"PHẦN II · NGỮ PHÁP (GRAMMAR)":"PHẦN III · ĐỌC HIỂU (READING)";
  const heading=document.createElement("h3");heading.className="quiz-question-title";
- let cleanPrompt=String(q.q||"").replace(/\\s*PHẦN\\s*(?:I|II|III|1|2|3)\\s*[:：-]?\\s*(?:TỪ VỰNG|NGỮ PHÁP|ĐỌC HIỂU).*$/i,"").replace(/^\\s*[A-D]\\.\\s*dogmatic\\s*/i,"").trim();
+ let cleanPrompt=String(q.q||"").replace(/\s*PHẦN\s*(?:I|II|III|1|2|3)\s*[:：-]?\s*(?:TỪ VỰNG|NGỮ PHÁP|ĐỌC HIỂU).*$/i,"").replace(/^\s*[A-D]\.\s*dogmatic\s*/i,"").trim();
  heading.textContent="Câu "+q.n+". "+cleanPrompt;
  box.append(section,heading);
  q.options.forEach((option,index)=>{
