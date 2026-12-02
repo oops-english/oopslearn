@@ -58,7 +58,7 @@ const id=q.get("id")||"custom",title=q.get("title")||"IELTS Writing Practice";
 const $=id=>document.getElementById(id);
 const minutes=task==="task1"?20:40,target=task==="task1"?150:250;
 const draftKey="oops-writing-"+task+"-"+id,resultKey="oopsWritingResults";
-const API_URL=window.OOPS_WRITING_API_URL||"PASTE_CLOUDFLARE_WORKER_URL_HERE";
+const API_URL=window.OOPS_WRITING_API_URL||"https://oops-writing-ai.linhtranpham1703.workers.dev";
 let seconds=minutes*60,timer=null,running=false,history=[],historyIndex=-1,submitting=false;
 $("taskLabel").textContent="WRITING TASK "+(task==="task1"?1:2)+" · PRACTICE";
 $("title").textContent=title;$("promptText").textContent=prompt;
