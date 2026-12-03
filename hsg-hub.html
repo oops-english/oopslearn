@@ -1,75 +1,39 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HSG Tiếng Anh | Oops!</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lexend:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme-fix.css?v=hsg-hub-unified">
-<link rel="stylesheet" href="exam-prep.css?v=hsg-hub-unified">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d1d1b"><title>Ôn thi HSG theo khối | Oops!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lexend:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="accessibility.js?v=20261203-hsg-full-layout" defer></script>
 <style>
-*{box-sizing:border-box}
-:root{--page:#0b1d1a;--card:#edf7ef;--ink:#123f3a;--muted:#587269;--accent:#43c4ae;--button:#064b43;--button-hover:#087568}
-body{margin:0;min-height:100vh;background:var(--page);color:#f4f8f5;font-family:"Be Vietnam Pro",Arial,sans-serif}
-header{padding:16px max(4.5%,calc((100% - 1488px)/2));background:#102c27;display:flex;justify-content:space-between;align-items:center;gap:16px}
-header a{color:#f4f8f5;text-decoration:none}
-.logo{font:800 22px Lexend,sans-serif;letter-spacing:-.7px}
-.logo span{color:#65d6c2}
-.back-home{font-size:13px;font-weight:700;opacity:.9}
-.wrap{width:min(1488px,91%);margin:36px auto 64px}
-.page-heading{margin:0 0 25px}
-.page-heading h1{font:800 clamp(25px,3vw,32px) Lexend,sans-serif;margin:0 0 7px;color:#f7faf8;letter-spacing:-.6px}
-.page-heading p{margin:0;color:#b9d0c8;font-size:15px;line-height:1.65}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.card{position:relative;overflow:hidden;background:var(--card);color:var(--ink);border-radius:21px;padding:35px 34px 32px;min-height:355px;display:flex;flex-direction:column;box-shadow:0 12px 32px #00000012;transition:transform .2s ease,box-shadow .2s ease}
-.card:before{content:"";position:absolute;inset:0 0 auto;height:7px;background:linear-gradient(90deg,#37bca7,#9bdfc9)}
-.card:hover{transform:translateY(-4px);box-shadow:0 18px 38px #00000024}
-.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 23px}
-.tag{display:inline-flex;align-items:center;min-height:36px;padding:8px 15px;border-radius:999px;background:#d8eee5;color:#145b52;font-size:12px;font-weight:800;letter-spacing:.15px}
-.grade{width:56px;height:56px;display:grid;place-items:center;flex:0 0 56px;border-radius:17px;background:#e1f1e8;color:#164b43;font:500 27px Lexend,sans-serif}
-.card h2{font:700 clamp(24px,2.2vw,30px) Lexend,sans-serif;margin:0 0 12px;letter-spacing:-.5px}
-.card p{color:var(--muted);font-size:15px;line-height:1.8;margin:0 0 27px;max-width:430px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:flex-start;margin-top:auto;min-height:56px;padding:0 22px;border-radius:13px;background:var(--button);color:#fff;text-decoration:none;font-size:15px;font-weight:800;transition:background .18s ease,transform .18s ease,box-shadow .18s ease}
-.btn:hover{background:var(--button-hover);transform:translateY(-2px);box-shadow:0 8px 18px #064b4330}
-.btn:focus-visible,header a:focus-visible{outline:3px solid #f4c34b;outline-offset:4px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{min-height:330px;padding:30px 27px}}
-@media(max-width:620px){header{padding:14px 5%;flex-wrap:wrap}.wrap{margin:27px auto 45px}.grid{grid-template-columns:1fr;gap:16px}.card{min-height:300px;padding:28px 25px}.page-heading p{font-size:14px}.card p{font-size:14px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
-</style>
-<script src="accessibility.js" defer></script>
-</head>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#174d43 0%,#0b1d1a 55%);color:#f4f8f5;font-family:"Be Vietnam Pro",Arial,sans-serif;line-height:1.65}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:13px clamp(18px,4vw,64px);background:#0b1d1af2;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff20}
+.logo{font:800 29px Lexend,sans-serif;color:#fff;text-decoration:none}.logo span{color:#49cbb8}nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}nav a{padding:9px 12px;border-radius:12px;color:#c4d2cd;text-decoration:none;font-size:13px;font-weight:700}nav a:hover,nav a.active{background:#174b43;color:white}
+#modeBtn{border:1px solid #42635d;border-radius:999px;background:#143b37;color:#fff;padding:10px 15px;font:inherit;font-weight:700;white-space:nowrap;cursor:pointer}
+main{width:min(1160px,90%);margin:auto;padding:48px 0 76px}.back{display:inline-flex;margin-bottom:18px;color:#9ddfd2;text-decoration:none;font-size:13px;font-weight:700}.hero{padding:clamp(28px,5vw,52px);border:1px solid #3b8c7b;border-radius:26px;background:linear-gradient(115deg,#0c5148,#10433c 60%,#153d37);box-shadow:0 22px 55px #0002}.eyebrow{color:#71e0cf;font-weight:800;letter-spacing:1.7px;font-size:11px}.hero h1{font:800 clamp(30px,4.5vw,45px)/1.2 Lexend,sans-serif;margin:12px 0;color:#fff}.hero p{max-width:700px;margin:0;color:#c5ddd5;font-size:15px}
+.section-head{margin:38px 0 17px}.section-head h2{font:700 22px Lexend,sans-serif;margin:0}.section-head p{margin:4px 0 0;color:#9eb8ae;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:285px;padding:27px;border-radius:22px;background:linear-gradient(145deg,#f1f8f1,#e4f1e8);color:#123f3a;border:1px solid #d2e6dc;box-shadow:0 12px 30px #0002;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;background:linear-gradient(90deg,#39bda9,#a5ddc9)}
+.card-top{display:flex;align-items:center;justify-content:space-between;width:100%}.tag{background:#d7eee5;color:#0a5550;border-radius:999px;padding:6px 11px;font-size:10px;font-weight:800;letter-spacing:.5px}.symbol{display:grid;place-items:center;width:45px;height:45px;border-radius:14px;background:#dcefe6;font-size:22px}
+.card h2{font:700 25px Lexend,sans-serif;margin:18px 0 7px}.card p{color:#617b73;font-size:13px;line-height:1.75;margin:0 0 22px}
+.card a,.card .soon{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:800;text-decoration:none}
+.card a{background:#073d3b;color:white}.card a:hover{background:#0b5b51}.card .soon{background:#dce9e2;color:#60766d;cursor:default}
+footer{text-align:center;padding:25px;color:#a9bbb5;border-top:1px solid #ffffff12;font-size:13px}
+body.accessible .hero,body.accessible .card{border:2px solid #ffeb3b}body.accessible .card{background:#000;color:#fff}body.accessible .card p{color:#fff}body.accessible .card a{background:#ffeb3b;color:#000}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:flex-start}}
+@media(max-width:600px){main{width:94%;padding:26px 0 52px}.grid{grid-template-columns:1fr}.card{min-height:240px;padding:23px}.hero{padding:25px 21px}.hero h1{font-size:31px}nav a{font-size:12px;padding:8px}}
+</style><link rel="stylesheet" href="theme-fix.css?v=20261204-unified">
+<link rel="stylesheet" href="exam-prep.css?v=20261202"></head>
 <body class="exam-prep">
-<header>
-<a class="logo" href="index.html">Oops<span>!</span></a>
-<a class="back-home" href="exam-hub.html">← Quay lại Ôn thi</a>
-</header>
-<main class="wrap">
-<section class="page-heading">
-<h1>Chọn khối lớp</h1>
-<p>Mỗi khối có khu vực đề thi riêng, được bổ sung và cập nhật theo từng giai đoạn.</p>
+<header><a class="logo" href="index.html">Oops<span>!</span></a><nav aria-label="Main navigation"><a href="index.html">Trang chủ</a><a href="grammar.html">Ngữ pháp</a><a href="vocabulary.html">Từ vựng</a><a href="ielts.html">IELTS</a><a class="active" href="exam-hub.html">Ôn thi</a><a href="roadmap.html">Lộ trình</a><a href="profile.html">Hồ sơ</a></nav><button id="modeBtn" type="button" aria-pressed="false">Chế độ tiếp cận</button></header>
+<main>
+<a class="back" href="exam-hub.html">← Quay lại mục Ôn thi</a>
+<section class="hero"><div class="eyebrow">HSG EXAM PREPARATION</div><h1>Ôn thi HSG</h1><p>Chọn khối lớp để truy cập bộ đề luyện tập học sinh giỏi Tiếng Anh phù hợp với mục tiêu của bạn.</p></section>
+<div class="section-head"><h2>Chọn khối lớp</h2><p>Mỗi khối có khu vực đề thi riêng, được bổ sung và cập nhật theo từng giai đoạn.</p></div>
+<section class="grid" aria-label="Chọn khối lớp">
+<article class="card"><div class="card-top"><span class="tag">HSG TIẾNG ANH</span><span class="symbol" aria-hidden="true">10</span></div><h2>Khối 10</h2><p>Đề luyện tập học sinh giỏi cấp tỉnh lớp 10, được trình bày theo cấu trúc bài thi và có hướng dẫn làm bài.</p><a href="hsg-grade10.html">Xem đề khối 10 →</a></article>
+<article class="card"><div class="card-top"><span class="tag">HSG TIẾNG ANH</span><span class="symbol" aria-hidden="true">11</span></div><h2>Khối 11</h2><p>Đề luyện tập học sinh giỏi cấp tỉnh lớp 11, có nội dung đa dạng và phần đáp án, giải thích chi tiết.</p><a href="hsg-grade11.html">Xem đề khối 11 →</a></article>
+<article class="card"><div class="card-top"><span class="tag">HSG TIẾNG ANH</span><span class="symbol" aria-hidden="true">12</span></div><h2>Khối 12</h2><p>Đề luyện tập học sinh giỏi cấp tỉnh lớp 12, hỗ trợ ôn tập kiến thức và rèn luyện kỹ năng làm bài.</p><a href="hsg-grade12.html">Xem đề khối 12 →</a></article>
 </section>
-<section class="grid" aria-label="Chọn khối học sinh giỏi">
-<article class="card">
-<div class="card-top"><span class="tag">TIẾNG ANH · HỌC SINH GIỎI</span><span class="grade" aria-label="Khối 10">10</span></div>
-<h2>Khối 10</h2>
-<p>Đề luyện tập học sinh giỏi cấp tỉnh lớp 10, được trình bày theo cấu trúc bài thi và có hướng dẫn làm bài.</p>
-<a class="btn" href="hsg-grade10.html">Xem đề khối 10 <span aria-hidden="true">→</span></a>
-</article>
-<article class="card">
-<div class="card-top"><span class="tag">TIẾNG ANH · HỌC SINH GIỎI</span><span class="grade" aria-label="Khối 11">11</span></div>
-<h2>Khối 11</h2>
-<p>Đề luyện tập học sinh giỏi cấp tỉnh lớp 11, có nội dung đa dạng và phần đáp án, giải thích chi tiết.</p>
-<a class="btn" href="hsg-grade11.html">Xem đề khối 11 <span aria-hidden="true">→</span></a>
-</article>
-<article class="card">
-<div class="card-top"><span class="tag">TIẾNG ANH · HỌC SINH GIỎI</span><span class="grade" aria-label="Khối 12">12</span></div>
-<h2>Khối 12</h2>
-<p>Đề luyện tập học sinh giỏi cấp tỉnh lớp 12, hỗ trợ ôn tập kiến thức và rèn luyện kỹ năng làm bài.</p>
-<a class="btn" href="hsg-grade12.html">Xem đề khối 12 <span aria-hidden="true">→</span></a>
-</article>
-</section>
-</main>
-</body>
-</html>
+</main><footer>Oops! — Make mistakes. Make progress.</footer><script src="accessibility.js?v=20261202-auto-read"></script></body></html>
