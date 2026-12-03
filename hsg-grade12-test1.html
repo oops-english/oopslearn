@@ -1,0 +1,674 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HSG Tiếng Anh 12 · Đề 1 | Oops!</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lexend:wght@500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#0b1d1a;--mint:#48c9b5;--gold:#f4bf45;--ink:#143e38;--paper:#f0f7f1}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#174d43,var(--bg) 55%);color:#f4f8f5;font-family:"Be Vietnam Pro",Arial,sans-serif;line-height:1.6}
+header{position:sticky;top:0;z-index:20;background:#0b1d1af2;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff20;padding:12px max(4%,calc((100% - 1160px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}header a{color:#e5f4ee;text-decoration:none;font-weight:700;font-size:13px}.logo{font:800 22px Lexend,sans-serif}.logo span{color:var(--mint)}
+main{width:min(1160px,92%);margin:28px auto 120px}.hero{padding:26px clamp(18px,4vw,38px);border:1px solid #3b8c7b;border-radius:22px;background:linear-gradient(115deg,#0c5148,#10433c 65%,#153d37);box-shadow:0 16px 38px #0002}.eyebrow{font-size:11px;letter-spacing:1.4px;font-weight:800;color:#71e0cf}.hero h1{font:800 clamp(25px,4vw,36px)/1.25 Lexend;margin:8px 0}.hero p{margin:5px 0;color:#c5ddd5;font-size:13px}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.meta span{border:1px solid #ffffff24;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;color:#e4f4ed}
+.exam-top{position:sticky;top:59px;z-index:15;background:#123d36;border:1px solid #2c6a5e;border-radius:15px;padding:12px 15px;margin:16px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 10px 25px #0003}.exam-top h2{font:700 14px Lexend;margin:0}.sub{font-size:11px;color:#b9d3c9}.timer{font:800 22px Lexend;color:#f7d16b;font-variant-numeric:tabular-nums}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;background:var(--gold);color:#193d35;padding:10px 15px;font:800 13px "Be Vietnam Pro";cursor:pointer}.btn.secondary{background:#e3eee8;color:#16453d}.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #f4bf45;outline-offset:3px}
+.progress-wrap{height:6px;background:#ffffff20;border-radius:99px;overflow:hidden;margin:12px 0}.progress-bar{height:100%;width:0;background:var(--mint);transition:width .2s}
+.section-title{font:700 18px Lexend;color:#f2f8f4;margin:24px 0 10px}.instructions{background:#17473f;border:1px solid #286b5e;border-radius:13px;padding:15px 18px;color:#d3e8df;font-size:13px;white-space:pre-wrap;margin:10px 0}
+.question-list{display:grid;gap:11px}.question{background:var(--paper);color:var(--ink);border:1px solid #d7e6dd;border-radius:14px;padding:16px 18px;scroll-margin-top:150px}.qhead{display:flex;justify-content:space-between;gap:12px;color:#39756a;font-size:11px;font-weight:800;margin-bottom:7px}.qtext{font-size:14px;line-height:1.75;margin:0 0 10px;white-space:pre-wrap}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.option{display:flex;align-items:flex-start;gap:9px;border:1px solid #d4e2da;border-radius:10px;padding:9px 11px;cursor:pointer;background:#fff;color:#244d44;font-size:13px}.option:hover{border-color:#49bda9;background:#f3fbf7}.option input{accent-color:#0a7668;margin-top:4px;flex:0 0 auto}.answer-input{width:100%;min-height:42px;border:1px solid #c7d9cf;border-radius:9px;padding:10px;font:13px "Be Vietnam Pro";background:#fff;color:#173f39}.answer-input.long{min-height:130px;resize:vertical}
+.navbar{position:fixed;z-index:18;bottom:0;left:0;right:0;background:#0c211ef2;backdrop-filter:blur(12px);border-top:1px solid #ffffff20;padding:9px max(3%,calc((100% - 1160px)/2));display:flex;gap:6px;align-items:center;overflow-x:auto}.navlabel{white-space:nowrap;font-size:10px;color:#bed1c9;font-weight:700;margin-right:4px}.navnum{flex:0 0 30px;width:30px;height:30px;border-radius:50%;border:1px solid #60776f;background:#e8eee9;color:#23473f;font-size:11px;font-weight:800;cursor:pointer}.navnum.done{background:#36c1a5;border-color:#36c1a5;color:#063e36}
+.result{display:none;background:#f0f7f1;color:#173f39;border-radius:18px;padding:22px;margin:20px 0}.result.show{display:block}.result h2{font:700 21px Lexend}body.accessible .question,body.accessible .option{background:#fff;color:#000;border:2px solid #000}body.accessible .qhead{color:#000}body.accessible .instructions{background:#000;color:#fff;border:2px solid #fff}
+@media(max-width:680px){header{flex-wrap:wrap}.exam-top{top:55px;align-items:flex-start;flex-wrap:wrap}.options{grid-template-columns:1fr}.question{padding:14px}.hero{padding:20px}.timer{font-size:19px}}
+</style><style>
+header a.back-home{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 16px;border:1px solid #43c7b6;border-radius:999px;background:#143b37;color:#f4f8f5!important;font:700 13px/1.25 "Be Vietnam Pro",Arial,sans-serif;text-decoration:none!important;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.16);transition:background .18s,border-color .18s,transform .18s}
+header a.back-home:hover{background:#43c7b6;color:#073d3b!important;border-color:#43c7b6;transform:translateY(-1px)}
+header a.back-home:focus-visible{outline:3px solid #f4bf45;outline-offset:4px}
+body.accessible header a.back-home{background:#ffeb3b;color:#000!important;border:2px solid #fff;text-decoration:underline!important}
+@media(max-width:560px){header a.back-home{min-height:40px;padding:8px 12px;font-size:12px}}
+</style><script src="accessibility.js" defer></script></head><body class="exam-prep"><header><a class="back-home" href="hsg-grade12.html">← Danh sách đề HSG 11</a><span class="logo">Oops<span>!</span></span><span>HSG TIẾNG ANH 12 · ĐỀ 8</span></header><main><section class="hero"><div class="eyebrow">KỲ THI HỌC SINH GIỎI CẤP TỈNH · KHỐI 12</div><h1>Đề luyện tập số 01</h1><p>Thời gian làm bài: 180 phút · Tổng điểm: 20,0</p><div class="meta"><span>180 PHÚT</span><span>20,0 ĐIỂM</span><span>ĐỀ THI ĐẦY ĐỦ</span></div></section><section class="exam-top"><div><h2>ĐỀ THI ĐANG LÀM</h2><div class="sub" id="progressText"></div><div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div></div><div class="actions"><div class="timer" id="timer">180:00</div><button class="btn secondary" id="startBtn" type="button">Bắt đầu tính giờ</button><button class="btn" id="submitBtn" type="button">Nộp bài</button></div></section><div id="questionList" class="question-list"></div><section id="result" class="result"><h2>Đã ghi nhận bài làm</h2><p id="resultSummary"></p><button class="btn secondary" id="backBtn" type="button">Quay lại danh sách đề</button></section><div class="navbar"><span class="navlabel">ĐI ĐẾN CÂU</span><div id="questionNav" style="display:flex;gap:6px"></div></div><pre id="questionSource" hidden>ĐỀ LUYỆN TẬP SỐ 01
+
+PHẦN I. NGỮ ÂM (1.0 ĐIỂM – 5 CÂU, 0.2 ĐIỂM/CÂU)
+Câu 1–3: Chọn từ có phần gạch chân phát âm khác với ba từ còn lại.
+
+   1.​ A. chauvinism B. charlatan C. chivalry D. choler
+
+   2.​ A. debt B. subtle C. plumb D. obtuse
+
+   3.​ A. weird B. freight C. reign D. veil
+
+Câu 4–5: Chọn từ có trọng âm chính rơi vào vị trí khác với ba từ còn lại.
+
+   4.​ A. anomaly B. epitome C. hyperbole D. monastery
+
+   5.​ A. incontrovertible B. irreconcilable C. incomprehensible D. authoritarian
+
+
+PHẦN II. NGỮ PHÁP &amp; TỪ VỰNG (6.0 ĐIỂM – 35 CÂU)
+
+Mục 1: Trắc nghiệm 4 lựa chọn (18 câu – 3.0 điểm)
+Chọn đáp án đúng nhất (A, B, C, hoặc D) để hoàn thành mỗi câu sau.
+
+   6.​ Not until the satellite telemetry had been cross-checked ______ the exact cause of the
+       orbital drift identified. A. was B. were C. did D. had
+
+   7.​ The oversight board stipulated that every contractor ______ independent safety
+       verification prior to commissioning. A. undergo B. undergoes C. underwent D. is
+       undergoing
+&lt;PARSED TEXT FOR PAGE: 2 / 54&gt;
+8.​ ______ by decades of unlined industrial seepage, the shallow aquifer required costly
+    pump-and-treat remediation. A. Contaminated B. Contaminating C. Having
+    contaminated D. To contaminate
+
+9.​ Had the port authority ______ storm-surge barriers earlier, the coastal rail corridor
+    would not be closed for repairs now. A. installed B. install C. been installing D. would
+    install
+
+10.​Seldom ______ such rigorous empirical alignment across independent longitudinal
+    cohort studies. A. do epidemiologists encounter B. epidemiologists encounter C.
+    encounter epidemiologists D. epidemiologists have encountered
+
+11.​The central bank acted decisively to ______ off a liquidity crunch in the interbank
+    lending market. A. stave B. wear C. wade D. weave
+
+12.​After weeks of deadlock, the negotiating teams finally managed to ______ out a binding
+    emissions framework. A. hammer B. nail C. rivet D. bolt
+
+13.​His propensity for ______ statistics during quarterly briefings steadily eroded
+    institutional credibility. A. massaging B. kneading C. pressing D. squeezing
+
+14.​The monograph offers a ______ critique of engagement-maximizing algorithms in
+    democratic public discourse. A. trenchant B. transient C. translucent D. trite
+
+15.​Public enthusiasm for the highway expansion began to ______ once independent
+    congestion models were published. A. flag B. flap C. flit D. flare
+
+16.​Although the early prototype seemed ______, salt-spray trials exposed severe
+    corrosion vulnerabilities. A. robust B. rustic C. raucous D. rueful
+
+17.​Her ______ judgment under pressure prevented a minor transformer fault from
+    cascading into a regional blackout. A. level-headed B. heavy-handed C. half-hearted
+    D. light-fingered
+
+18.​Regulators vowed to ______ down on unsubstantiated carbon-neutrality claims in
+    consumer advertising. A. crack B. clamp C. knock D. shut
+
+19.​Trying to resolve chronic housing unaffordability solely through short-term rent
+    vouchers is putting a Band-Aid on a ______ wound. A. gaping B. gawking C. gasping D.
+    gazing
+
+20.​Rather than confronting structural pension deficits, the ministry merely ______ over
+    actuarial warnings. A. glossed B. glazed C. glinted D. gloated
+
+21.​Tensions over dry-season water allocations ______ to a head during the emergency
+    basin council meeting. A. came B. went C. got D. ran
+&lt;PARSED TEXT FOR PAGE: 3 / 54&gt;
+   22.​Lan: "I'm hesitant to submit my paper to that journal; their peer-review standards are
+       notoriously stringent." Minh: "______. Even if they request revisions, the feedback will
+       elevate your argument tremendously." A. Nothing ventured, nothing gained B. Better
+       late than never C. Every cloud has a silver lining D. Barking dogs seldom bite
+
+   23.​Dr. Tran: "Would you mind if I circulated a preliminary draft of our findings to the
+       steering committee?" Prof. Le: "______, provided you clearly watermark every page as
+       confidential." A. By all means B. Perish the thought C. Not on your life D. That's the last
+       straw
+
+
+Mục 2: Từ đồng nghĩa – Trái nghĩa (4 câu – 0.8 điểm)
+Câu 24–25: Chọn từ/cụm từ GẦN NGHĨA NHẤT (CLOSEST in meaning) với phần được in đậm
+trong mỗi câu.
+
+   24.​The panel dismissed the vendor's cost projections as specious, noting that key
+       maintenance expenses had been omitted. A. superficially plausible but fundamentally
+       flawed B. exhaustively verified by independent auditors C. excessively cautious and
+       conservative D. transparently documented with raw data
+
+   25.​Faced with mounting evidence of data fabrication, the research institute moved swiftly
+       to repudiate the published study. A. formally disavow and reject B. quietly replicate in
+       secret C. enthusiastically endorse D. indefinitely postpone
+
+Câu 26–27: Chọn từ/cụm từ TRÁI NGHĨA NHẤT (OPPOSITE in meaning) với phần được in
+đậm trong mỗi câu.
+
+   26.​Critics argued that the new zoning ordinance would exacerbate socioeconomic
+       segregation across outer suburbs. A. alleviate B. aggravate C. perpetuate D. instigate
+
+   27.​Her laconic replies during the cross-examination frustrated attorneys hoping to draw
+       her into contradiction. A. verbose B. terse C. pithy D. reticent
+
+
+Mục 3: Cấu tạo từ (8 câu – 1.2 điểm)
+Hoàn thành các câu sau (28–31) bằng dạng đúng của từ trong ngoặc.
+
+   28.​The oversight committee found the applicant's environmental mitigation plan ______
+       and deferred approval. (CONVINCE)
+
+   29.​Rapid ______ of container terminals has increased port throughput while reshaping
+       dockworker skill requirements. (AUTOMATE)
+
+   30.​Her ______ commitment to open-access science earned admiration across
+       international research consortia. (WAVER)
+&lt;PARSED TEXT FOR PAGE: 4 / 54&gt;
+   31.​Ecologists warned that unregulated coastal sand mining would ______ nesting
+       sea-turtle beaches. (DANGER)
+
+Hoàn thành đoạn văn ngắn sau (32–35) bằng dạng đúng của các từ trong ngoặc.
+
+Regenerative grazing—moving livestock rotationally across fenced pasture paddocks to mimic
+wild herd migrations—is gaining interest among grassland ecologists. By giving grazed
+grasses adequate recovery periods, rotational management stimulates deeper root growth
+and boosts soil organic carbon 32. __ (SEQUESTER). Healthier root systems also improve
+water infiltration, reducing drought 33. __ (VULNERABLE) on semi-arid rangelands.
+Achieving consistent ecological gains requires 34. __ (CARE) stocking-rate adjustments
+matched to seasonal rainfall and ongoing pasture 35. __ (MONITOR).
+
+
+Mục 4: Tìm lỗi sai (5 câu – 1.0 điểm)
+Đoạn văn dưới đây chứa 5 lỗi sai (về ngữ pháp, cấu trúc câu hoặc kết hợp từ). Hãy xác định 5
+từ/cụm từ sai và viết lại phương án sửa đúng.
+
+      Urban light-rail systems—electric passenger trains operating primarily on
+      dedicated street-level or elevated rights-of-way—have experienced a global
+      renaissance over the past three decades. Unlike heavy underground subways that
+      require massive tunneling budgets, modern light rail (36) offer a flexible middle
+      ground between bus lanes and full metro networks. However, designing an
+      effective light-rail corridor (37) require careful integration with pedestrian zones,
+      bicycle networks, and feeder bus schedules. Shared traffic intersections without
+      signal priority often (38) slows train speeds and undermines schedule reliability
+      during rush hours. In many mid-sized cities, utility relocation expenses and
+      fragmented municipal governance (39) remains major hurdles during
+      construction. Ultimately, investing in reliable urban rail (40) help cities build
+      cleaner, more equitable mobility systems.
+
+
+PHẦN III. ĐỌC HIỂU (7.0 ĐIỂM – 35 CÂU, 0.2 ĐIỂM/CÂU)
+
+Mục 1: Đọc điền từ có gợi ý – Guided Cloze Test (10 câu – 2.0 điểm)
+Đọc đoạn văn sau và chọn phương án đúng nhất (A, B, C, hoặc D) cho mỗi chỗ trống.
+
+The Science of Dark-Sky Conservation
+
+For millions of years, life on Earth evolved under a predictable rhythm of bright days and dark,
+star-filled nights. Over the past century, however, the rapid expansion of electric
+streetlighting, illuminated billboards, and industrial floodlights has 41 ______ natural nocturnal
+darkness across much of the inhabited world. Today, more than eighty percent of the global
+population lives under light-polluted skies, where artificial skyglow obscures the Milky Way.
+&lt;PARSED TEXT FOR PAGE: 5 / 54&gt;
+Ecological research demonstrates that artificial light at night (ALAN) 42 __ biological clocks
+and behaviors across taxa. Newly hatched sea turtles, instinctively drawn toward the
+brightest horizon—historically moonlight reflecting off ocean waves—frequently
+become disoriented by coastal streetlights and crawl inland toward fatal traffic.
+Migratory songbirds navigating by starlight are similarly 43 __ toward illuminated
+skyscrapers, resulting in hundreds of millions of fatal window collisions annually.
+
+In humans, exposure to blue-rich evening light suppresses melatonin secretion, 44 __
+circadian rhythms and impairing restorative sleep. Fortunately, unlike persistent
+chemical pollutants, light pollution can be mitigated 45 __ through thoughtful lighting
+design.
+
+Municipalities worldwide are adopting "dark-sky friendly" practices: installing fully shielded
+fixtures that direct light downward rather than upward into the atmosphere, shifting from
+harsh blue-white LEDs to warmer amber spectra, and deploying motion sensors or late-night
+dimming 46 __. Establishing certified dark-sky parks and reserves not only 47 __
+nocturnal wildlife habitats, but also stimulates sustainable astro-tourism in rural communities.
+By treating darkness as a vital ecological 48 __ rather than an absence to be erased, cities
+can slash wasted electricity, 49 __ public health, and 50 ______ humanity's timeless view of
+the cosmos.
+
+   41.​A. eroded       B. evoked        C. eluded      D. emulated
+
+   42.​A. disrupts     B. disperses     C. dispels     D. disputes
+
+   43.​A. lured       B. lurked      C. lulled      D. lumped
+
+   44.​A. desynchronizing B. decontaminating C. deconstructing D. decentralizing
+
+   45.​A. instantaneously B. intermittently C. intricately D. inadvertently
+
+   46.​A. protocols     B. prototypes     C. protagonists D. protons
+
+   47.​A. safeguards B. sabotages          C. saturates     D. scaffolds
+
+   48.​A. resource      B. recourse     C. remorse        D. repose
+
+   49.​A. bolster     B. blunder      C. baffle      D. belittle
+
+   50.​A. preserve      B. reserve      C. observe      D. deserve
+
+
+Mục 2: Đọc điền từ mở – Open Cloze Test (10 câu – 2.0 điểm)
+Điền MỘT từ thích hợp nhất vào mỗi chỗ trống.
+
+Why Coastal Kelp Forests Are Vital Marine Ecosystems
+&lt;PARSED TEXT FOR PAGE: 6 / 54&gt;
+Along cool, nutrient-rich rocky coastlines from California and Chile to South Africa and
+Tasmania, giant brown algae known as kelp form towering underwater forests. Growing at
+remarkable speeds—sometimes up 51 ______ half a meter per day under ideal
+conditions—kelp forests create complex three-dimensional habitats that shelter hundreds of
+species of fish, invertebrates, and marine mammals.
+
+Beyond supporting rich fisheries, kelp canopies dampen wave energy, helping protect
+vulnerable shorelines 52 __ coastal erosion. Through rapid photosynthesis, kelp also
+absorbs substantial quantities of dissolved carbon dioxide, temporarily easing local
+ocean acidification; fragments of detached kelp that drift into deep ocean trenches can
+even sequester carbon 53 __ the long term.
+
+However, kelp forests face mounting threats from marine heatwaves, agricultural runoff, and
+overfishing 54 __ key predators such as sea otters and spiny lobsters. When predators
+disappear, populations of kelp-eating sea urchins can explode, mowing down lush
+underwater forests into barren "urchin barrens" 55 __ support far less marine life.
+Restoring degraded kelp ecosystems requires 56 __ integrated approach: curbing coastal
+pollution, rebuilding predator populations through marine protected areas, and
+selectively culling overabundant urchins 57 __ necessary. Protecting these dynamic
+underwater forests is essential 58 __ maintaining coastal biodiversity 59 __ supporting the
+livelihoods 60 ______ fishing communities worldwide.
+
+
+Mục 3: Đọc hiểu trả lời câu hỏi – Reading Comprehension (10 câu – 2.0
+điểm)
+Đọc kỹ 2 bài đọc học thuật sau và chọn câu trả lời đúng nhất (A, B, C, hoặc D) cho mỗi câu
+hỏi.
+
+Passage 1: Direct Air Capture and the Role of Carbon Dioxide Removal
+Rapidly slashing greenhouse gas emissions—by replacing fossil fuels with clean electricity,
+improving energy efficiency, and halting deforestation—remains the indispensable foundation
+of climate stabilization. Yet climate scientists increasingly conclude that emission reductions
+alone will not suffice to limit global warming to well below two degrees Celsius. Certain
+residual emissions from agriculture, aviation, and heavy industry are difficult to eliminate
+completely, while legacy carbon dioxide already accumulated in the atmosphere continues to
+drive warming. Consequently, climate mitigation pathways increasingly incorporate "carbon
+dioxide removal" (CDR)—technologies and practices that extract carbon dioxide directly from
+ambient air and store it durably.
+
+Among engineered CDR approaches, Direct Air Capture (DAC) has attracted intense scientific
+and commercial interest. Unlike point-source carbon capture, which filters concentrated
+carbon dioxide from power-plant or factory smokestacks, DAC uses large fans to draw
+ambient air—where carbon dioxide constitutes only about 0.04 percent—across specialized
+&lt;PARSED TEXT FOR PAGE: 7 / 54&gt;
+chemical sorbents or liquid solvents. Once the capture medium becomes saturated, heat or
+electricity is applied to release a pure stream of carbon dioxide, regenerating the sorbent for
+repeated cycles. The captured gas can then be compressed and injected deep underground
+into basaltic or saline rock formations, where it mineralizes permanently over time, or utilized
+in long-lived products such as carbonated concrete.
+
+Despite its geological permanence and location flexibility—DAC facilities can be built near
+underground storage sites rather than tethered to specific factories—the technology faces
+steep thermodynamic and economic hurdles. Because atmospheric carbon dioxide is roughly
+three hundred times more dilute than smokestack exhaust, separating it requires substantial
+energy and large air-contacting equipment. Currently, DAC costs remain high, and scaling
+facilities to remove billions of tons of carbon dioxide annually would demand vast supplies of
+additional clean electricity and thermal energy.
+
+Climate policy experts therefore warn against treating Direct Air Capture as an excuse to
+delay immediate emission cuts. Removing a ton of carbon dioxide from ambient air is
+inherently more expensive than preventing that ton from being emitted in the first place.
+However, when deployed alongside rapid decarbonization—and supported by transparent
+monitoring, verification, and public procurement—DAC can serve as a vital tool for neutralizing
+unavoidable residual emissions and gradually drawing down historical atmospheric carbon.
+
+   61.​What is the main purpose of Passage 1? A. To argue that Direct Air Capture makes
+       cutting fossil-fuel emissions unnecessary B. To explain how Direct Air Capture works,
+       examine its thermodynamic and cost challenges, and define its role alongside emission
+       cuts C. To trace the invention of wind turbines in nineteenth-century Denmark D. To
+       prove that ambient air consists mainly of pure carbon dioxide
+
+   62.​Why do climate scientists believe emission reductions alone may not suffice according
+       to paragraph 1? A. Because residual emissions in sectors like agriculture and aviation
+       are hard to eliminate and past emissions remain in the atmosphere B. Because
+       renewable energy technologies produce more carbon dioxide than coal plants C.
+       Because plants and oceans have completely stopped absorbing any gas D. Because
+       global temperatures have already dropped below pre-industrial levels
+
+   63.​How does Direct Air Capture differ from point-source carbon capture in paragraph 2?
+       A. DAC extracts dilute carbon dioxide directly from ambient air rather than
+       concentrated factory smokestack exhaust. B. DAC operates exclusively inside active
+       coal-fired power stations. C. Point-source capture uses giant fans to filter air in remote
+       deserts. D. DAC releases captured carbon dioxide immediately back into the sky.
+
+   64.​Why is Direct Air Capture energetically expensive according to paragraph 3? A.
+       Because carbon dioxide is extremely dilute in ambient air (around 0.04 percent),
+       requiring large fans and significant energy to separate B. Because chemical sorbents
+&lt;PARSED TEXT FOR PAGE: 8 / 54&gt;
+       can never be regenerated or reused C. Because basaltic rock formations exist only on
+       the Moon D. Because fans cannot operate using renewable electricity
+
+   65.​Why do policy experts warn against viewing DAC as a substitute for immediate
+       emission reductions in paragraph 4? A. Because capturing dilute carbon from the air
+       costs far more than preventing emissions at their source B. Because DAC facilities emit
+       toxic sulfur clouds into nearby cities C. Because international law bans all forms of
+       underground carbon storage D. Because renewable electricity cannot be expanded in
+       the future
+
+Passage 2: The Economics of Green Public Procurement
+Governments are among the largest purchasers in any economy, spending trillions of dollars
+annually on public infrastructure, schools, hospitals, transit fleets, and office supplies.
+Traditionally, public procurement rules required agencies to award contracts to the lowest
+upfront bidder—an approach that often favored carbon-intensive cement, steel, and
+fossil-fueled vehicles while ignoring long-term environmental and health externalities.
+
+Green public procurement (GPP) reshapes purchasing criteria by incorporating lifecycle
+carbon footprints, energy efficiency, recyclability, and pollution standards into tender
+evaluations. When a municipality specifies low-carbon concrete for bridges or electric buses
+for transit routes, it creates guaranteed early demand that helps clean technologies achieve
+economies of scale and lower unit costs for the broader private market.
+
+Beyond stimulating green innovation, lifecycle-based purchasing frequently saves taxpayers
+money over time. Although electric vehicles or high-efficiency municipal buildings may carry
+higher initial purchase prices than conventional alternatives, lower fuel consumption, reduced
+maintenance expenses, and smaller utility bills often yield lower total cost of ownership across
+an asset's operational lifespan.
+
+Nevertheless, implementing green procurement faces practical hurdles, particularly within
+smaller municipalities. Procurement officers may lack standardized carbon-accounting tools
+to compare bids fairly, or fear legal challenges when rejecting a cheaper but higher-emitting
+proposal. Moreover, rigid annual budget rules often separate upfront capital budgets from
+long-term operating savings, discouraging agencies from paying slightly more today to save
+substantially tomorrow.
+
+Overcoming these barriers requires clear national sustainability benchmarks, standardized
+product environmental declarations, staff training, and budget reforms that evaluate total
+lifecycle costs. By aligning public spending with climate goals, governments can turn everyday
+purchasing into a powerful engine for industrial decarbonization.
+
+   66.​What flaw in traditional lowest-bidder procurement rules is identified in paragraph 1 of
+       Passage 2? A. They favored carbon-intensive materials and vehicles while disregarding
+       long-term environmental and health externalities. B. They prohibited governments from
+&lt;PARSED TEXT FOR PAGE: 9 / 54&gt;
+       purchasing school or hospital equipment. C. They required all public contracts to use
+       zero-emission steel. D. They eliminated private contractors from bidding on
+       infrastructure.
+
+   67.​How does green public procurement help lower clean-technology costs for the
+       broader market in paragraph 2? A. By creating predictable early demand that enables
+       clean technologies to reach economies of scale B. By banning private companies from
+       manufacturing electric buses C. By subsidizing coal-fired cement kilns indefinitely D.
+       By abolishing all environmental standards in construction
+
+   68.​The word externalities in paragraph 1 is closest in meaning to ______. A. unintended
+       side effects or indirect costs borne by society B. architectural decorations on exterior
+       walls C. imported raw materials from overseas ports D. short-term accounting profits
+       for contractors
+
+   69.​Why do rigid annual budget rules discourage green purchasing in paragraph 4? A.
+       Because they separate upfront capital expenses from long-term operating savings,
+       penalizing higher initial outlays even when lifecycle costs are lower B. Because
+       municipalities are legally forbidden from buying energy-efficient buildings C. Because
+       operating costs of electric vehicles exceed their purchase price every week D.
+       Because standardized environmental declarations do not exist anywhere
+
+   70.​What can be inferred from Passage 2 as a whole? A. Reforming public purchasing
+       criteria and budgeting rules can simultaneously reduce public lifecycle costs and
+       accelerate industrial decarbonization. B. Green procurement is only feasible in
+       countries without public infrastructure. C. Lowest-upfront-price rules always produce
+       the cheapest outcome for taxpayers over twenty years. D. Smaller municipalities have
+       zero need for standardized carbon-accounting tools.
+
+
+Mục 4: Nối tiêu đề – Matching Headings (5 câu – 1.0 điểm)
+Đọc đoạn văn sau và chọn tiêu đề phù hợp nhất (i–vii) cho từng đoạn văn A–E. Có 2 tiêu đề
+thừa không sử dụng.
+
+The Economics of Adaptive Reuse in Historic Buildings
+
+A. Across rapidly evolving cities, demolishing aging commercial, industrial, or institutional
+buildings to construct new ones has long been treated as routine urban renewal. Yet
+demolition discards vast quantities of "embodied carbon"—the greenhouse gases already
+emitted during the extraction, manufacture, and transport of existing concrete, steel, and
+brick—while generating enormous volumes of construction waste. Adaptive reuse, which
+repurposes structurally sound older buildings for new functions such as housing, cultural
+hubs, or workspaces, offers a compelling low-carbon alternative.
+&lt;PARSED TEXT FOR PAGE: 10 / 54&gt;
+B. Beyond climate benefits, adaptive reuse frequently preserves architectural heritage and
+neighborhood identity. Former textile mills, railway depots, post offices, and warehouses
+possess distinctive craftsmanship, high ceilings, and central locations that modern
+standardized developments struggle to replicate. Retaining these landmarks maintains
+historical continuity and anchors vibrant mixed-use districts without displacing established
+streetscapes.
+
+C. Financially, adaptive reuse can deliver competitive returns when projects are planned
+carefully. Reusing existing foundations and structural frames often shortens construction
+schedules compared with full demolition and ground-up rebuilding, enabling earlier tenant
+occupancy. In several jurisdictions, historic preservation tax credits, density bonuses, and
+streamlined zoning approvals further improve project feasibility.
+
+D. Nevertheless, retrofitting heritage structures presents distinct technical and regulatory
+complexities. Older buildings may conceal hazardous materials such as asbestos or lead
+paint, lack modern seismic reinforcement, or feature irregular floor plates that complicate
+modern mechanical, electrical, and plumbing integration. Strict heritage-facade rules can also
+restrict exterior insulation, requiring creative interior upgrades to meet contemporary
+energy-efficiency codes.
+
+E. Realizing the full potential of adaptive reuse requires early structural audits, flexible
+building-code compliance pathways, and skilled architects experienced in heritage
+conservation. When policymakers reward embodied-carbon savings alongside operational
+efficiency, cities can revitalize aging building stock while honoring their architectural past.
+
+Danh sách tiêu đề (List of Headings): i. Technical, safety, and regulatory hurdles in
+retrofitting older structures ii. Preserving architectural character and neighborhood identity iii.
+Embodied-carbon savings and waste reduction versus demolition iv. Policies, audits, and
+expertise needed to unlock adaptive reuse v. Schedule advantages and financial incentives for
+repurposing buildings vi. Why demolishing brick landmarks always uses zero energy vii.
+Proving that old warehouses never contain hazardous materials
+
+   71.​Paragraph A: ______
+
+   72.​Paragraph B: ______
+
+   73.​Paragraph C: ______
+
+   74.​Paragraph D: ______
+
+   75.​Paragraph E: ______
+&lt;PARSED TEXT FOR PAGE: 11 / 54&gt;
+PHẦN IV. VIẾT (6.0 ĐIỂM)
+
+Mục 1: Viết lại câu – Sentence Transformation (8 câu – 2.0 điểm, 0.25
+điểm/câu)
+Phần A (Câu 76–79): Hoàn thành câu thứ hai sao cho nghĩa không đổi so với câu thứ nhất, bắt
+đầu bằng từ gợi ý.
+
+   76.​Researchers believe that ancient coastal communities managed kelp beds selectively
+       to sustain shellfish harvests. → Ancient coastal communities
+       ______________________________________________.
+
+   77.​She only grasped the significance of the skyglow measurements after comparing rural
+       and urban observatory logs. → Only after
+       _____________________________________________________________.
+
+   78.​If the municipality hadn't adopted green procurement standards, low-carbon cement
+       suppliers wouldn't have scaled up locally. → Had the municipality
+       ___________________________________________________.
+
+   79.​"You should inspect all sorbent regeneration valves before restarting the capture
+       module," the lead engineer told the operators. → The lead engineer advised
+       ________________________________________________.
+
+Phần B (Câu 80–83): Hoàn thành câu thứ hai sử dụng từ in hoa trong ngoặc sao cho nghĩa
+không đổi. KHÔNG biến đổi dạng của từ trong ngoặc. Viết từ 3 đến 8 từ vào chỗ trống.
+
+   80.​The sudden suspension of the night-ferry route disappointed island residents across
+       the bay. (DISAPPOINTMENT) → The sudden suspension of the night-ferry route
+       __________________________ among island residents across the bay.
+
+   81.​It is almost certain that green public procurement will accelerate clean-cement
+       adoption in coming years. (LIKELIHOOD) → There is
+       _________________________________ green public procurement will accelerate
+       clean-cement adoption in coming years.
+
+   82.​She managed to stay calm and articulate despite intense questioning from the
+       oversight panel. (COMPOSURE) → She managed to
+       _________________________________ during the intense budget committee hearing.
+
+   83.​Hardly had the plenary session started when a technical fault interrupted the live
+       broadcast. (SOONER) → No _________________________________ a technical fault
+       interrupted the live broadcast.
+&lt;PARSED TEXT FOR PAGE: 12 / 54&gt;
+Mục 2: Sắp xếp câu / đoạn văn – Jumbled Sentences (4 câu – 1.0 điểm,
+0.25 điểm/câu)
+Chọn phương án sắp xếp đúng nhất (A, B, C, hoặc D) để tạo thành đoạn hội thoại, bức thư
+hoặc đoạn văn hoàn chỉnh.
+
+   84.​Sắp xếp đoạn hội thoại sau: a. Minh: That makes sense. If we pair rooftop solar with
+       battery storage, we can cut peak grid demand during afternoon labs. b. Lan: Have you
+       reviewed the energy audit data from our school's science wing yet? c. Minh: Yes, I
+       noticed that air conditioning and lab equipment account for nearly seventy percent of
+       our electricity bill. d. Lan: Exactly—and we could present that proposal to the student
+       council's sustainability grant committee next Friday. A. b – c – a – d B. c – b – d – a C.
+       b – a – c – d D. a – c – b – d
+
+   85.​Sắp xếp lá thư trang trọng sau: a. Consequently, we respectfully request an
+       extension of ten working days to submit the verified environmental impact addendum.
+       b. Dear Members of the Regional Urban Planning Commission, c. Thank you for your
+       consideration, and please let us know if additional hydrological data are required. d.
+       Following your preliminary review of our coastal wetland restoration proposal, our
+       engineering team initiated supplementary soil-salinity tests. e. Yours sincerely, Dr.
+       Nguyen Minh Anh, Project Coordinator. A. b – d – a – c – e B. b – a – d – c – e C. d – b
+       – a – e – c D. b – c – d – a – e
+
+   86.​Sắp xếp đoạn văn nghị luận sau: a. Furthermore, reusing existing structural frames
+       avoids the massive embodied-carbon emissions associated with producing new
+       cement and steel. b. Adaptive reuse of historic industrial buildings offers compelling
+       environmental and cultural advantages over routine demolition. c. Beyond carbon
+       savings, preserving distinctive brick facades and timber trusses maintains architectural
+       continuity and neighborhood identity. d. When supported by flexible building codes,
+       repurposing older structures can therefore revitalize urban districts sustainably. A. b –
+       a – c – d B. a – b – d – c C. b – c – d – a D. c – a – b – d
+
+   87.​Sắp xếp đoạn văn giải thích khoa học sau: a. Once saturated, the chemical sorbent
+       is heated to release a concentrated stream of pure carbon dioxide for deep geological
+       storage. b. Direct Air Capture (DAC) removes carbon dioxide directly from ambient air
+       rather than factory smokestacks. c. Because atmospheric carbon dioxide is highly
+       dilute, large fans must first draw vast volumes of air across specialized capture filters.
+       d. Although energy-intensive today, DAC could become vital for neutralizing residual
+       emissions from aviation and heavy industry. A. b – c – a – d B. c – b – a – d C. b – a – c
+       – d D. a – c – b – d
+&lt;PARSED TEXT FOR PAGE: 13 / 54&gt;
+Mục 3: Viết bài luận – Essay Writing (3.0 điểm)
+Viết một bài luận nghị luận xã hội dài khoảng 200–250 từ về chủ đề sau:
+
+     Some people believe that governments should use public procurement rules
+     to require low-carbon construction materials and electric vehicles even
+     when they carry higher upfront costs. Others argue that public agencies
+     must prioritize the lowest initial price to protect taxpayers and fund more
+     projects.
+
+     Discuss both views and give your own opinion.</pre><details id="answerDetails" hidden><summary>Đáp án và giải thích chi tiết</summary><pre>ĐÁP ÁN VÀ GIẢI THÍCH CHI TIẾT – ĐỀ SỐ 01
+
+PHẦN I. NGỮ ÂM (1.0 ĐIỂM)
+   1.​ D. choler — ch phát âm là /k/ (/ˈkɒl.ər/); các từ còn lại phát âm là /ʃ/: chauvinism
+       /ˈʃəʊ.vɪ.nɪ.zəm/, charlatan /ˈʃɑː.lə.tən/, chivalry /ˈʃɪv.əl.ri/.
+
+   2.​ D. obtuse — b được phát âm bình thường (/əbˈtjuːs/); các từ còn lại có b câm: debt
+       /det/, subtle /ˈsʌt.əl/, plumb /plʌm/.
+
+   3.​ A. weird — ei phát âm là /ɪə/ (/wɪəd/); các từ còn lại phát âm là /eɪ/: freight
+       /freɪt/, reign /reɪn/, veil /veɪl/.
+
+   4.​ D. monastery — Nhấn âm 1 (/ˈmɒn.ə.stər.i/); các từ còn lại nhấn âm 2: anomaly,
+       epitome, hyperbole.
+
+   5.​ D. authoritarian — Nhấn âm 4 (/ɔːˌθɒr.ɪˈteər.i.ən/); các từ còn lại nhấn âm 4/6
+       gần cuối: incontrovertible, irreconcilable, incomprehensible.
+
+
+PHẦN II. NGỮ PHÁP &amp; TỪ VỰNG (6.0 ĐIỂM)
+   6.​ A. was — Đảo ngữ với Not until + mệnh đề quá khứ hoàn thành + was + S
+       + V3/ed.
+
+   7.​ A. undergo — Giả định thức sau stipulated that + S + V nguyên mẫu.
+
+   8.​ A. Contaminated — Rút gọn mệnh đề trạng ngữ bị động.
+
+   9.​ A. installed — Đảo ngữ câu điều kiện hỗn hợp loại 3–2 (Had + S + V3/ed, S +
+       would + V).
+
+   10.​A. do epidemiologists encounter — Đảo ngữ với Seldom.
+&lt;PARSED TEXT FOR PAGE: 14 / 54&gt;
+11.​A. stave — Phrasal verb stave off (ngăn chặn, đẩy lùi).
+
+12.​A. hammer — Idiom hammer out (thảo luận kỹ để đạt thỏa thuận).
+
+13.​A. massaging — Idiom C1 massage statistics/figures (xào nấu, chỉnh sửa số
+    liệu).
+
+14.​A. trenchant — Tính từ C1 trenchant (sắc sảo, thẳng thắn).
+
+15.​A. flag — Động từ C1 flag (suy giảm hứng thú).
+
+16.​A. robust — Tính từ C1 robust (bền bỉ, vững chắc).
+
+17.​A. level-headed — Tính từ ghép C1 level-headed (điềm tĩnh, sáng suốt).
+
+18.​A. crack — Phrasal verb crack down on (siết chặt quản lý).
+
+19.​A. gaping — Tính từ gaping wound (vết thương hở lớn).
+
+20.​A. glossed — Phrasal verb gloss over (lướt qua, che lấp thiếu sót).
+
+21.​A. came — Idiom come to a head (đi tới cao trào).
+
+22.​A. Nothing ventured, nothing gained — Thành ngữ giao tiếp: Không liều thì không có
+    được thành quả.
+
+23.​A. By all means — Cứ tự nhiên / Hoàn toàn đồng ý (kèm điều kiện).
+
+24.​A. superficially plausible but fundamentally flawed — specious = có vẻ hợp lý bề
+    ngoài nhưng sai về bản chất.
+
+25.​A. formally disavow and reject — repudiate = bác bỏ, từ chối công nhận.
+
+26.​A. alleviate (làm dịu bớt) ≠ exacerbate (làm trầm trọng thêm).
+
+27.​A. verbose (dài dòng, nhiều lời) ≠ laconic (ngắn gọn, súc tích).
+
+28.​unconvincing | 29. automation | 30. unwavering | 31. endanger | 32. sequestration |
+    33. vulnerability | 34. careful | 35. monitoring
+
+29.​offer → offers (chủ ngữ số ít modern light rail)
+
+30.​require → requires (chủ ngữ danh động từ số ít designing)
+
+31.​slows → slow (chủ ngữ số nhiều intersections)
+
+32.​remains → remain (chủ ngữ kép expenses and... governance số nhiều)
+
+33.​help → helps (chủ ngữ danh động từ số ít investing)
+&lt;PARSED TEXT FOR PAGE: 15 / 54&gt;
+PHẦN III. ĐỌC HIỂU (7.0 ĐIỂM)
+   41.​A. eroded | 42. A. disrupts | 43. A. lured | 44. A. desynchronizing | 45. A.
+       instantaneously | 46. A. protocols | 47. A. safeguards | 48. A. resource | 49. A.
+       bolster | 50. A. preserve
+
+   42.​to | 52. from (hoặc against) | 53. in (hoặc over) | 54. of | 55. that (hoặc which) | 56. an |
+       57. where (hoặc when / if) | 58. for (hoặc to) | 59. and | 60. of
+
+   43.​B. | 62. A. | 63. A. | 64. A. | 65. A. | 66. A. | 67. A. | 68. A. | 69. A. | 70. A.
+
+   44.​iii | 72. ii | 73. v | 74. i | 75. iv
+
+
+PHẦN IV. VIẾT (6.0 ĐIỂM)
+   76.​Ancient coastal communities are believed to have managed kelp beds selectively
+       to sustain shellfish harvests.
+
+   77.​Only after comparing rural and urban observatory logs (or: she had compared
+       rural and urban observatory logs) did she grasp the significance of the skyglow
+       measurements.
+
+   78.​Had the municipality not adopted green procurement standards, low-carbon
+       cement suppliers would not have scaled up locally.
+
+   79.​The lead engineer advised the operators to inspect all sorbent regeneration valves
+       before restarting the capture module.
+
+   80.​caused/sparked/triggered disappointment (3 từ)
+
+   81.​every likelihood that (3 từ)
+
+   82.​keep her composure (3 từ)
+
+   83.​sooner had the plenary session started than (7 từ)
+
+   84.​A | 85. A | 86. A | 87. A</pre></details></main><script>(()=>{const $=s=>document.querySelector(s);const clean=s=>s.replace(/[\u200b\u200c\u200d\ufeff\u200e\u200f]/g,"").replace(/\r/g,"");const source=clean($("#questionSource").textContent);const lines=source.split("\n").filter(line=>!(line.includes("|")&&(line.match(/\d+\s*[.．]\s*[A-D]\s*[.．]/g)||[]).length>=3)),starts=[];for(let i=0;i<lines.length;i++){const m=lines[i].match(/^\s*(\d{1,3})\s*[.．)]\s*(.*)$/);if(m)starts.push({i,n:+m[1]});}
+const root=$("#questionList"),seen=new Set();function intro(t){const chunks=t.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);for(let c of chunks){c=clean(c).trim();if(!c||/^(TỔNG HỢP ĐỀ LUYỆN THI|Môn:\s*Tiếng Anh|Thời gian làm bài:|Thang điểm:|ĐỀ LUYỆN TẬP SỐ\s*0? + n + )/i.test(c))continue;const e=document.createElement("div");e.className=/^(PART\s+[IVX]+\b|Section\s+\d+\b|Task\s+[A-Z]\b)/i.test(c)?"section-title":"instructions";e.textContent=c;root.appendChild(e);}}
+function question(n,raw){if(seen.has(n))return;const ls=clean(raw).split("\n").map(x=>x.trim()).filter(Boolean),opts=[],body=[];for(const line of ls){const matches=[...line.matchAll(/(?:^|\\s)([A-D])[.．)]\\s*/g)];if(matches.length>=2||(matches.length===1&&/^[A-D][.．)]\\s*/.test(line))){if(matches.length===1){const m=matches[0];opts.push({l:m[1],t:line.slice(m.index+m[0].length)});}else{if(matches[0].index>0)body.push(line.slice(0,matches[0].index).trim());for(let j=0;j<matches.length;j++){const m=matches[j],st=m.index+m[0].length,en=j+1<matches.length?matches[j+1].index:line.length;opts.push({l:m[1],t:line.slice(st,en).trim()});}}}else if(opts.length){opts[opts.length-1].t+=" "+line;}else body.push(line);}const card=document.createElement("article");card.className="question";card.id="qcard"+n;card.setAttribute("aria-labelledby","qhead"+n);const h=document.createElement("div");h.className="qhead";h.id="qhead"+n;h.innerHTML='<span>QUESTION '+n+'</span><span>'+(opts.length>=2?'MULTIPLE CHOICE':'WRITTEN RESPONSE')+'</span>';card.append(h);const p=document.createElement("p");p.className="qtext";p.textContent=body.join("\n")||"Choose or write the correct answer.";card.append(p);if(opts.length>=2){const g=document.createElement("div");g.className="options";opts.forEach(o=>{const l=document.createElement("label");l.className="option";const i=document.createElement("input");i.type="radio";i.name="q"+n;i.value=o.l;i.addEventListener("change",update);l.append(i,document.createTextNode(o.l+". "+o.t));g.append(l)});card.append(g);}else{const i=document.createElement("textarea");i.className="answer-input"+(body.join(" ").length>180?" long":"");i.name="q"+n;i.setAttribute("aria-label","Answer for question "+n);i.placeholder="Type your answer here…";i.addEventListener("input",update);card.append(i);}root.append(card);seen.add(n);}
+let cursor=0;for(let k=0;k<starts.length;k++){const st=starts[k];if(st.i>cursor)intro(lines.slice(cursor,st.i).join("\n"));const end=k+1<starts.length?starts[k+1].i:lines.length;question(st.n,lines.slice(st.i,end).join("\n"));cursor=end;}if(!starts.length)intro(source);
+const missingInline=Array.from({length:90},(_,i)=>i+1).filter(n=>!seen.has(n));for(const n of missingInline){const match=source.match(new RegExp("(?:^|\\s)"+n+"\\s*[.．)]?\\s*_{2,}"));if(match){const context=source.slice(Math.max(0,match.index-90),Math.min(source.length,match.index+150)).replace(/\s+/g," ");question(n,"Complete the blank using the passage context:\n"+context);}}
+const nav=$("#questionNav");[...seen].sort((a,b)=>a-b).forEach(n=>{const b=document.createElement("button");b.type="button";b.className="navnum";b.textContent=n;b.dataset.n=n;b.setAttribute("aria-label","Go to question "+n);b.onclick=()=>$("#qcard"+n).scrollIntoView({behavior:"smooth",block:"start"});nav.append(b)});
+function answered(n){const el=document.querySelector('[name="q'+n+'"]');return el&&(el.type==="radio"?!!document.querySelector('[name="q'+n+'"]:checked'):!!el.value.trim());}
+function update(){const done=[...seen].filter(answered).length;$("#progressText").textContent=done+" / "+seen.size+" câu đã trả lời";$("#progressBar").style.width=(seen.size?done/seen.size*100:0)+"%";document.querySelectorAll(".navnum").forEach(b=>b.classList.toggle("done",answered(+b.dataset.n)));}
+let sec=10800,started=false,ended=false,tick=null;function clock(){const m=Math.floor(sec/60),s=sec%60;$("#timer").textContent=String(m).padStart(3,"0")+":"+String(s).padStart(2,"0");}
+$("#startBtn").onclick=()=>{if(started||ended)return;started=true;$("#startBtn").disabled=true;tick=setInterval(()=>{sec--;clock();if(sec<=0)submit(true);},1000)};
+function submit(auto){if(ended)return;ended=true;if(tick)clearInterval(tick);const done=[...seen].filter(answered).length;$("#resultSummary").textContent="Đã ghi nhận "+done+"/"+seen.size+" câu đã trả lời. Các câu tự luận cần được chấm theo đáp án và thang điểm của đề."+(auto?" Hết giờ làm bài.":"");$("#result").classList.add("show");$("#answerDetails").hidden=false;$("#submitBtn").disabled=true;$("#result").scrollIntoView({behavior:"smooth"});}
+$("#submitBtn").onclick=()=>submit(false);$("#backBtn").onclick=()=>location.href="hsg-grade12.html";clock();update();})();</script></body></html>
