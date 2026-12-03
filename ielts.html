@@ -264,7 +264,7 @@ body.ielts-running #practiceScreen>.panel{padding:0!important;margin:0!important
  <div class="filters">
   <div class="field"><label for="sourceSelect">Source</label><select id="sourceSelect"><option value="VOL">VOL</option><option value="Cambridge">Cambridge IELTS</option></select></div>
   <div class="field"><label for="volumeSelect">Volume / Book</label><select id="volumeSelect"><option value="9">VOL 9</option><option value="1">VOL 1</option><option value="2">VOL 2</option><option value="3">VOL 3</option><option value="4">VOL 4</option><option value="5">VOL 5</option><option value="6">VOL 6</option><option value="7">VOL 7</option><option value="8">VOL 8</option><option value="10">VOL 10</option></select></div>
-  <div class="field"><label for="formatSelect">Test format</label><select id="formatSelect"><option value="full">Full Test</option><option value="part">Individual Section / Passage</option></select></div>
+  
  </div>
  <div id="partWrap" class="part-field hidden"><div class="field"><label id="partLabel" for="partSelect">Choose a section</label><select id="partSelect"></select></div></div></div>
 <div class="heading"><div><h2>Available tests</h2><p id="testDescription">Select a test to continue.</p></div></div>
@@ -286,7 +286,7 @@ body.ielts-running #practiceScreen>.panel{padding:0!important;margin:0!important
  </div>
  <div id="audioNotice" class="notice hidden"><p id="audioNoticeText"></p></div>
  <audio id="listeningAudio" preload="auto" controls src="https://drive.google.com/uc?export=download&id=1jJ8CtX4RFt5bCVWU5ydy0P_ztAKdB28P" aria-label="VOL 9 Listening Test 1 recording"></audio>
- <div class="section-tabs" id="sectionTabs" aria-label="Listening sections"><button type="button" data-section="1" class="active">Section 1 · Q1–10</button><button type="button" data-section="2">Section 2 · Q11–20</button><button type="button" data-section="3">Section 3 · Q21–30</button><button type="button" data-section="4">Section 4 · Q31–40</button></div>
+ <div class="exam-progress-wrap"><div class="exam-progress-meta"><span>TEST PROGRESS</span><strong id="progressPercent">0%</strong></div><div class="exam-progress-track"><span id="examProgressBar"></span></div></div>
  <div class="ielts-part-banner"><strong id="realPartLabel">Part 1</strong><span id="realPartInstruction">Listen to the recording and answer questions 1–10.</span></div>
  <div class="ielts-instruction" id="questionInstruction"></div>
  <div class="ielts-paper"><h2 id="questionTitle">Volunteer vacancy at a community radio station</h2><div id="answerControl" class="exam-question-list"></div></div>
@@ -294,12 +294,8 @@ body.ielts-running #practiceScreen>.panel{padding:0!important;margin:0!important
  <div class="ielts-bottom-bar"><strong id="bottomPartLabel">Part 1</strong><div class="ielts-bottom-numbers" id="questionNumbers" aria-label="Question navigation"></div><span class="ielts-bottom-status" id="answeredCount">0 / 40 answered</span><button id="flagQuestion" type="button" aria-label="Mark current question for review">⚐</button><button id="submitTest" type="button" aria-label="Finish test">✓</button></div>
 </div>
 <div id="resultScreen" class="hidden">
- <div class="result-hero"><div class="eyebrow">TEST COMPLETED</div><h2 id="resultTitle">Your result</h2><div class="result-score" id="resultScore">-- / 40</div><p id="resultBand"></p><p id="resultMode"></p></div>
- <div class="result-actions"><button class="primary" id="reviewAnswers" type="button">Review answers</button><button class="secondary" id="backAfterResult" type="button">Back to tests</button></div>
- <div id="reviewList" class="review-list hidden"></div>
-</div>
-</div>
-</section>
+ <div class="ielts-result-shell"><div class="ielts-result-top"><div><div class="eyebrow">IELTS · TEST REPORT</div><h2 id="resultTitle">Your test result</h2><p id="resultMode">Performance summary</p></div><span class="result-complete">● Completed</span></div><div class="ielts-result-stats"><article class="result-stat band-stat"><span class="stat-label">ESTIMATED IELTS BAND</span><strong id="resultBandValue">—</strong><span class="stat-note">Unofficial estimate</span></article><article class="result-stat"><span class="stat-label">TIME SPENT</span><strong id="resultTime">00:00</strong></article><article class="result-stat correct-stat"><span class="stat-label">CORRECT</span><strong id="resultCorrect">0</strong></article><article class="result-stat wrong-stat"><span class="stat-label">INCORRECT</span><strong id="resultWrong">0</strong></article><article class="result-stat skipped-stat"><span class="stat-label">UNANSWERED</span><strong id="resultSkipped">0</strong></article></div><div class="result-feedback"><strong id="resultFeedbackTitle">Your test has been evaluated</strong><p id="resultFeedbackText">Review your answers and explanations to identify areas to improve.</p></div><div class="result-actions"><button class="primary" id="reviewAnswers" type="button">View answer review ↓</button><button class="secondary" id="backAfterResult" type="button">← Back to test library</button></div><section class="result-detail"><h3>Question group summary</h3><div class="result-table-wrap"><table class="result-table"><thead><tr><th>QUESTION GROUP</th><th>TOTAL</th><th>CORRECT</th><th>INCORRECT</th><th>SKIPPED</th></tr></thead><tbody id="resultBreakdown"></tbody><tfoot id="resultTotals"></tfoot></table></div></section><section class="result-review-section"><h3>Detailed answer review</h3><div id="reviewList" class="review-list hidden"></div></section></div>
+</div></section>
 </main>
 <footer>Oops! — Make mistakes. Make progress.</footer>
 <script src="tracker.js"></script>
@@ -375,7 +371,7 @@ function openTest(test){
  start("mock");
 }
 function start(mode){
- document.body.classList.add("ielts-running");
+ document.body.classList.add("ielts-running");state.startedAt=Date.now();
  state.mode=mode;state.current=1;state.answers={};state.flags=new Set();state.seconds=state.skill==="reading"&&mode==="mock"?3600:state.skill==="listening"&&mode==="mock"?1800:0;state.started=true;state.submitted=false;state.audioStarted=false;
  $("modePicker").classList.add("hidden");$("testWorkspace").classList.remove("hidden");$("resultScreen").classList.add("hidden");
  $("modeLabel").textContent="EXAM MODE · COUNTDOWN";
@@ -795,7 +791,7 @@ function renderQuestion(){
  const section=sectionFor(state.current),first=(section-1)*10+1,last=first+9;
  const set=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
  set("questionGroup","Questions "+first+"–"+last);set("questionType","Listening · Section "+section);
- set("realPartLabel","Part "+section);set("bottomPartLabel","Part "+section);
+ set("realPartLabel",(state.skill==="listening"?"SECTION ":"PASSAGE ")+section+" · QUESTIONS "+first+"–"+last);set("bottomPartLabel",(state.skill==="listening"?"Section ":"Passage ")+section);
  set("realPartInstruction","Listen to the recording and answer questions "+first+"–"+last+".");
  const titleSets={1:["","Volunteer vacancy at a community radio station","Springdown Junior School","Forensic Linguistics","Dormancy"],2:["","Poppy Reserve","Re-creating life in an Iron Age village","Presentation on how jobs might change in the future","Health on the Night Shift"],3:["","Winsham Farm","Vacation Jobs","Voice Training for Drama Students","Food Safety Standards"],4:["","Weekend Course Booking","Denford Festival","Action Research Course for Practising Teachers","Digital Technology and Young People"],5:["","How to become a tea taster","Pioneer Historical Village","Disposing of hazardous household waste","Whale Shark Conservation Field Trip"],6:["","Kiwi Air customer complaint","Linwood Apartment Complex","The history and development of the bicycle","The Patagon people of South America"]};const titles=titleSets[state.test]||titleSets[1];
  set("realExamTitle","[Oops! Practice] · Test "+state.test+" · Section "+section+": "+titles[section]);set("questionTitle",titles[section]);
@@ -828,7 +824,7 @@ function renderQuestion(){
  const prev=$("prevQuestion"),next=$("nextQuestion");if(prev)prev.disabled=first===1;if(next)next.disabled=last===40;
  const flag=$("flagQuestion");if(flag)flag.textContent=state.flags.has(state.current)?"⚑":"♧";
  document.querySelectorAll("#sectionTabs button").forEach(btn=>btn.classList.toggle("active",Number(btn.dataset.section)===section));
- const sp=$("sectionProgressBar"),ep=$("examProgressBar");if(sp)sp.style.width="100%";if(ep)ep.style.width=(state.current/40*100)+"%";
+ const ep=$("examProgressBar"),pct=Math.round(state.current/40*100);if(ep)ep.style.width=pct+"%";const pp=$("progressPercent");if(pp)pp.textContent=pct+"%";
 }
 function renderNav(){
  const nav=$("questionNumbers");nav.innerHTML="";
@@ -904,16 +900,15 @@ function submit(){
  for(let n=1;n<=40;n++){const raw=state.answers[n]||"";const ok=isCorrect(n,raw);if(ok)score++;review.push({n,raw,correct:ok,key:answerKey[n-1]});}
  const b=band(score);const result={skill:state.skill,source:"VOL",volume:"9",test:state.test,mode:state.mode,score,total:40,band:b,completedAt:new Date().toISOString(),answers:state.answers,flags:[...state.flags]};
  try{const list=JSON.parse(localStorage.getItem("oopsIELTSResults")||"[]");list.push(result);localStorage.setItem("oopsIELTSResults",JSON.stringify(list));if(window.OopsTracker)window.OopsTracker.recordActivity();}catch(e){}
- $("testWorkspace").classList.add("hidden");$("resultScreen").classList.remove("hidden");$("resultTitle").textContent=state.skill==="listening"?"Nghe · VOL 9 · Test "+state.test:"Đọc · Bài thi "+state.test;$("resultScore").textContent=score+" / 40";$("resultBand").textContent="Band IELTS ước tính: "+b.toFixed(1);$("resultMode").textContent="Timed IELTS exam · "+new Date(result.completedAt).toLocaleString();
- const list=$("reviewList");list.innerHTML="";review.forEach(item=>{const d=document.createElement("article");d.className="review-item "+(item.correct?"correct":"incorrect");const h=document.createElement("strong");h.textContent="Câu "+item.n+" · "+(item.correct?"Đúng":"Chưa đúng");const p=document.createElement("p");p.textContent="Câu trả lời của bạn: "+(item.raw||"Chưa trả lời");const a=document.createElement("p");a.textContent="Accepted answer: "+item.key.replace(/\|/g," / ");const why=document.createElement("p");why.textContent="Giải thích: "+explanationFor(item.n);d.append(h,p,a,why);list.append(d);});
+ $("testWorkspace").classList.add("hidden");$("resultScreen").classList.remove("hidden");const answered=Object.values(state.answers).filter(x=>String(x).trim()).length,wrong=40-score,skipped=40-answered,elapsed=Math.max(0,Math.round((Date.now()-(state.startedAt||Date.now()))/1000)),fmt=t=>String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");$("resultTitle").textContent=(state.skill==="listening"?"Listening":"Reading")+" · VOL 9 · Test "+state.test;$("resultBandValue").textContent=b.toFixed(1);$("resultTime").textContent=fmt(elapsed);$("resultCorrect").textContent=score;$("resultWrong").textContent=wrong;$("resultSkipped").textContent=skipped;$("resultMode").textContent="Completed "+new Date(result.completedAt).toLocaleString()+" · Full test";$("resultFeedbackTitle").textContent=score>=30?"A strong result — keep building consistency":score>=20?"Good effort — review the questions you missed":"Use this attempt to identify what to practise next";$("resultFeedbackText").textContent=score+" of 40 correct. Band is an unofficial practice estimate, not an official IELTS score.";const list=$("reviewList");list.innerHTML="";review.forEach(item=>{const d=document.createElement("article");d.className="review-item "+(item.correct?"correct":"incorrect");const t=document.createElement("strong");t.textContent="Question "+item.n+" · "+(item.correct?"Correct":"Incorrect / unanswered");const p=document.createElement("p");p.textContent="Your answer: "+(item.raw||"Not answered");const a=document.createElement("p");a.textContent="Accepted answer: "+item.key.replace(/\\|/g," / ");const w=document.createElement("p");w.textContent="Explanation: "+explanationFor(item.n);d.append(t,p,a,w);list.append(d);});const gs=state.skill==="listening"?[{name:"Section 1",start:1,end:10},{name:"Section 2",start:11,end:20},{name:"Section 3",start:21,end:30},{name:"Section 4",start:31,end:40}]:[{name:"Passage 1",start:1,end:13},{name:"Passage 2",start:14,end:26},{name:"Passage 3",start:27,end:40}];let rows="",tc=0,tw=0,ts=0;gs.forEach(g=>{let c=0,w=0,z=0;for(let n=g.start;n<=g.end;n++){if(!String(state.answers[n]||"").trim())z++;else if(isCorrect(n,state.answers[n]))c++;else w++;}tc+=c;tw+=w;ts+=z;rows+="<tr><td>"+g.name+" · Q"+g.start+"–"+g.end+"</td><td>"+(g.end-g.start+1)+"</td><td>"+c+"</td><td>"+w+"</td><td>"+z+"</td></tr>";});$("resultBreakdown").innerHTML=rows;$("resultTotals").innerHTML="<tr><th>TOTAL</th><th>40</th><th>"+tc+"</th><th>"+tw+"</th><th>"+ts+"</th></tr>";
 }
 document.querySelectorAll("[data-open-skill]").forEach(b=>b.addEventListener("click",()=>openSkill(b.dataset.openSkill)));
 $("backToHub").addEventListener("click",()=>{show("hubScreen");setHeading("Your IELTS practice space","Choose a skill and build your confidence step by step.");});
 $("backToLibrary").addEventListener("click",()=>{clearInterval(state.interval);$("listeningAudio").pause();show("libraryScreen");setHeading(state.skill==="listening"?"Listening practice":"Reading practice","Choose a test to begin under exam conditions.");});
 $("sourceSelect").addEventListener("change",renderTests);$("volumeSelect").addEventListener("change",renderTests);
-$("formatSelect").addEventListener("change",()=>{$("partWrap").classList.toggle("hidden",$("formatSelect").value!=="part");});
 
-$("startAudio").addEventListener("click",playAudio);$("audioVolume").addEventListener("input",()=>{$("listeningAudio").volume=Number($("audioVolume").value);});$("audioMute").addEventListener("click",()=>{const a=$("listeningAudio");a.muted=!a.muted;$("audioMute").textContent=a.muted?"Unmute":"Mute";});document.querySelectorAll("#sectionTabs button").forEach(b=>b.addEventListener("click",()=>{const section=Number(b.dataset.section);state.current=(section-1)*10+1;renderQuestion();renderNav();}));$("submitTest").addEventListener("click",()=>{if(confirm("Finish this Listening test and calculate your result?"))submit();});
+
+$("startAudio").addEventListener("click",playAudio);$("audioVolume").addEventListener("input",()=>{$("listeningAudio").volume=Number($("audioVolume").value);});$("audioMute").addEventListener("click",()=>{const a=$("listeningAudio");a.muted=!a.muted;$("audioMute").textContent=a.muted?"Unmute":"Mute";});$("submitTest").addEventListener("click",()=>{if(confirm("Finish this Listening test and calculate your result?"))submit();});
 $("prevQuestion").addEventListener("click",()=>{if(state.current>10){state.current-=10;renderQuestion();renderNav();}});
 $("nextQuestion").addEventListener("click",()=>{if(state.current<=30){state.current+=10;renderQuestion();renderNav();}});
 $("flagQuestion").addEventListener("click",()=>{if(state.flags.has(state.current))state.flags.delete(state.current);else state.flags.add(state.current);renderQuestion();renderNav();});
