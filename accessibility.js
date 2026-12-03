@@ -233,13 +233,27 @@
       const blocks = segment.split(/\n\s*\n+/).map(block =>
         block.split("\n").map(line => line.trim()).filter(Boolean).join(" ")
       ).filter(Boolean);
-      // Titles and instructions precede the article body. Start at the first
-      // substantial prose block, then preserve every later paragraph in order.
-      const firstBody = blocks.findIndex(block => block.length >= 80);
+      // Skip the passage title and subtitle; the article body starts with a
+      // substantial prose block. Remove answer-gap labels and footnote markers.
+      const firstBody = blocks.findIndex(block => block.length >= 150);
       if (firstBody < 0) return;
-      const paragraphs = blocks.slice(firstBody).filter(block =>
-        !/^Questions?\s+\d+/i.test(block) && !/^Choose (TRUE|NO|ONE|TWO|THREE|the)/i.test(block)
+      const bodyBlocks = blocks.slice(firstBody).filter(block =>
+        !/^Questions?\s+\d+/i.test(block) &&
+        !/^Choose (TRUE|NO|ONE|TWO|THREE|the)/i.test(block) &&
+        !/^\d+\s*[.…_]+$/.test(block) &&
+        !/^-{8,}$/.test(block) &&
+        !/^\*\s*[A-Za-z]+\s*:/i.test(block)
       );
+      // Some extracted PDFs insert blank lines in the middle of a sentence.
+      // Rejoin those fragments when the next block starts with a lowercase word.
+      const paragraphs = [];
+      bodyBlocks.forEach(block => {
+        if (paragraphs.length && /^[a-z]/.test(block)) {
+          paragraphs[paragraphs.length - 1] += " " + block;
+        } else {
+          paragraphs.push(block);
+        }
+      });
       if (paragraphs.length) passages.push({ number: item.number, paragraphs });
     });
     return passages;
