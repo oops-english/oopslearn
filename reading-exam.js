@@ -153,6 +153,21 @@ function prepareExamContent(){
  examContentPrepared=true;
 }
 let remaining=3600,clock=null,submitted=false,current=1,answers={};
+const draftKey="oopsIELTSReadingDraftV1:"+test;
+function saveDraft(){
+ try{localStorage.setItem(draftKey,JSON.stringify({answers,remaining,savedAt:Date.now()}));}catch(e){}
+}
+function restoreDraft(){
+ try{
+  const raw=localStorage.getItem(draftKey);if(!raw)return false;
+  const draft=JSON.parse(raw);
+  if(!draft||typeof draft!=="object"||!draft.answers||typeof draft.answers!=="object")return false;
+  answers=draft.answers;
+  remaining=Math.max(1,Math.min(3600,Number(draft.remaining)||3600));
+  return true;
+ }catch(e){return false;}
+}
+function clearDraft(){try{localStorage.removeItem(draftKey);}catch(e){}}
 function makeAnswerControl(n){
  const expected=key[n-1]===null||key[n-1]===undefined?"":String(key[n-1]).toLowerCase();
  let input;
@@ -164,7 +179,7 @@ function makeAnswerControl(n){
  else{input=document.createElement("input");input.type="text";input.autocomplete="off";input.placeholder="Type your answer";}
  input.id="reading-answer-"+n;input.value=answers[n]||"";input.setAttribute("aria-label","Answer for question "+n);
  input.addEventListener("focus",()=>{current=n;const nav=$("readingNav");nav.querySelectorAll("button").forEach((x,i)=>x.classList.toggle("current",i===n-1));$("readingFooterNumbers").querySelectorAll("button").forEach((x,i)=>x.classList.toggle("current",i===n-1));});
- const saveAnswer=()=>{answers[n]=input.value;const answered=!!String(input.value).trim();const fb=$("readingFooterNumbers").children[n-1];if(fb)fb.classList.toggle("answered",answered);const nb=$("readingNav").children[n-1];if(nb){nb.classList.toggle("answered",answered);nb.setAttribute("aria-label","Question "+n+(answered?" — answered":" — not answered"));}};
+ const saveAnswer=()=>{answers[n]=input.value;const answered=!!String(input.value).trim();const fb=$("readingFooterNumbers").children[n-1];if(fb)fb.classList.toggle("answered",answered);const nb=$("readingNav").children[n-1];if(nb){nb.classList.toggle("answered",answered);nb.setAttribute("aria-label","Question "+n+(answered?" — answered":" — not answered"));}saveDraft();};
  input.addEventListener("input",saveAnswer);input.addEventListener("change",saveAnswer);
  return input;
 }
@@ -213,7 +228,7 @@ function band(score){
  const hit=table.find(x=>score>=x[0]);return hit?hit[1]:0;
 }
 function finish(auto=false){
- if(submitted)return;submitted=true;clearInterval(clock);
+ if(submitted)return;submitted=true;clearInterval(clock);clearDraft();
  let score=0,marked=0;const review=[];
  for(let n=1;n<=40;n++){
   const expected=key[n-1],actual=norm(answers[n]||"");
@@ -233,15 +248,15 @@ function finish(auto=false){
  $("readingSubmit").disabled=true;$("readingSubmit").textContent="Submitted";
  $("showKey").classList.remove("hidden");$("showKey").disabled=false;
 }
-function begin(){
- if(clock)clearInterval(clock);prepareExamContent();remaining=3600;submitted=false;current=1;answers={};timer();draw();
+function begin(forceNew=false){
+ if(clock)clearInterval(clock);prepareExamContent();submitted=false;current=1;answers={};remaining=3600;if(forceNew)clearDraft();else restoreDraft();timer();draw();
  document.body.classList.add("reading-exam-active");document.querySelector("main").classList.add("reading-exam-active");
  $("readingExam").classList.remove("hidden");$("key").classList.add("hidden");$("readingExamTopbar").style.display="flex";$("readingExamFooter").style.display="flex";$("readingFooterNumbers").innerHTML="";for(let n=1;n<=40;n++){const fb=document.createElement("button");fb.type="button";fb.textContent=n;fb.addEventListener("click",()=>{current=n;const inp=$("reading-answer-"+n);if(inp)inp.focus();$("readingFooterNumbers").querySelectorAll("button").forEach((x,i)=>x.classList.toggle("current",i===n-1));});$("readingFooterNumbers").append(fb);}
  $("showKey").classList.add("hidden");$("showPaper").classList.add("active");$("showKey").classList.remove("active");$("examStartNow").textContent="Restart test";
  startBtn.classList.add("active");startBtn.textContent="Restart timed practice";
- clock=setInterval(()=>{if(submitted)return;remaining--;timer();if(remaining<=0)finish(true);},1000);
+ clock=setInterval(()=>{if(submitted)return;remaining--;timer();if(remaining<=0)finish(true);else saveDraft();},1000);
 }
-function startOrRestart(){if(!submitted&&clock){if(confirm("Restart this test? Your current answers will be cleared."))begin();}else begin();}
+function startOrRestart(){if(!submitted&&clock){if(confirm("Restart this test? Your current answers will be cleared."))begin(true);}else begin();}
 startBtn.addEventListener("click",startOrRestart);$("examStartNow").addEventListener("click",startOrRestart);
 $("readingFooterFinish").addEventListener("click",()=>$("readingSubmit").click());
 $("readingSubmit").addEventListener("click",()=>{const blank=40-Object.values(answers).filter(v=>String(v).trim()).length;if(confirm("Submit your Reading test now? "+blank+" questions are blank."))finish(false);});
