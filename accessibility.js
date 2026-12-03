@@ -145,8 +145,16 @@
         if (current) chunks.push(current);
         if (part.length <= maxLength) current = part;
         else {
-          for (let i = 0; i < part.length; i += maxLength) chunks.push(part.slice(i, i + maxLength));
-          current = "";
+          // Keep complete words together when a sentence exceeds the speech chunk limit.
+          let remaining = part;
+          while (remaining.length > maxLength) {
+            let cut = remaining.lastIndexOf(" ", maxLength);
+            if (cut < Math.floor(maxLength * 0.55)) cut = remaining.indexOf(" ", maxLength);
+            if (cut < 0) break;
+            chunks.push(remaining.slice(0, cut).trim());
+            remaining = remaining.slice(cut + 1).trim();
+          }
+          current = remaining;
         }
       }
     });
