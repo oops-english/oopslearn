@@ -342,6 +342,7 @@ const groups={
  reading:[{start:1,end:13,label:"Passage 1 · The Baobabs of Madagascar",instruction:"Questions 1–6: choose TRUE, FALSE or NOT GIVEN. Questions 7–13: write ONE WORD ONLY."},{start:14,end:26,label:"Passage 2 · Coins – the first form of money",instruction:"Questions 14–20: choose the correct heading. Questions 21–22: choose TWO letters. Questions 23–26: write ONE WORD ONLY."},{start:27,end:40,label:"Passage 3 · Creating a Better Grapefruit",instruction:"Questions 27–33: choose the correct paragraph. Questions 34–38: write ONE WORD ONLY. Questions 39–40: choose the correct answer."}]
 };
 const $=id=>document.getElementById(id);
+function announceIELTS(message){const live=$("ieltsA11yStatus");if(live)live.textContent=message;}
 const state={skill:"listening",test:null,part:1,mode:null,current:1,answers:{},flags:new Set(),started:false,submitted:false,seconds:0,interval:null,audioStarted:false};
 function show(screen){["hubScreen","libraryScreen","practiceScreen"].forEach(id=>$(id).classList.toggle("hidden",id!==screen));}
 function setHeading(title,subtitle){$("pageTitle").textContent=title;$("pageSubtitle").textContent=subtitle;}
