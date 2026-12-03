@@ -18,7 +18,24 @@ footer{text-align:center;color:#a9bbb5;font-size:12px;padding:22px}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.reading-group{grid-template-columns:1fr}.passage{position:relative;top:auto;max-height:320px}.exam-top{top:57px}.options{grid-template-columns:1fr}.result-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){main{width:94%;margin-top:20px}.grid{grid-template-columns:1fr}.exam-top{align-items:flex-start}.exam-top h2{font-size:12px}.timer{font-size:18px}.exam-actions{flex-direction:column;align-items:flex-end}.question{padding:15px}.navbar{padding:9px 10px}.navlabel{display:none}}
 </style><link rel="stylesheet" href="theme-fix.css?v=20261204-unified">
-<link rel="stylesheet" href="exam-prep.css?v=20261202"></head>
+<link rel="stylesheet" href="exam-prep.css?v=20261202"><style id="exam-back-button-fix">
+/* Consistent, clearly visible return-to-exam button across Grades 10–12 */
+header a.back{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:7px!important;min-height:42px!important;padding:9px 16px!important;
+  border:1px solid #43c7b6!important;border-radius:999px!important;
+  background:#e9f4e9!important;color:#173e39!important;
+  font:700 13px/1.2 "Be Vietnam Pro",Arial,sans-serif!important;
+  text-decoration:none!important;white-space:nowrap!important;opacity:1!important;
+  box-shadow:0 3px 12px #0002!important;transition:background .18s ease,border-color .18s ease,transform .18s ease!important;
+}
+header a.back:hover{background:#f4bf45!important;border-color:#f4bf45!important;color:#143e38!important;transform:translateY(-1px)!important}
+header a.back:focus-visible{outline:3px solid #f4bf45!important;outline-offset:4px!important}
+body.accessible header a.back{background:#ffeb3b!important;color:#000!important;border:2px solid #fff!important;text-decoration:underline!important;box-shadow:none!important}
+body.accessible header a.back:hover{background:#fff!important;color:#000!important}
+@media(max-width:520px){header a.back{min-height:44px!important;padding:10px 13px!important;font-size:12px!important}}
+</style>
+</head>
 <body class="exam-prep"><header><a class="logo" href="index.html">Oops<span>!</span></a><a class="back" href="exam-hub.html">← Quay lại Ôn thi</a></header>
 <main>
 <section class="hero"><div class="eyebrow">ÔN THI THPT · TIẾNG ANH</div><h1>Tiếng Anh lớp 12</h1><p>15 đề luyện tập theo bộ đề Global Success – làm bài trực tiếp, xem kết quả và rà soát đáp án sau khi nộp.</p><div class="meta"><span>15 đề</span><span>40 câu / đề</span><span>50 phút</span><span>10 điểm</span></div></section>
