@@ -219,45 +219,69 @@
     return String(clone.innerText || clone.textContent || "").replace(/\s+/g, " ").trim();
   }
   function installPassageTools(root) {
-    (root || document).querySelectorAll(".passage,.reading-passage,.source,[data-reading-passage]").forEach((el, index) => {
+    (root || document).querySelectorAll(".passage,.reading-passage,.source,[data-reading-passage]").forEach((el) => {
       if (el.dataset.oopsPassageTools) return;
       const content = passageText(el);
       if (!content || content.length < 80) return;
+      const paragraphs = Array.from(el.querySelectorAll("p")).filter(p => p.innerText.trim().length > 0);
+      if (!paragraphs.length) return;
       el.dataset.oopsPassageTools = "true";
+      let currentParagraph = 0;
       const tools = document.createElement("div");
       tools.className = "oops-passage-tools";
       tools.setAttribute("role", "group");
-      tools.setAttribute("aria-label", t("Công cụ nghe đoạn đọc", "Passage listening controls"));
-      const whole = document.createElement("button");
-      whole.type = "button"; whole.textContent = t("Nghe toàn bài", "Read full passage");
-      whole.addEventListener("click", () => speak(passageText(el), el.closest("[lang]")?.getAttribute("lang") || ""));
-      const parts = document.createElement("button");
-      parts.type = "button"; parts.textContent = t("Nghe từng đoạn", "Read paragraph by paragraph");
-      parts.addEventListener("click", () => {
-        const paragraphs = Array.from(el.querySelectorAll("p")).map(p => p.innerText.trim()).filter(Boolean);
-        speakSequence(paragraphs.length ? paragraphs : [passageText(el)], el.closest("[lang]")?.getAttribute("lang") || "");
-      });
-      const stop = document.createElement("button");
-      stop.type = "button"; stop.textContent = t("Dừng đọc", "Stop");
-      stop.addEventListener("click", stopReading);
-      tools.append(whole, parts, stop);
+      tools.setAttribute("aria-label", t("Công cụ nghe bài đọc", "Reading passage audio controls"));
+      tools.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;padding:10px;border-radius:12px;background:#f1f7f5;border:1px solid #b9d9d0;";
+      const makeButton = (label, action, primary=false) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.style.cssText = "min-height:42px;padding:9px 14px;border:2px solid #123d36;border-radius:9px;background:"+(primary?"#123d36":"#fff")+";color:"+(primary?"#fff":"#123d36")+";font:700 14px/1.3 inherit;cursor:pointer;";
+        button.addEventListener("click", action);
+        return button;
+      };
+      const full = makeButton(t("Nghe toàn bài", "Read full passage"), () => speak(passageText(el), "en-GB"), true);
+      const previous = makeButton(t("← Đoạn trước", "← Previous paragraph"), () => moveParagraph(-1));
+      const readCurrent = makeButton(t("Nghe đoạn này", "Read this paragraph"), () => readParagraph());
+      const next = makeButton(t("Đoạn tiếp →", "Next paragraph →"), () => moveParagraph(1));
+      const stop = makeButton(t("Dừng", "Stop"), stopReading);
+      const status = document.createElement("span");
+      status.className = "oops-paragraph-status";
+      status.setAttribute("role", "status");
+      status.setAttribute("aria-live", "polite");
+      status.style.cssText = "font:700 13px/1.4 inherit;color:#123d36;padding:4px 6px;";
+      function updateStatus() {
+        status.textContent = t("Đoạn ", "Paragraph ") + (currentParagraph + 1) + t(" / ", " of ") + paragraphs.length;
+        previous.disabled = currentParagraph === 0;
+        next.disabled = currentParagraph >= paragraphs.length - 1;
+        previous.setAttribute("aria-label", t("Đọc đoạn trước", "Read previous paragraph"));
+        next.setAttribute("aria-label", t("Đọc đoạn tiếp theo", "Read next paragraph"));
+      }
+      function clearHighlight() {
+        paragraphs.forEach(p => { p.classList.remove("oops-reading-current-paragraph"); p.style.outline = ""; p.style.outlineOffset = ""; });
+      }
+      function readParagraph() {
+        const p = paragraphs[currentParagraph];
+        if (!p) return;
+        clearHighlight();
+        p.classList.add("oops-reading-current-paragraph");
+        p.style.outline = "3px solid #d5a900";
+        p.style.outlineOffset = "4px";
+        p.scrollIntoView({behavior:"smooth",block:"center"});
+        speak(p.innerText.trim(), p.getAttribute("lang") || "en-GB");
+        updateStatus();
+        announce(t("Đang đọc đoạn ", "Reading paragraph ") + (currentParagraph + 1) + t(" trên ", " of ") + paragraphs.length);
+      }
+      function moveParagraph(direction) {
+        const nextIndex = Math.max(0, Math.min(paragraphs.length - 1, currentParagraph + direction));
+        if (nextIndex === currentParagraph) return;
+        currentParagraph = nextIndex;
+        updateStatus();
+        readParagraph();
+      }
+      tools.append(full, previous, readCurrent, next, stop, status);
       el.insertBefore(tools, el.firstChild);
-    });
-  }
-  function speakSequence(items, lang) {
-    if (!("speechSynthesis" in window) || !items.length) return;
-    window.speechSynthesis.cancel();
-    const clean = items.map(x => String(x || "").trim()).filter(Boolean);
-    if (!clean.length) return;
-    const targetLang = normalizeLang(lang, clean.join(" "));
-    const voice = selectedVoice(targetLang, clean.join(" "));
-    clean.forEach((part, index) => {
-      const utterance = new SpeechSynthesisUtterance(part);
-      utterance.lang = targetLang;
-      if (voice) utterance.voice = voice;
-      utterance.rate = rate;
-      if (index === 0) utterance.onstart = () => announce(t("Đang đọc từng đoạn.", "Reading paragraph by paragraph."));
-      window.speechSynthesis.speak(utterance);
+      updateStatus();
     });
   }
   function readMain() {
