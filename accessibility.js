@@ -397,9 +397,56 @@
     if (!(target instanceof Element)) return null;
     return target.closest("h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,blockquote,summary,label,button,a,img,input,textarea,select,[role='heading'],[role='button'],[role='option'],[role='radio'],.passage,.reading-passage,.question,.exam-review,.review-row,[role='checkbox'],[data-speech]");
   }
+  function sentenceAtPointer(event) {
+    if (!document.caretPositionFromPoint && !document.caretRangeFromPoint) return null;
+    let node = null, offset = 0;
+    try {
+      if (document.caretPositionFromPoint) {
+        const pos = document.caretPositionFromPoint(event.clientX, event.clientY);
+        node = pos && pos.offsetNode; offset = pos ? pos.offset : 0;
+      } else {
+        const range = document.caretRangeFromPoint(event.clientX, event.clientY);
+        node = range && range.startContainer; offset = range ? range.startOffset : 0;
+      }
+    } catch (_) { return null; }
+    if (!node || node.nodeType !== Node.TEXT_NODE) return null;
+    const host = node.parentElement?.closest(".source,.passage,.reading-passage,[data-reading-passage]");
+    if (!host) return null;
+    const raw = node.nodeValue || "";
+    if (!raw.trim()) return null;
+    // Read the sentence under the pointer, not the entire Reading source block.
+    let start = Math.max(raw.lastIndexOf(".", offset - 1), raw.lastIndexOf("?", offset - 1), raw.lastIndexOf("!", offset - 1),
+      raw.lastIndexOf("\\n", offset - 1), raw.lastIndexOf("\\r", offset - 1)) + 1;
+    let ends = [raw.indexOf(".", offset), raw.indexOf("?", offset), raw.indexOf("!", offset), raw.indexOf("\\n", offset), raw.indexOf("\\r", offset)].filter(i => i >= 0);
+    let end = ends.length ? Math.min(...ends) + 1 : raw.length;
+    let sentence = raw.slice(start, end).replace(/\\s+/g, " ").trim();
+    if (sentence.length < 12) {
+      // Very short headings/labels should be read as the nearest text line.
+      const lineStart = Math.max(raw.lastIndexOf("\\n", offset - 1), raw.lastIndexOf("\\r", offset - 1)) + 1;
+      const lineEnds = [raw.indexOf("\\n", offset), raw.indexOf("\\r", offset)].filter(i => i >= 0);
+      const lineEnd = lineEnds.length ? Math.min(...lineEnds) : raw.length;
+      sentence = raw.slice(lineStart, lineEnd).replace(/\\s+/g, " ").trim();
+    }
+    return sentence ? { text: sentence, host } : null;
+  }
   function bindHoverReading() {
+    // In long IELTS source panels, track the exact sentence under the pointer.
+    let lastPointerSentence = "";
+    document.addEventListener("pointermove", event => {
+      if (!getMode() || (event.pointerType && event.pointerType !== "mouse" && event.pointerType !== "pen")) return;
+      const hit = sentenceAtPointer(event);
+      if (!hit || hit.text === lastPointerSentence) return;
+      lastPointerSentence = hit.text;
+      if (hoverReadTimer) clearTimeout(hoverReadTimer);
+      hoverReadTimer = setTimeout(() => {
+        if (!getMode()) return;
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        speak(hit.text, hit.host.getAttribute("lang") || "en-GB");
+      }, 450);
+    });
     document.addEventListener("pointerover", event => {
       if (!getMode() || (event.pointerType && event.pointerType !== "mouse" && event.pointerType !== "pen")) return;
+      if (event.target instanceof Element && event.target.closest(".source")) return;
       const el = targetFromEvent(event.target);
       if (!el || el === lastHoverTarget || (event.relatedTarget instanceof Node && el.contains(event.relatedTarget))) return;
       lastHoverTarget = el;
