@@ -350,11 +350,11 @@ function openSkill(skill){
  if(skill==="writing"||skill==="speaking"){return;}
  state.skill=skill;state.test=null;
  const listening=skill==="listening";$("skillHeading").textContent=listening?"Listening":"Reading";
- $("libraryIntro").textContent=listening?"Choose a source, volume and Listening test.":"Choose a source, volume and Reading test.";
+ $("libraryIntro").textContent=listening?"Choose a complete Listening test. Each test includes all four sections.":"Choose a complete Reading test. Each test includes all three passages.";
  $("partLabel").textContent=listening?"Choose a section":"Choose a passage";$("partSelect").innerHTML="";state.part=1;
  for(let i=1;i<=(listening?4:3);i++){const o=document.createElement("option");o.value=String(i);o.textContent=(listening?"Section ":"Passage ")+i;$("partSelect").append(o);}
  $("partWrap").classList.add("hidden");
- setHeading(listening?"Listening practice":"Reading practice",listening?"Choose a Listening test to begin.":"Choose a Reading test to begin.");
+ setHeading(listening?"Listening practice":"Reading practice",listening?"Choose a complete Listening test to begin.":"Choose a complete Reading test to begin.");
  renderTests();show("libraryScreen");history.pushState({screen:"library",skill},"","#"+skill);announceIELTS((listening?"Listening":"Reading")+" practice library opened. Choose a complete test.");const heading=$("skillHeading");if(heading){heading.setAttribute("tabindex","-1");heading.focus();}
 }
 function renderTests(){
