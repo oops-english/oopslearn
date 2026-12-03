@@ -221,130 +221,6 @@
   function speak(text, lang) {
     speakSequence([String(text || "").slice(0, 20000)], lang);
   }
-  function extractReadingPassages(source) {
-    const raw = String(source.innerText || source.textContent || "").replace(/\r/g, "");
-    const lines = raw.split("\n");
-    const starts = [];
-    lines.forEach((line, index) => {
-      const match = line.trim().match(/^PASSAGE\s*([1-3])\s*:?[\s]*$/i);
-      if (match) starts.push({ number: Number(match[1]), line: index });
-    });
-    const passages = [];
-    starts.forEach((item, idx) => {
-      const nextStart = starts[idx + 1]?.line ?? lines.length;
-      let end = nextStart;
-      for (let i = item.line + 1; i < nextStart; i++) {
-        if (/^\s*Questions?\s+\d+/i.test(lines[i].trim())) { end = i; break; }
-      }
-      let segment = lines.slice(item.line + 1, end).join("\n");
-      segment = segment.replace(/^\s*Read the text and answer questions[^\n]*\n?/i, "");
-      const blocks = segment.split(/\n\s*\n+/).map(block =>
-        block.split("\n").map(line => line.trim()).filter(Boolean).join(" ")
-      ).filter(Boolean);
-      // Skip the passage title and subtitle; the article body starts with a
-      // substantial prose block. Remove answer-gap labels and footnote markers.
-      const firstBody = blocks.findIndex(block => block.length >= 150);
-      if (firstBody < 0) return;
-      const bodyBlocks = blocks.slice(firstBody).filter(block =>
-        !/^Questions?\s+\d+/i.test(block) &&
-        !/^Choose (TRUE|NO|ONE|TWO|THREE|the)/i.test(block) &&
-        !/^\d+\s*[.…_]+$/.test(block) &&
-        !/^-{8,}$/.test(block) &&
-        !/^\*\s*[A-Za-z]+\s*:/i.test(block)
-      );
-      // Some extracted PDFs insert blank lines in the middle of a sentence.
-      // Rejoin those fragments when the next block starts with a lowercase word.
-      const paragraphs = [];
-      bodyBlocks.forEach(block => {
-        if (paragraphs.length && /^[a-z]/.test(block)) {
-          paragraphs[paragraphs.length - 1] += " " + block;
-        } else {
-          paragraphs.push(block);
-        }
-      });
-      if (paragraphs.length) passages.push({ number: item.number, paragraphs });
-    });
-    return passages;
-  }
-  function installPassageTools(root) {
-    const candidates = (root || document).matches?.(".source") ? [root] : Array.from((root || document).querySelectorAll(".source"));
-    candidates.forEach(source => {
-      if (source.dataset.oopsPassageTools) return;
-      const passages = extractReadingPassages(source);
-      if (!passages.length) return;
-      source.dataset.oopsPassageTools = "true";
-      let passageIndex = 0;
-      let paragraphIndex = 0;
-      const tools = document.createElement("section");
-      tools.className = "oops-passage-tools";
-      tools.setAttribute("role", "group");
-      tools.setAttribute("aria-label", t("Công cụ nghe bài đọc IELTS", "IELTS reading audio controls"));
-      const title = document.createElement("strong");
-      title.className = "oops-passage-title";
-      const passageSelect = document.createElement("select");
-      passageSelect.setAttribute("aria-label", t("Chọn bài đọc", "Choose passage"));
-      passages.forEach((passage, index) => {
-        const option = document.createElement("option");
-        option.value = String(index);
-        option.textContent = t("Bài đọc ", "Passage ") + passage.number;
-        passageSelect.appendChild(option);
-      });
-      const makeButton = (vi, en, action, primary=false) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = t(vi, en);
-        button.style.cssText = "min-height:42px;padding:9px 14px;border:2px solid #07564c;border-radius:9px;background:"+(primary?"#07564c":"#fff")+";color:"+(primary?"#fff":"#064b43")+";font:700 14px/1.3 inherit;cursor:pointer;";
-        button.addEventListener("click", action);
-        return button;
-      };
-      const full = makeButton("Nghe toàn bài đọc","Read full passage", () => {
-        const passage = passages[passageIndex];
-        speak(passage.paragraphs.join(" "), "en-GB");
-      }, true);
-      const previous = makeButton("← Đoạn trước","← Previous paragraph", () => moveParagraph(-1));
-      const readCurrent = makeButton("Nghe đoạn này","Read this paragraph", readParagraph);
-      const next = makeButton("Đoạn tiếp →","Next paragraph →", () => moveParagraph(1));
-      const stop = makeButton("Dừng","Stop", stopReading);
-      const status = document.createElement("span");
-      status.className = "oops-paragraph-status";
-      status.setAttribute("role", "status");
-      status.setAttribute("aria-live", "polite");
-      function updateStatus() {
-        const passage = passages[passageIndex];
-        title.textContent = t("Luyện nghe bài đọc IELTS","IELTS passage reader");
-        status.textContent = t("Bài ", "Passage ") + passage.number + " · " +
-          t("Đoạn ", "Paragraph ") + (paragraphIndex + 1) + t(" / ", " of ") + passage.paragraphs.length;
-        previous.disabled = paragraphIndex === 0;
-        next.disabled = paragraphIndex >= passage.paragraphs.length - 1;
-      }
-      function readParagraph() {
-        const passage = passages[passageIndex];
-        const text = passage.paragraphs[paragraphIndex];
-        if (!text) return;
-        speak(text, "en-GB");
-        updateStatus();
-        announce(t("Đang đọc bài ", "Reading passage ") + passage.number +
-          t(", đoạn ", ", paragraph ") + (paragraphIndex + 1));
-      }
-      function moveParagraph(delta) {
-        const passage = passages[passageIndex];
-        const target = Math.max(0, Math.min(passage.paragraphs.length - 1, paragraphIndex + delta));
-        if (target === paragraphIndex) return;
-        paragraphIndex = target;
-        updateStatus();
-        readParagraph();
-      }
-      passageSelect.addEventListener("change", () => {
-        stopReading();
-        passageIndex = Number(passageSelect.value) || 0;
-        paragraphIndex = 0;
-        updateStatus();
-      });
-      tools.append(title, passageSelect, full, previous, readCurrent, next, stop, status);
-      source.parentNode.insertBefore(tools, source);
-      updateStatus();
-    });
-  }
   function readMain() {
     if (!getMode()) return;
     const main = document.querySelector("main") || document.querySelector('[role="main"]');
@@ -410,7 +286,7 @@
       }
     } catch (_) { return null; }
     if (!node || node.nodeType !== Node.TEXT_NODE) return null;
-    const host = node.parentElement?.closest(".source,.passage,.reading-passage,[data-reading-passage]");
+    const host = node.parentElement?.closest(".source,.passage,.reading-passage,[data-reading-passage],#readingExam");
     if (!host) return null;
     const raw = node.nodeValue || "";
     if (!raw.trim()) return null;
@@ -441,12 +317,12 @@
       hoverReadTimer = setTimeout(() => {
         if (!getMode()) return;
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-        speak(hit.text, hit.host.getAttribute("lang") || "en-GB");
+        speak(hit.text, "en-GB");
       }, 450);
     });
     document.addEventListener("pointerover", event => {
       if (!getMode() || (event.pointerType && event.pointerType !== "mouse" && event.pointerType !== "pen")) return;
-      if (event.target instanceof Element && event.target.closest(".source")) return;
+      if (event.target instanceof Element && event.target.closest(".source,#readingExam")) return;
       const el = targetFromEvent(event.target);
       if (!el || el === lastHoverTarget || (event.relatedTarget instanceof Node && el.contains(event.relatedTarget))) return;
       lastHoverTarget = el;
@@ -574,11 +450,6 @@
   function toggleMode() { setMode(!getMode()); }
   function init() {
     ensureAssistiveStructure();
-    installPassageTools(document);
-    const passageObserver = new MutationObserver(records => records.forEach(record => record.addedNodes.forEach(node => {
-      if (node.nodeType === 1) installPassageTools(node);
-    })));
-    passageObserver.observe(document.body, { childList: true, subtree: true });
     bindHoverReading();
     setFontScale(fontScale); setSpacing(spacing);
     applyMode(getMode());
