@@ -1,0 +1,610 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HSG Tiếng Anh 12 · Đề 3 | Oops!</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lexend:wght@500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#0b1d1a;--mint:#48c9b5;--gold:#f4bf45;--ink:#143e38;--paper:#f0f7f1}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#174d43,var(--bg) 55%);color:#f4f8f5;font-family:"Be Vietnam Pro",Arial,sans-serif;line-height:1.6}
+header{position:sticky;top:0;z-index:20;background:#0b1d1af2;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff20;padding:12px max(4%,calc((100% - 1160px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}header a{color:#e5f4ee;text-decoration:none;font-weight:700;font-size:13px}.logo{font:800 22px Lexend,sans-serif}.logo span{color:var(--mint)}
+main{width:min(1160px,92%);margin:28px auto 120px}.hero{padding:26px clamp(18px,4vw,38px);border:1px solid #3b8c7b;border-radius:22px;background:linear-gradient(115deg,#0c5148,#10433c 65%,#153d37);box-shadow:0 16px 38px #0002}.eyebrow{font-size:11px;letter-spacing:1.4px;font-weight:800;color:#71e0cf}.hero h1{font:800 clamp(25px,4vw,36px)/1.25 Lexend;margin:8px 0}.hero p{margin:5px 0;color:#c5ddd5;font-size:13px}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.meta span{border:1px solid #ffffff24;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;color:#e4f4ed}
+.exam-top{position:sticky;top:59px;z-index:15;background:#123d36;border:1px solid #2c6a5e;border-radius:15px;padding:12px 15px;margin:16px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 10px 25px #0003}.exam-top h2{font:700 14px Lexend;margin:0}.sub{font-size:11px;color:#b9d3c9}.timer{font:800 22px Lexend;color:#f7d16b;font-variant-numeric:tabular-nums}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;background:var(--gold);color:#193d35;padding:10px 15px;font:800 13px "Be Vietnam Pro";cursor:pointer}.btn.secondary{background:#e3eee8;color:#16453d}.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #f4bf45;outline-offset:3px}
+.progress-wrap{height:6px;background:#ffffff20;border-radius:99px;overflow:hidden;margin:12px 0}.progress-bar{height:100%;width:0;background:var(--mint);transition:width .2s}
+.section-title{font:700 18px Lexend;color:#f2f8f4;margin:24px 0 10px}.instructions{background:#17473f;border:1px solid #286b5e;border-radius:13px;padding:15px 18px;color:#d3e8df;font-size:13px;white-space:pre-wrap;margin:10px 0}
+.question-list{display:grid;gap:11px}.question{background:var(--paper);color:var(--ink);border:1px solid #d7e6dd;border-radius:14px;padding:16px 18px;scroll-margin-top:150px}.qhead{display:flex;justify-content:space-between;gap:12px;color:#39756a;font-size:11px;font-weight:800;margin-bottom:7px}.qtext{font-size:14px;line-height:1.75;margin:0 0 10px;white-space:pre-wrap}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.option{display:flex;align-items:flex-start;gap:9px;border:1px solid #d4e2da;border-radius:10px;padding:9px 11px;cursor:pointer;background:#fff;color:#244d44;font-size:13px}.option:hover{border-color:#49bda9;background:#f3fbf7}.option input{accent-color:#0a7668;margin-top:4px;flex:0 0 auto}.answer-input{width:100%;min-height:42px;border:1px solid #c7d9cf;border-radius:9px;padding:10px;font:13px "Be Vietnam Pro";background:#fff;color:#173f39}.answer-input.long{min-height:130px;resize:vertical}
+.navbar{position:fixed;z-index:18;bottom:0;left:0;right:0;background:#0c211ef2;backdrop-filter:blur(12px);border-top:1px solid #ffffff20;padding:9px max(3%,calc((100% - 1160px)/2));display:flex;gap:6px;align-items:center;overflow-x:auto}.navlabel{white-space:nowrap;font-size:10px;color:#bed1c9;font-weight:700;margin-right:4px}.navnum{flex:0 0 30px;width:30px;height:30px;border-radius:50%;border:1px solid #60776f;background:#e8eee9;color:#23473f;font-size:11px;font-weight:800;cursor:pointer}.navnum.done{background:#36c1a5;border-color:#36c1a5;color:#063e36}
+.result{display:none;background:#f0f7f1;color:#173f39;border-radius:18px;padding:22px;margin:20px 0}.result.show{display:block}.result h2{font:700 21px Lexend}body.accessible .question,body.accessible .option{background:#fff;color:#000;border:2px solid #000}body.accessible .qhead{color:#000}body.accessible .instructions{background:#000;color:#fff;border:2px solid #fff}
+@media(max-width:680px){header{flex-wrap:wrap}.exam-top{top:55px;align-items:flex-start;flex-wrap:wrap}.options{grid-template-columns:1fr}.question{padding:14px}.hero{padding:20px}.timer{font-size:19px}}
+</style><style>
+header a.back-home{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 16px;border:1px solid #43c7b6;border-radius:999px;background:#143b37;color:#f4f8f5!important;font:700 13px/1.25 "Be Vietnam Pro",Arial,sans-serif;text-decoration:none!important;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.16);transition:background .18s,border-color .18s,transform .18s}
+header a.back-home:hover{background:#43c7b6;color:#073d3b!important;border-color:#43c7b6;transform:translateY(-1px)}
+header a.back-home:focus-visible{outline:3px solid #f4bf45;outline-offset:4px}
+body.accessible header a.back-home{background:#ffeb3b;color:#000!important;border:2px solid #fff;text-decoration:underline!important}
+@media(max-width:560px){header a.back-home{min-height:40px;padding:8px 12px;font-size:12px}}
+</style><script src="accessibility.js" defer></script></head><body class="exam-prep"><header><a class="back-home" href="hsg-grade12.html">← Danh sách đề HSG 11</a><span class="logo">Oops<span>!</span></span><span>HSG TIẾNG ANH 12 · ĐỀ 8</span></header><main><section class="hero"><div class="eyebrow">KỲ THI HỌC SINH GIỎI CẤP TỈNH · KHỐI 12</div><h1>Đề luyện tập số 03</h1><p>Thời gian làm bài: 180 phút · Tổng điểm: 20,0</p><div class="meta"><span>180 PHÚT</span><span>20,0 ĐIỂM</span><span>ĐỀ THI ĐẦY ĐỦ</span></div></section><section class="exam-top"><div><h2>ĐỀ THI ĐANG LÀM</h2><div class="sub" id="progressText"></div><div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div></div><div class="actions"><div class="timer" id="timer">180:00</div><button class="btn secondary" id="startBtn" type="button">Bắt đầu tính giờ</button><button class="btn" id="submitBtn" type="button">Nộp bài</button></div></section><div id="questionList" class="question-list"></div><section id="result" class="result"><h2>Đã ghi nhận bài làm</h2><p id="resultSummary"></p><button class="btn secondary" id="backBtn" type="button">Quay lại danh sách đề</button></section><div class="navbar"><span class="navlabel">ĐI ĐẾN CÂU</span><div id="questionNav" style="display:flex;gap:6px"></div></div><pre id="questionSource" hidden>ĐỀ LUYỆN TẬP SỐ 03
+
+PHẦN I. NGỮ ÂM (1.0 ĐIỂM – 5 CÂU, 0.2 ĐIỂM/CÂU)
+Câu 1–3: Chọn từ có phần gạch chân phát âm khác với ba từ còn lại.
+
+   1.​ A. chivalrous B. chauffeur C. charade D. cholera
+
+   2.​ A. gnaw B. gnat C. gnome D. gnostic
+
+   3.​ A. flood B. blood C. brood D. mud
+
+Câu 4–5: Chọn từ có trọng âm chính rơi vào vị trí khác với ba từ còn lại.
+
+   4.​ A. anomaly B. legitimacy C. bureaucracy D. monastery
+
+   5.​ A. psychological B. philanthropic C. authoritarian D. electromagnetic
+
+
+PHẦN II. NGỮ PHÁP &amp; TỪ VỰNG (6.0 ĐIỂM – 35 CÂU)
+
+Mục 1: Trắc nghiệm 4 lựa chọn (18 câu – 3.0 điểm)
+   6.​ Not a single flaw ______ in the structural blueprints prior to the bridge's inauguration.
+       A. was detected B. detected C. did detect D. had detected
+
+   7.​ The regulatory agency mandated that every chemical plant ______ real-time effluent
+       sensors along discharge pipes. A. install B. installs C. installed D. is installing
+
+   8.​ ______ by prolonged drought, the upland reservoirs dropped to historic lows by late
+       summer. A. Depleted B. Depleting C. Having depleted D. To deplete
+
+   9.​ Had the transit agency ______ dedicated bus lanes earlier, commuter delays would be
+       far lower today. A. implemented B. implement C. been implementing D. would
+       implement
+
+   10.​Rarely ______ such decisive consensus across rival industrial and environmental
+       coalitions. A. do observers witness B. observers witness C. witness observers D.
+       observers have witnessed
+
+   11.​The central bank intervened promptly to ______ currency volatility during the regional
+       market sell-off. A. dampen B. damp C. dam D. dump
+
+   12.​After weeks of negotiation, the delegations finally managed to ______ out a
+       compromise on fishery quotas. A. hammer B. nail C. rivet D. bolt
+&lt;PARSED TEXT FOR PAGE: 30 / 54&gt;
+   13.​His habit of ______ facts to fit a predetermined thesis weakened his scholarly
+       credibility. A. twisting B. turning C. tying D. towing
+
+   14.​The keynote address offered a ______ critique of short-termism in municipal
+       infrastructure planning. A. trenchant B. transient C. translucent D. trite
+
+   15.​Public momentum behind the transit bond began to ______ after repeated procurement
+       delays came to light. A. flag B. flap C. flit D. flare
+
+   16.​Although the initial prototype looked ______, subsequent stress tests exposed thermal
+       fatigue. A. promising B. punitive C. poignant D. pompous
+
+   17.​Her ______ humor eased tension during an otherwise contentious budget review. A. dry
+       B. damp C. dull D. dim
+
+   18.​Regulators vowed to ______ down on deceptive green claims in consumer marketing. A.
+       crack B. clamp C. knock D. shut
+
+   19.​Trying to fix a deep-rooted systemic flaw with cosmetic tweaks is putting a Band-Aid
+       on a ______ wound. A. gaping B. gawking C. gasping D. gazing
+
+   20.​Rather than addressing root causes of delays, the summary merely ______ over key
+       operational risks. A. glossed B. glazed C. glinted D. gloated
+
+   21.​Tensions over shared river water ______ to a head during the prolonged dry spell. A.
+       came B. went C. got D. ran
+
+   22.​Minh: "Our solar-car prototype failed the endurance trial again; maybe we should
+       withdraw from the regional finals." Lan: "______. Let's diagnose the battery controller
+       tonight—we've come too far to quit now." A. Don't throw in the towel B. Let sleeping
+       dogs lie C. It's a piece of cake D. Better safe than sorry
+
+   23.​Prof. Vu: "Do you think the municipal council will approve the wetland buffer zone
+       before monsoon season?" Dr. Hoa: "______. There are still three unresolved
+       land-tenure disputes on the agenda." A. I wouldn't count on it B. You took the words
+       right out of my mouth C. It goes without saying D. That's music to my ears
+
+
+Mục 2: Từ đồng nghĩa – Trái nghĩa (4 câu – 0.8 điểm)
+Câu 24–25: Chọn từ/cụm từ GẦN NGHĨA NHẤT (CLOSEST in meaning) với phần được in
+đậm.
+
+   24.​The committee praised the architect's ingenious passive-cooling design, which
+       slashed air-conditioning loads without mechanical chillers. A. remarkably clever and
+       inventive B. prohibitively expensive and wasteful C. conventional and unoriginal D.
+       structurally unstable in high winds
+&lt;PARSED TEXT FOR PAGE: 31 / 54&gt;
+   25.​Prolonged exposure to airborne microplastics can impair respiratory function in
+       coastal seabirds. A. diminish or damage B. dramatically enhance C. permanently
+       immunize D. rapidly accelerate
+
+Câu 26–27: Chọn từ/cụm từ TRÁI NGHĨA NHẤT (OPPOSITE in meaning) với phần được in
+đậm.
+
+   26.​Critics contended that opaque carbon-offset rules would undermine public trust in
+       voluntary climate markets. A. bolster B. erode C. subvert D. jeopardize
+
+   27.​Despite his arduous trek across the glaciated plateau, the glaciologist collected every
+       ice core on schedule. A. effortless B. grueling C. strenuous D. laborious
+
+
+Mục 3: Cấu tạo từ (8 câu – 1.2 điểm)
+Hoàn thành các câu sau (28–31) bằng dạng đúng của từ trong ngoặc.
+
+   28.​The panel found the contractor's timeline ______ and requested a revised schedule.
+       (CONVINCE)
+
+   29.​Routine invoice processing has become largely ______ in modern enterprise resource
+       systems. (AUTOMATE)
+
+   30.​Her ______ dedication to open-science standards earned wide respect across
+       disciplines. (WAVER)
+
+   31.​Critics warned that unregulated coastal dredging would ______ fragile seagrass
+       meadows. (DANGER)
+
+Hoàn thành đoạn văn ngắn sau (32–35) bằng dạng đúng của các từ trong ngoặc.
+
+Urban green corridors connect parks, street trees, and vegetated waterways across built-up
+districts. By providing shade and permeable surfaces, these corridors reduce local heat stress
+and improve neighborhood 32. __ (LIVE) during hot months. Connected habitats also
+support a healthier 33. __ (DIVERSE) of urban pollinators and birds. Sustaining these
+benefits requires 34. __ (CARE) planning aligned with local hydrology and consistent 35.
+__ (MAINTAIN) over time.
+
+
+Mục 4: Tìm lỗi sai (5 câu – 1.0 điểm)
+Đoạn văn dưới đây chứa 5 lỗi sai. Hãy xác định 5 từ/cụm từ sai và viết lại phương án sửa
+đúng.
+
+      Urban freight consolidation centers—facilities on the edge of cities where
+      deliveries are sorted and transferred onto electric vans or cargo bikes—are
+      gaining traction as a practical logistics model. However, operating a consolidation
+&lt;PARSED TEXT FOR PAGE: 32 / 54&gt;
+      center (36) require coordinated scheduling between shippers, warehouse
+      operators, and municipal authorities. Unpredictable traffic delays or peak-hour
+      surges often (37) disrupts last-mile delivery windows if routing software lacks
+      real-time data. In many growing cities, high urban land prices and limited charging
+      infrastructure (38) remains key obstacles to scaling electric fleets. Furthermore,
+      standardized loading bays and clear curb-management rules (39) helps prevent
+      double-parking along busy commercial avenues. Ultimately, rethinking urban
+      freight (40) help cities move goods efficiently while protecting street safety and
+      air quality.
+
+
+PHẦN III. ĐỌC HIỂU (7.0 ĐIỂM – 35 CÂU, 0.2 ĐIỂM/CÂU)
+
+Mục 1: Đọc điền từ có gợi ý – Guided Cloze Test (10 câu – 2.0 điểm)
+Đọc đoạn văn sau và chọn phương án đúng nhất (A, B, C, hoặc D) cho mỗi chỗ trống.
+
+The Economics of Building Retrofits
+
+Because existing buildings account for a large share of urban energy use and carbon
+emissions, renovating older structures is often central to climate strategies. Many older homes
+and offices suffer from drafty windows, uninsulated walls, and outdated heating or cooling
+systems that 41 ______ energy and raise utility bills for occupants.
+
+Deep energy retrofits combine airtightness improvements, better insulation, high-efficiency
+heat pumps, and smart controls to cut heating and cooling demand sharply. In historic
+districts where exterior alterations are restricted, interior insulation or window upgrades can
+still 42 ______ comfort without erasing architectural character.
+
+Despite clear long-term energy savings, upfront retrofit costs and complex decision-making
+often 43 __ property owners from acting. In multi-unit apartment buildings,
+coordinating upgrades across owners with different budgets and priorities can 44 __
+gridlock. To lower barriers, governments and utilities offer low-interest loans, rebates, and
+"on-bill" financing that repay upgrades through a portion of 45 ______ energy savings.
+
+Workforce readiness is another critical piece of the puzzle. Scaling retrofits requires skilled
+heat-pump technicians, building-energy auditors, and airtightness installers who can 46 __
+quality work on site. Pairing vocational training with 47 __ incentives helps ensure
+retrofits deliver promised performance rather than 48 __ short of targets. When designed
+thoughtfully, building upgrades can 49 __ household budgets, 50 ______ indoor health, and
+advance climate goals simultaneously.
+
+   41.​A. squander     B. squabble     C. squat      D. squash
+
+   42.​A. enhance      B. enfeeble    C. encroach     D. endure
+&lt;PARSED TEXT FOR PAGE: 33 / 54&gt;
+   43.​A. deter       B. defer        C. detain       D. derail
+
+   44.​A. trigger     B. trace         C. trail      D. tread
+
+   45.​A. projected     B. protected        C. protracted       D. provoked
+
+   46.​A. deliver     B. deduct         C. defer        D. deflect
+
+   47.​A. financial    B. fictional     C. fractional    D. frictionless
+
+   48.​A. falling     B. failing      C. fading      D. faltering
+
+   49.​A. relieve     B. retrieve      C. reprieve      D. relapse
+
+   50.​A. improve       B. impinge        C. impede         D. impersonate
+
+
+Mục 2: Đọc điền từ mở – Open Cloze Test (10 câu – 2.0 điểm)
+Điền MỘT từ thích hợp nhất vào mỗi chỗ trống.
+
+Why Peatlands Matter for Global Carbon Storage
+
+Peatlands—waterlogged ecosystems such as peat bogs and fens where partially decomposed
+plant matter accumulates over thousands of years—cover only a small fraction of Earth's land
+surface yet store roughly as 51 __ carbon as all the world's forests combined. Because
+waterlogged conditions limit oxygen supply, plant remains decay very slowly, locking
+carbon securely 52 __ peat layers.
+
+When peatlands are drained for agriculture, forestry, or peat extraction, oxygen enters the
+peat and accelerates decomposition, turning long-term carbon stores 53 __ significant
+sources of greenhouse gas emissions. Drained peatlands are also prone 54 __
+smoldering fires and land subsidence, which can complicate flood management and
+infrastructure stability.
+
+Rewetting drained peatlands—by blocking drainage ditches and restoring natural water
+tables—is one of the most effective ways to halt carbon loss and 55 __ wetland biodiversity.
+While rewetting may temporarily raise methane emissions in certain spots, long-term
+climate modeling shows substantial net benefits 56 __ emissions from dry, oxidized peat
+are stopped. 57 __ local landowners and communities participate in planning and
+compensation schemes, restoration projects are far more likely to succeed 58 __ the
+long term. Protecting intact peatlands and restoring degraded 59 __ remains essential 60 __
+meeting ambitious climate targets.
+&lt;PARSED TEXT FOR PAGE: 34 / 54&gt;
+Mục 3: Đọc hiểu trả lời câu hỏi – Reading Comprehension (10 câu – 2.0
+điểm)
+
+Passage 1: Long-Duration Energy Storage and Grid Decarbonization
+As wind and solar power supply growing shares of electricity in many grids, variability across
+hours, days, and seasons becomes a central engineering challenge. Short-duration
+lithium-ion batteries—typically discharging for two to four hours—are well suited to balancing
+evening demand peaks and smoothing rapid fluctuations, yet they become costly if sized to
+cover multi-day wind lulls or seasonal shifts between sunny summer months and darker
+winters. This gap has spurred intense research into "long-duration energy storage" (LDES),
+broadly defined as technologies capable of storing energy and discharging it at rated power
+for ten hours to days, weeks, or even seasons.
+
+Developers are exploring diverse LDES pathways, each with distinct strengths and trade-offs.
+Mechanical and thermal options include pumped hydroelectric storage where topography
+allows, compressed-air energy storage in underground caverns, and thermal batteries that
+heat bricks, graphite, or molten salt with surplus renewable electricity and later generate
+steam or heat for industry. Electrochemical and chemical options include flow
+batteries—which separate power and energy capacity in external liquid tanks—and green
+hydrogen or synthetic fuels produced via electrolysis for seasonal storage or hard-to-abate
+industrial heat.
+
+Round-trip efficiency and cost structure vary markedly across these technologies. A system
+that loses half of its electricity during charging, storage, and re-electrification may still be
+economically worthwhile if it relies on inexpensive storage media and operates only
+occasionally during multi-day weather events, whereas daily cycling favors higher-efficiency
+storage. Furthermore, grid planners evaluate LDES alongside transmission interconnections,
+flexible demand, and clean firm generation rather than viewing any single technology as a
+universal cure-all.
+
+Bringing LDES from demonstration into widespread commercial deployment depends on
+market design, permitting, and supply-chain readiness. Many existing electricity markets
+reward short-term energy or capacity rather than multi-day reliability or industrial thermal
+delivery. Aligning regulatory incentives with long-term grid needs, standardizing safety and
+interconnection rules, and learning from early commercial projects will be pivotal as power
+systems transition away from fossil fuels.
+
+   61.​Why are two-to-four-hour lithium-ion batteries sometimes insufficient on their own in
+       renewable-heavy grids according to paragraph 1? A. Sizing them to cover multi-day
+       wind lulls or seasonal shifts can become prohibitively expensive. B. They cannot store
+       electricity for even thirty minutes. C. They only charge during winter blizzards. D. They
+       generate greenhouse gases whenever they discharge.
+&lt;PARSED TEXT FOR PAGE: 35 / 54&gt;
+   62.​How do flow batteries store energy differently according to paragraph 2? A. They
+       separate power and energy capacity using external liquid electrolyte tanks. B. They
+       rely solely on compressed air inside volcanic craters. C. They convert electricity into
+       solid coal blocks. D. They operate without any chemical reactions.
+
+   63.​According to paragraph 3, when might a lower-efficiency storage system still be
+       economically viable? A. When it uses inexpensive storage media and operates
+       occasionally during multi-day weather lulls where alternative power is scarce B.
+       Whenever it cycles multiple times every hour for tiny price spreads C. When its storage
+       media cost more than platinum D. When it never discharges electricity during peak
+       demand
+
+   64.​What regulatory or market challenge is noted in paragraph 4? A. Many power markets
+       compensate short-term energy or capacity rather than multi-day reliability or
+       industrial thermal delivery. B. All countries have banned thermal and chemical storage
+       research. C. Electricity demand never varies across seasons or hours. D.
+       Demonstration projects are prohibited by law.
+
+   65.​What can be inferred about grid planning from paragraph 3? A. Planners combine
+       LDES with transmission lines, flexible demand, and clean firm power rather than relying
+       on a single universal technology. B. Transmission interconnections eliminate the need
+       for any energy storage. C. Flexible demand is impossible in modern power systems. D.
+       Daily cycling favors systems that lose ninety percent of stored energy.
+
+Passage 2: The Economics of Municipal Composting and Organic Waste Diversion
+Food scraps, yard trimmings, and soiled paper typically make up one-third to one-half of
+municipal solid waste streams. When organic waste is buried in anaerobic landfills,
+microorganisms decompose it without oxygen, generating methane—a potent greenhouse
+gas with more than eighty times the warming power of carbon dioxide over a twenty-year
+horizon. Diverting organics from landfills is therefore one of the fastest ways cities can cut
+near-term climate emissions.
+
+Curbside organic collection paired with industrial composting or anaerobic digestion turns
+waste liabilities into valuable resources. Aerobic composting transforms food and yard waste
+into nutrient-rich humus that improves soil structure, water retention, and fertility in urban
+parks and surrounding farms. Meanwhile, enclosed anaerobic digesters capture biogas for
+renewable electricity or vehicle fuel while producing digestate fertilizer.
+
+However, contamination remains a major operational headache for municipal organics
+programs. When residents toss plastic bags, glass bottles, or metal packaging into compost
+bins, sorting costs soar and finished compost quality suffers. Clear bin labeling, transparent
+collection bags, public outreach, and optical or mechanical screening at processing facilities
+are essential to keep contamination low.
+&lt;PARSED TEXT FOR PAGE: 36 / 54&gt;
+Siting processing facilities and managing odors also require careful urban planning. Residents
+understandably object to poorly ventilated compost plants near homes, yet hauling heavy, wet
+food waste hundreds of kilometers erodes climate and financial benefits. Modern enclosed
+in-vessel composting systems with biofilters can process organics cleanly within metropolitan
+regions.
+
+Ultimately, waste-diversion hierarchies prioritize preventing edible food waste first—through
+smarter inventory management and food-bank donations—before composting unavoidable
+scraps. Combining waste prevention, clean collection, and local markets for finished compost
+allows cities to close nutrient loops sustainably.
+
+   66.​Why does burying organic waste in landfills accelerate near-term global warming
+       according to paragraph 1 of Passage 2? A. Oxygen-free decomposition generates
+       methane, which has over eighty times the warming power of carbon dioxide across
+       twenty years. B. Landfills convert food scraps directly into liquid gasoline. C. Buried
+       yard trimmings absorb all atmospheric oxygen within a week. D. Landfills reflect solar
+       radiation back into the stratosphere.
+
+   67.​How does anaerobic digestion differ from open aerobic composting in paragraph 2? A.
+       Enclosed anaerobic digesters capture biogas for electricity or vehicle fuel alongside
+       digestate fertilizer, whereas aerobic composting produces soil humus. B. Anaerobic
+       digestion burns plastic bottles in open fields. C. Aerobic composting generates
+       high-pressure natural gas pipelines. D. Neither method produces any useful
+       agricultural or energy output.
+
+   68.​What operational problem caused by resident behavior is described in paragraph 3? A.
+       Mixing non-organic items like plastic, glass, and metal into compost bins drives up
+       sorting costs and degrades compost quality. B. Residents refuse to throw away any
+       packaging materials. C. Optical screening machines turn organic scraps into toxic
+       glass. D. Transparent collection bags dissolve before reaching trucks.
+
+   69.​How can cities process wet food waste near urban centers without triggering odor
+       complaints according to paragraph 4? A. By using modern enclosed in-vessel
+       composting systems equipped with biofilters B. By hauling all food scraps more than a
+       thousand kilometers away C. By dumping wet food waste into municipal drinking
+       reservoirs D. By banning all ventilated buildings in metropolitan areas
+
+   70.​What sits at the top of the waste-diversion hierarchy in paragraph 5? A. Preventing
+       edible food waste first through better inventory management and food-bank donations
+       before composting unavoidable scraps B. Composting fresh, untouched groceries
+       before supermarkets open C. Burying all paper and yard trimmings in deep coastal
+       landfills D. Eliminating local agricultural markets for finished compost
+&lt;PARSED TEXT FOR PAGE: 37 / 54&gt;
+Mục 4: Nối tiêu đề – Matching Headings (5 câu – 1.0 điểm)
+Đọc đoạn văn sau và chọn tiêu đề phù hợp nhất (i–vii) cho từng đoạn văn A–E. Có 2 tiêu đề
+thừa không sử dụng.
+
+The Revival of Urban Rail and Bus Rapid Transit
+
+A. As urban congestion worsens and cities seek low-carbon mobility options, many
+municipalities are investing in mass transit—ranging from heavy metro rail and light rail to Bus
+Rapid Transit (BRT). Unlike conventional buses stuck in mixed traffic, well-designed BRT
+systems operate in dedicated lanes, feature pre-board fare collection, and use level boarding
+to speed up passenger loading and unloading.
+
+B. Cost and construction speed often shape which transit mode a city chooses. Underground
+metro lines carry high passenger volumes without surface interference, yet tunneling through
+dense urban rock, soil, and utility networks is expensive and can take a decade or more. BRT
+and surface light rail generally cost far less per kilometer and can be implemented more
+quickly, making them attractive for growing corridors with moderate-to-high demand.
+
+C. However, mass transit's effectiveness depends heavily on integration with surrounding land
+use and feeder networks. A rail or BRT line underperforms if stations are surrounded by large
+parking lots rather than walkable housing and workplaces, or if pedestrians face unsafe
+crossings and infrequent feeder buses. Transit-oriented development around stations helps
+generate steady ridership throughout the day.
+
+D. Operational reliability and equitable fare design also matter. Dedicated lanes only deliver
+speed advantages if authorities enforce lane discipline against unauthorized vehicles and
+prioritize transit signals at intersections. Meanwhile, affordable passes and seamless transfers
+across modes prevent lower-income commuters from being priced out of reliable mobility.
+
+E. Looking ahead, successful urban mobility plans pair mass transit with safe walking and
+cycling infrastructure and demand-management policies such as congestion pricing or
+parking management. Together, these measures help shift trips from private cars to
+lower-emission modes while keeping cities accessible.
+
+Danh sách tiêu đề (List of Headings): i. Cost, construction timelines, and capacity
+trade-offs across transit modes ii. How dedicated lanes and fair fares support service quality
+iii. Core features of mass transit and how BRT speeds boarding iv. Combining transit with
+active travel and demand management v. Why station surroundings and feeder links shape
+ridership vi. Why underground subways never face high construction costs vii. How banning all
+bicycles improves urban rail speeds
+
+   71.​Paragraph A: ______
+
+   72.​Paragraph B: ______
+&lt;PARSED TEXT FOR PAGE: 38 / 54&gt;
+   73.​Paragraph C: ______
+
+   74.​Paragraph D: ______
+
+   75.​Paragraph E: ______
+
+
+PHẦN IV. VIẾT (6.0 ĐIỂM)
+
+Mục 1: Viết lại câu – Sentence Transformation (8 câu – 2.0 điểm, 0.25
+điểm/câu)
+Phần A (Câu 76–79): Hoàn thành câu thứ hai sao cho nghĩa không đổi so với câu thứ nhất, bắt
+đầu bằng từ gợi ý.
+
+   76.​Geologists believe that ancient river diversions reshaped the coastal delta over
+       millennia. → Ancient river diversions
+       ____________________________________________________.
+
+   77.​He only realized the scale of the aquifer depletion after analyzing twenty years of well
+       records. → Only after
+       ________________________________________________________________.
+
+   78.​If the municipality hadn't restored the upstream wetlands, flash floods would have
+       inundated the industrial park. → Had the municipality
+       _______________________________________________________.
+
+   79.​"You should inspect all pressure valves before restarting the desalination unit," the
+       chief engineer told the operators. → The chief engineer advised
+       __________________________________________________.
+
+Phần B (Câu 80–83): Hoàn thành câu thứ hai sử dụng từ in hoa trong ngoặc sao cho nghĩa
+không đổi. KHÔNG biến đổi dạng của từ trong ngoặc. Viết từ 3 đến 8 từ vào chỗ trống.
+
+   80.​The abrupt closure of the ferry terminal disappointed commuters across the harbor.
+       (DISAPPOINTMENT) → The abrupt closure of the ferry terminal
+       ______________________________ among commuters across the harbor.
+
+   81.​It is very likely that heat-pump installations will expand rapidly in coming years.
+       (LIKELIHOOD) → There is __________________________________ heat-pump
+       installations will expand rapidly in coming years.
+
+   82.​She managed to stay calm and respond clearly during the tense press conference.
+       (COMPOSURE) → She managed to __________________________________ during the
+       tense press conference.
+&lt;PARSED TEXT FOR PAGE: 39 / 54&gt;
+  83.​Hardly had the conference begun when a power surge tripped the main breaker.
+      (SOONER) → No __________________________________ a power surge tripped the main
+      breaker.
+
+
+Mục 2: Sắp xếp câu / đoạn văn – Jumbled Sentences (4 câu – 1.0 điểm,
+0.25 điểm/câu)
+  84.​Sắp xếp đoạn hội thoại sau: a. Linh: Agreed. If we install enclosed in-vessel
+      composters with biofilters, we can eliminate odors completely. b. Quan: Our school
+      cafeteria throws away nearly eighty kilograms of vegetable scraps every single day. c.
+      Linh: That's a huge waste! We could turn those scraps into organic fertilizer for our
+      campus botanical garden. d. Quan: Let's draft a budget proposal for the principal's
+      green-campus fund this week. A. b – c – a – d B. c – b – d – a C. b – a – c – d D. a – c
+      –b–d
+
+  85.​Sắp xếp lá thư trang trọng sau: a. Consequently, our neighborhood association
+      respectfully requests that the department install dedicated transit-signal priority at
+      three major intersections. b. Dear Director of the Municipal Department of
+      Transportation, c. Thank you for your attention to this matter, and we welcome the
+      opportunity to discuss commuter survey findings with your staff. d. Since the launch of
+      the new Bus Rapid Transit corridor along Nguyen Trai Avenue, peak-hour bus speeds
+      have still been slowed by mixed-traffic bottlenecks. e. Yours sincerely, Tran Thu Ha,
+      Neighborhood Resident Representative. A. b – d – a – c – e B. b – a – d – c – e C. d –
+      b – a – e – c D. b – c – d – a – e
+
+  86.​Sắp xếp đoạn văn nghị luận sau: a. However, when plastic bags and glass bottles are
+      tossed into organic bins, sorting expenses soar and compost quality deteriorates. b.
+      Diverting food waste from anaerobic landfills is one of the fastest ways municipalities
+      can curb potent methane emissions. c. Clear bin labeling, transparent collection bags,
+      and public education are therefore vital to keep contamination low. d. Curbside
+      composting programs convert kitchen scraps into nutrient-rich humus that restores
+      urban and agricultural soils. A. b – d – a – c B. a – b – d – c C. b – a – c – d D. d – b – c
+      –a
+
+  87.​Sắp xếp đoạn văn giải thích khoa học sau: a. When drained for farming or peat
+      extraction, oxygen enters the soil and accelerates decay, releasing vast quantities of
+      stored carbon. b. Waterlogged peatlands store roughly as much carbon as all of
+      Earth's forests combined despite covering a small land fraction. c. Blocking drainage
+      ditches to rewet degraded peatlands is therefore among the most cost-effective
+      natural climate solutions. d. Because oxygen-poor mud slows plant decomposition,
+      carbon accumulates securely in peat layers over millennia. A. b – d – a – c B. d – b – a
+      – c C. b – a – d – c D. a – c – b – d
+&lt;PARSED TEXT FOR PAGE: 40 / 54&gt;
+Mục 3: Viết bài luận – Essay Writing (3.0 điểm)
+Viết một bài luận nghị luận xã hội dài khoảng 200–250 từ về chủ đề sau:
+
+     Some people believe that governments should mandate strict waste-sorting
+     and composting rules for households and businesses, backed by fines for
+     non-compliance. Others argue that public education, better infrastructure,
+     and financial incentives are more effective than penalties.
+
+     Discuss both views and give your own opinion.</pre><details id="answerDetails" hidden><summary>Đáp án và giải thích chi tiết</summary><pre>ĐÁP ÁN VÀ GIẢI THÍCH CHI TIẾT – ĐỀ SỐ 03
+
+PHẦN I. NGỮ ÂM (1.0 ĐIỂM)
+   1.​ D. cholera — ch phát âm là /k/ (/ˈkɒl.ər.ə/); các từ còn lại phát âm là /ʃ/:
+       chivalrous, chauffeur, charade.
+
+   2.​ D. gnostic — g được phát âm bình thường (/ˈnɒs.tɪk/ — lưu ý: g đầu cũng câm
+       trong gnostic; thay D bằng igloo /ˈɪɡ.luː/ hoặc signal /ˈsɪɡ.nəl/ để g được
+       phát âm rõ ràng).
+
+   3.​ C. brood — oo phát âm là /uː/ (/bruːd/); các từ còn lại phát âm là /ʌ/: flood, blood,
+       mud.
+
+   4.​ D. monastery — Nhấn âm 1 (/ˈmɒn.ə.stər.i/); các từ còn lại nhấn âm 2: anomaly,
+       legitimacy, bureaucracy.
+
+   5.​ D. electromagnetic — Nhấn âm 6 (/ɪˌlek.trəʊ.mæɡˈnet.ɪk/); các từ còn lại nhấn
+       âm 4: psychological, philanthropic, authoritarian.
+
+
+PHẦN II. NGỮ PHÁP &amp; TỪ VỰNG (6.0 ĐIỂM)
+   6.​ A. was detected | 7. A. install | 8. A. Depleted | 9. A. implemented | 10. A. do
+       observers witness
+
+   7.​ A. dampen | 12. A. hammer | 13. A. twisting | 14. A. trenchant | 15. A. flag
+
+   8.​ A. promising | 17. A. dry | 18. A. crack | 19. A. gaping | 20. A. glossed | 21. A. came
+
+   9.​ A. Don't throw in the towel | 23. A. I wouldn't count on it
+
+   10.​A. remarkably clever and inventive | 25. A. diminish or damage
+&lt;PARSED TEXT FOR PAGE: 41 / 54&gt;
+  11.​A. bolster (củng cố) ≠ undermine (làm suy yếu) | 27. A. effortless (nhẹ nhàng, dễ
+      dàng) ≠ arduous (gian khổ)
+
+  12.​unconvincing | 29. automated | 30. unwavering | 31. endanger | 32. livability (hoặc
+      liveability) | 33. diversity | 34. careful | 35. maintenance
+
+  13.​require → requires (chủ ngữ danh động từ số ít operating)
+
+  14.​disrupts → disrupt (chủ ngữ số nhiều delays or... surges)
+
+  15.​remains → remain (chủ ngữ kép prices and... infrastructure số nhiều)
+
+  16.​helps → help (chủ ngữ kép bays and... rules số nhiều)
+
+  17.​help → helps (chủ ngữ danh động từ số ít rethinking)
+
+
+PHẦN III. ĐỌC HIỂU (7.0 ĐIỂM)
+  41.​A. squander | 42. A. enhance | 43. A. deter | 44. A. trigger | 45. A. projected | 46. A.
+      deliver | 47. A. financial | 48. A. falling | 49. A. relieve | 50. A. improve
+
+  42.​much | 52. in (hoặc within) | 53. into | 54. to | 55. restore | 56. when (hoặc once / if) |
+      57. When (hoặc If) | 58. in | 59. ones | 60. to
+
+  43.​A. | 62. A. | 63. A. | 64. A. | 65. A. | 66. A. | 67. A. | 68. A. | 69. A. | 70. A.
+
+  44.​iii | 72. i | 73. v | 74. ii | 75. iv
+
+
+PHẦN IV. VIẾT (6.0 ĐIỂM)
+  76.​Ancient river diversions are believed to have reshaped the coastal delta over
+      millennia.
+
+  77.​Only after analyzing twenty years of well records (or: he had analyzed twenty
+      years of well records) did he realize the scale of the aquifer depletion.
+
+  78.​Had the municipality not restored the upstream wetlands, flash floods would have
+      inundated the industrial park.
+
+  79.​The chief engineer advised the operators to inspect all pressure valves before
+      restarting the desalination unit.
+
+  80.​caused/sparked/triggered disappointment (3 từ)
+
+  81.​every likelihood that (3 từ)
+
+  82.​keep her composure (3 từ)
+&lt;PARSED TEXT FOR PAGE: 42 / 54&gt;
+   83.​sooner had the conference begun than (6 từ)
+
+   84.​A | 85. A | 86. A | 87. A</pre></details></main><script>(()=>{const $=s=>document.querySelector(s);const clean=s=>s.replace(/[\u200b\u200c\u200d\ufeff\u200e\u200f]/g,"").replace(/\r/g,"");const source=clean($("#questionSource").textContent);const lines=source.split("\n").filter(line=>!(line.includes("|")&&(line.match(/\d+\s*[.．]\s*[A-D]\s*[.．]/g)||[]).length>=3)),starts=[];for(let i=0;i<lines.length;i++){const m=lines[i].match(/^\s*(\d{1,3})\s*[.．)]\s*(.*)$/);if(m)starts.push({i,n:+m[1]});}
+const root=$("#questionList"),seen=new Set();function intro(t){const chunks=t.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);for(let c of chunks){c=clean(c).trim();if(!c||/^(TỔNG HỢP ĐỀ LUYỆN THI|Môn:\s*Tiếng Anh|Thời gian làm bài:|Thang điểm:|ĐỀ LUYỆN TẬP SỐ\s*0? + n + )/i.test(c))continue;const e=document.createElement("div");e.className=/^(PART\s+[IVX]+\b|Section\s+\d+\b|Task\s+[A-Z]\b)/i.test(c)?"section-title":"instructions";e.textContent=c;root.appendChild(e);}}
+function question(n,raw){if(seen.has(n))return;const ls=clean(raw).split("\n").map(x=>x.trim()).filter(Boolean),opts=[],body=[];for(const line of ls){const matches=[...line.matchAll(/(?:^|\\s)([A-D])[.．)]\\s*/g)];if(matches.length>=2||(matches.length===1&&/^[A-D][.．)]\\s*/.test(line))){if(matches.length===1){const m=matches[0];opts.push({l:m[1],t:line.slice(m.index+m[0].length)});}else{if(matches[0].index>0)body.push(line.slice(0,matches[0].index).trim());for(let j=0;j<matches.length;j++){const m=matches[j],st=m.index+m[0].length,en=j+1<matches.length?matches[j+1].index:line.length;opts.push({l:m[1],t:line.slice(st,en).trim()});}}}else if(opts.length){opts[opts.length-1].t+=" "+line;}else body.push(line);}const card=document.createElement("article");card.className="question";card.id="qcard"+n;card.setAttribute("aria-labelledby","qhead"+n);const h=document.createElement("div");h.className="qhead";h.id="qhead"+n;h.innerHTML='<span>QUESTION '+n+'</span><span>'+(opts.length>=2?'MULTIPLE CHOICE':'WRITTEN RESPONSE')+'</span>';card.append(h);const p=document.createElement("p");p.className="qtext";p.textContent=body.join("\n")||"Choose or write the correct answer.";card.append(p);if(opts.length>=2){const g=document.createElement("div");g.className="options";opts.forEach(o=>{const l=document.createElement("label");l.className="option";const i=document.createElement("input");i.type="radio";i.name="q"+n;i.value=o.l;i.addEventListener("change",update);l.append(i,document.createTextNode(o.l+". "+o.t));g.append(l)});card.append(g);}else{const i=document.createElement("textarea");i.className="answer-input"+(body.join(" ").length>180?" long":"");i.name="q"+n;i.setAttribute("aria-label","Answer for question "+n);i.placeholder="Type your answer here…";i.addEventListener("input",update);card.append(i);}root.append(card);seen.add(n);}
+let cursor=0;for(let k=0;k<starts.length;k++){const st=starts[k];if(st.i>cursor)intro(lines.slice(cursor,st.i).join("\n"));const end=k+1<starts.length?starts[k+1].i:lines.length;question(st.n,lines.slice(st.i,end).join("\n"));cursor=end;}if(!starts.length)intro(source);
+const missingInline=Array.from({length:90},(_,i)=>i+1).filter(n=>!seen.has(n));for(const n of missingInline){const match=source.match(new RegExp("(?:^|\\s)"+n+"\\s*[.．)]?\\s*_{2,}"));if(match){const context=source.slice(Math.max(0,match.index-90),Math.min(source.length,match.index+150)).replace(/\s+/g," ");question(n,"Complete the blank using the passage context:\n"+context);}}
+const nav=$("#questionNav");[...seen].sort((a,b)=>a-b).forEach(n=>{const b=document.createElement("button");b.type="button";b.className="navnum";b.textContent=n;b.dataset.n=n;b.setAttribute("aria-label","Go to question "+n);b.onclick=()=>$("#qcard"+n).scrollIntoView({behavior:"smooth",block:"start"});nav.append(b)});
+function answered(n){const el=document.querySelector('[name="q'+n+'"]');return el&&(el.type==="radio"?!!document.querySelector('[name="q'+n+'"]:checked'):!!el.value.trim());}
+function update(){const done=[...seen].filter(answered).length;$("#progressText").textContent=done+" / "+seen.size+" câu đã trả lời";$("#progressBar").style.width=(seen.size?done/seen.size*100:0)+"%";document.querySelectorAll(".navnum").forEach(b=>b.classList.toggle("done",answered(+b.dataset.n)));}
+let sec=10800,started=false,ended=false,tick=null;function clock(){const m=Math.floor(sec/60),s=sec%60;$("#timer").textContent=String(m).padStart(3,"0")+":"+String(s).padStart(2,"0");}
+$("#startBtn").onclick=()=>{if(started||ended)return;started=true;$("#startBtn").disabled=true;tick=setInterval(()=>{sec--;clock();if(sec<=0)submit(true);},1000)};
+function submit(auto){if(ended)return;ended=true;if(tick)clearInterval(tick);const done=[...seen].filter(answered).length;$("#resultSummary").textContent="Đã ghi nhận "+done+"/"+seen.size+" câu đã trả lời. Các câu tự luận cần được chấm theo đáp án và thang điểm của đề."+(auto?" Hết giờ làm bài.":"");$("#result").classList.add("show");$("#answerDetails").hidden=false;$("#submitBtn").disabled=true;$("#result").scrollIntoView({behavior:"smooth"});}
+$("#submitBtn").onclick=()=>submit(false);$("#backBtn").onclick=()=>location.href="hsg-grade12.html";clock();update();})();</script></body></html>
