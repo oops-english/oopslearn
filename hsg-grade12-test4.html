@@ -1,0 +1,591 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HSG Tiếng Anh 12 · Đề 4 | Oops!</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lexend:wght@500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#0b1d1a;--mint:#48c9b5;--gold:#f4bf45;--ink:#143e38;--paper:#f0f7f1}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#174d43,var(--bg) 55%);color:#f4f8f5;font-family:"Be Vietnam Pro",Arial,sans-serif;line-height:1.6}
+header{position:sticky;top:0;z-index:20;background:#0b1d1af2;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff20;padding:12px max(4%,calc((100% - 1160px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}header a{color:#e5f4ee;text-decoration:none;font-weight:700;font-size:13px}.logo{font:800 22px Lexend,sans-serif}.logo span{color:var(--mint)}
+main{width:min(1160px,92%);margin:28px auto 120px}.hero{padding:26px clamp(18px,4vw,38px);border:1px solid #3b8c7b;border-radius:22px;background:linear-gradient(115deg,#0c5148,#10433c 65%,#153d37);box-shadow:0 16px 38px #0002}.eyebrow{font-size:11px;letter-spacing:1.4px;font-weight:800;color:#71e0cf}.hero h1{font:800 clamp(25px,4vw,36px)/1.25 Lexend;margin:8px 0}.hero p{margin:5px 0;color:#c5ddd5;font-size:13px}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.meta span{border:1px solid #ffffff24;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;color:#e4f4ed}
+.exam-top{position:sticky;top:59px;z-index:15;background:#123d36;border:1px solid #2c6a5e;border-radius:15px;padding:12px 15px;margin:16px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 10px 25px #0003}.exam-top h2{font:700 14px Lexend;margin:0}.sub{font-size:11px;color:#b9d3c9}.timer{font:800 22px Lexend;color:#f7d16b;font-variant-numeric:tabular-nums}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;background:var(--gold);color:#193d35;padding:10px 15px;font:800 13px "Be Vietnam Pro";cursor:pointer}.btn.secondary{background:#e3eee8;color:#16453d}.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #f4bf45;outline-offset:3px}
+.progress-wrap{height:6px;background:#ffffff20;border-radius:99px;overflow:hidden;margin:12px 0}.progress-bar{height:100%;width:0;background:var(--mint);transition:width .2s}
+.section-title{font:700 18px Lexend;color:#f2f8f4;margin:24px 0 10px}.instructions{background:#17473f;border:1px solid #286b5e;border-radius:13px;padding:15px 18px;color:#d3e8df;font-size:13px;white-space:pre-wrap;margin:10px 0}
+.question-list{display:grid;gap:11px}.question{background:var(--paper);color:var(--ink);border:1px solid #d7e6dd;border-radius:14px;padding:16px 18px;scroll-margin-top:150px}.qhead{display:flex;justify-content:space-between;gap:12px;color:#39756a;font-size:11px;font-weight:800;margin-bottom:7px}.qtext{font-size:14px;line-height:1.75;margin:0 0 10px;white-space:pre-wrap}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.option{display:flex;align-items:flex-start;gap:9px;border:1px solid #d4e2da;border-radius:10px;padding:9px 11px;cursor:pointer;background:#fff;color:#244d44;font-size:13px}.option:hover{border-color:#49bda9;background:#f3fbf7}.option input{accent-color:#0a7668;margin-top:4px;flex:0 0 auto}.answer-input{width:100%;min-height:42px;border:1px solid #c7d9cf;border-radius:9px;padding:10px;font:13px "Be Vietnam Pro";background:#fff;color:#173f39}.answer-input.long{min-height:130px;resize:vertical}
+.navbar{position:fixed;z-index:18;bottom:0;left:0;right:0;background:#0c211ef2;backdrop-filter:blur(12px);border-top:1px solid #ffffff20;padding:9px max(3%,calc((100% - 1160px)/2));display:flex;gap:6px;align-items:center;overflow-x:auto}.navlabel{white-space:nowrap;font-size:10px;color:#bed1c9;font-weight:700;margin-right:4px}.navnum{flex:0 0 30px;width:30px;height:30px;border-radius:50%;border:1px solid #60776f;background:#e8eee9;color:#23473f;font-size:11px;font-weight:800;cursor:pointer}.navnum.done{background:#36c1a5;border-color:#36c1a5;color:#063e36}
+.result{display:none;background:#f0f7f1;color:#173f39;border-radius:18px;padding:22px;margin:20px 0}.result.show{display:block}.result h2{font:700 21px Lexend}body.accessible .question,body.accessible .option{background:#fff;color:#000;border:2px solid #000}body.accessible .qhead{color:#000}body.accessible .instructions{background:#000;color:#fff;border:2px solid #fff}
+@media(max-width:680px){header{flex-wrap:wrap}.exam-top{top:55px;align-items:flex-start;flex-wrap:wrap}.options{grid-template-columns:1fr}.question{padding:14px}.hero{padding:20px}.timer{font-size:19px}}
+</style><style>
+header a.back-home{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 16px;border:1px solid #43c7b6;border-radius:999px;background:#143b37;color:#f4f8f5!important;font:700 13px/1.25 "Be Vietnam Pro",Arial,sans-serif;text-decoration:none!important;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.16);transition:background .18s,border-color .18s,transform .18s}
+header a.back-home:hover{background:#43c7b6;color:#073d3b!important;border-color:#43c7b6;transform:translateY(-1px)}
+header a.back-home:focus-visible{outline:3px solid #f4bf45;outline-offset:4px}
+body.accessible header a.back-home{background:#ffeb3b;color:#000!important;border:2px solid #fff;text-decoration:underline!important}
+@media(max-width:560px){header a.back-home{min-height:40px;padding:8px 12px;font-size:12px}}
+</style><script src="accessibility.js" defer></script></head><body class="exam-prep"><header><a class="back-home" href="hsg-grade12.html">← Danh sách đề HSG 11</a><span class="logo">Oops<span>!</span></span><span>HSG TIẾNG ANH 12 · ĐỀ 8</span></header><main><section class="hero"><div class="eyebrow">KỲ THI HỌC SINH GIỎI CẤP TỈNH · KHỐI 12</div><h1>Đề luyện tập số 04</h1><p>Thời gian làm bài: 180 phút · Tổng điểm: 20,0</p><div class="meta"><span>180 PHÚT</span><span>20,0 ĐIỂM</span><span>ĐỀ THI ĐẦY ĐỦ</span></div></section><section class="exam-top"><div><h2>ĐỀ THI ĐANG LÀM</h2><div class="sub" id="progressText"></div><div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div></div><div class="actions"><div class="timer" id="timer">180:00</div><button class="btn secondary" id="startBtn" type="button">Bắt đầu tính giờ</button><button class="btn" id="submitBtn" type="button">Nộp bài</button></div></section><div id="questionList" class="question-list"></div><section id="result" class="result"><h2>Đã ghi nhận bài làm</h2><p id="resultSummary"></p><button class="btn secondary" id="backBtn" type="button">Quay lại danh sách đề</button></section><div class="navbar"><span class="navlabel">ĐI ĐẾN CÂU</span><div id="questionNav" style="display:flex;gap:6px"></div></div><pre id="questionSource" hidden>ĐỀ LUYỆN TẬP SỐ 04
+
+PHẦN I. NGỮ ÂM (1.0 ĐIỂM – 5 CÂU, 0.2 ĐIỂM/CÂU)
+Câu 1–3: Chọn từ có phần gạch chân phát âm khác với ba từ còn lại.
+
+   1.​ A. chivalrous B. chorus C. choir D. chord
+
+   2.​ A. bow (cung tên) B. low C. row (chèo thuyền) D. vow
+
+   3.​ A. sugar B. sure C. superior D. sugarcane
+
+Câu 4–5: Chọn từ có trọng âm chính rơi vào vị trí khác với ba từ còn lại.
+
+   4.​ A. exaggerate B. elaborate C. corroborate D. monastery
+
+   5.​ A. autobiographical B. electrocardiogram C. interdenominational D. unconstitutional
+
+
+PHẦN II. NGỮ PHÁP &amp; TỪ VỰNG (6.0 ĐIỂM – 35 CÂU)
+
+Mục 1: Trắc nghiệm 4 lựa chọn (18 câu – 3.0 điểm)
+   6.​ Not until the seismic telemetry was reviewed ______ the cause of the reservoir tremor
+       understood. A. was B. were C. did D. had
+
+   7.​ The board required that every contractor ______ safety training before entering the
+       refinery site. A. complete B. completes C. completed D. is completing
+
+   8.​ ______ by prolonged drought, the upland pastures could no longer support large herds.
+       A. Parched B. Parchingly C. Having parched D. To parch
+
+   9.​ Had the engineers ______ seismic dampers during construction, the tower would sway
+       far less during tremors now. A. incorporated B. incorporate C. been incorporating D.
+       would incorporate
+
+   10.​Seldom ______ such rapid adoption of electric buses across a mid-sized metropolitan
+       network. A. does one witness B. one witnesses C. witnesses one D. one has witnessed
+
+   11.​The central bank acted swiftly to ______ off contagion across regional financial
+       markets. A. stave B. wear C. wade D. weave
+&lt;PARSED TEXT FOR PAGE: 43 / 54&gt;
+   12.​After weeks of negotiation, the delegations finally managed to ______ out an
+       agreement on emissions reporting. A. thrash B. trash C. dash D. lash
+
+   13.​His habit of ______ facts to suit his argument alienated colleagues who valued
+       objectivity. A. bending B. folding C. creasing D. pleating
+
+   14.​The essay offered an ______ analysis of how urban zoning shapes housing affordability.
+       A. incisive B. indecisive C. incursive D. insulative
+
+   15.​Public interest in the exhibition began to ______ during the final week of winter. A. flag
+       B. flog C. flit D. flare
+
+   16.​Although the initial estimate looked ______, rising material costs soon strained the
+       budget. A. plausible B. pliant C. poignant D. pompous
+
+   17.​Her ______ composure during the crisis reassured anxious staff across all branches. A.
+       unruffled B. unripe C. unruly D. unseasonable
+
+   18.​Municipal authorities promised to ______ down on illegal dumping in protected
+       watersheds. A. crack B. clamp C. knock D. shut
+
+   19.​Trying to solve a chronic staffing shortage solely through short-term overtime is
+       putting a plaster on a ______ leg. A. wooden B. broken C. stiff D. lame
+
+   20.​Rather than addressing root causes of delays, the report merely ______ over
+       operational bottlenecks. A. glossed B. glazed C. glinted D. gloated
+
+   21.​Tensions over shared river water ______ to a head during the severe heatwave. A. came
+       B. went C. got D. ran
+
+   22.​Tuan: "Should we submit our prototype grant proposal tonight or wait until next
+       semester's cycle?" Chi: "______. The green-innovation fund has extra unallocated
+       grants this quarter." A. Strike while the iron is hot B. Cry over spilled milk C. Bark up the
+       wrong tree D. Burn the midnight oil
+
+   23.​Dr. Binh: "Do you think the coastal seawall alone will protect the port from
+       category-four typhoons?" Eng. Nga: "______. Without mangrove buffer zones, wave
+       overtopping will remain a serious hazard." A. Far from it B. Spot on C. By all means D.
+       For good measure
+
+
+Mục 2: Từ đồng nghĩa – Trái nghĩa (4 câu – 0.8 điểm)
+Câu 24–25: Chọn từ/cụm từ GẦN NGHĨA NHẤT (CLOSEST in meaning) với phần được in
+đậm.
+
+   24.​The sociologist's nuanced analysis avoided simplistic generalizations about
+       rural-to-urban migration. A. subtle and perceptive of fine distinctions B. overly rigid
+&lt;PARSED TEXT FOR PAGE: 44 / 54&gt;
+       and dogmatic C. hastily drafted without evidence D. intentionally obscure and
+       confusing
+
+   25.​Invasive zebra mussels rapidly proliferate in warm freshwater lakes, clogging
+       municipal water-intake pipes. A. multiply and spread rapidly B. vanish without trace C.
+       hibernate throughout summer D. purify dissolved minerals
+
+Câu 26–27: Chọn từ/cụm từ TRÁI NGHĨA NHẤT (OPPOSITE in meaning) với phần được in
+đậm.
+
+   26.​Critics warned that erratic subsidy cuts would jeopardize the survival of fledgling
+       community solar projects. A. safeguard B. imperil C. compromise D. endanger
+
+   27.​His frugal lifestyle allowed him to fund scholarships for rural science students despite
+       a modest salary. A. extravagant B. thrifty C. economical D. sparing
+
+
+Mục 3: Cấu tạo từ (8 câu – 1.2 điểm)
+Hoàn thành các câu sau (28–31) bằng dạng đúng của từ trong ngoặc.
+
+   28.​The panel found the vendor's cost projections ______ and asked for audited figures.
+       (CONVINCE)
+
+   29.​Routine sorting tasks have become largely ______ in modern distribution hubs.
+       (AUTOMATE)
+
+   30.​Her ______ commitment to evidence-based policy earned broad respect. (WAVER)
+
+   31.​Critics warned that uncontrolled coastal quarrying would ______ sensitive marine
+       habitats. (DANGER)
+
+Hoàn thành đoạn văn ngắn sau (32–35) bằng dạng đúng của các từ trong ngoặc.
+
+Transit-oriented development concentrates housing, jobs, and services around high-capacity
+public stations. By reducing car dependence, walkable station neighborhoods lower
+per-capita emissions and enhance urban 32. __ (LIVE) for residents of all ages. Shared
+plazas, tree-lined sidewalks, and safe bike lanes strengthen social 33. __ (COHERE)
+while supporting local small businesses. Realizing these benefits requires 34. __ (CARE)
+coordination between transport agencies and housing planners, alongside ongoing 35.
+__ (MAINTAIN) of public spaces.
+
+
+Mục 4: Tìm lỗi sai (5 câu – 1.0 điểm)
+Đoạn văn dưới đây chứa 5 lỗi sai. Hãy xác định 5 từ/cụm từ sai và viết lại phương án sửa
+đúng.
+&lt;PARSED TEXT FOR PAGE: 45 / 54&gt;
+      Renewable microgrids—localized energy systems combining solar panels, battery
+      storage, and smart controls—are increasingly deployed in remote islands and
+      critical facilities. However, designing a reliable microgrid (36) require careful
+      balancing of generation capacity, storage duration, and load variability.
+      Fluctuations in cloud cover or seasonal demand often (37) causes voltage or
+      frequency shifts if controllers respond too slowly. In many rural areas, high upfront
+      installation costs and limited technical maintenance (38) remains major barriers
+      to adoption. Despite technical progress, outdated utility tariff rules sometimes
+      (39) discourages private investment in distributed storage. Ultimately, scaling
+      clean microgrids (40) help communities withstand extreme weather while
+      advancing low-carbon goals.
+
+
+PHẦN III. ĐỌC HIỂU (7.0 ĐIỂM – 35 CÂU, 0.2 ĐIỂM/CÂU)
+
+Mục 1: Đọc điền từ có gợi ý – Guided Cloze Test (10 câu – 2.0 điểm)
+Đọc đoạn văn sau và chọn phương án đúng nhất (A, B, C, hoặc D) cho mỗi chỗ trống.
+
+The Science of Urban Soil Sealing
+
+Across expanding cities, natural permeable ground is routinely replaced by asphalt roads,
+concrete sidewalks, and building foundations—a process urban planners call "soil sealing."
+Sealing soil alters local hydrology by preventing rainwater from soaking into the ground,
+increasing surface runoff volumes and 41 ______ flash-flood risks during intense storms.
+
+Sealed soils also lose their capacity to support root systems, soil organisms, and natural
+cooling. Because water cannot evaporate from beneath impermeable pavement, urban
+surfaces heat up more readily and release stored warmth slowly, 42 __ the urban heat island
+effect. Additionally, impervious surfaces channel pollutants from roads and rooftops
+directly into storm drains and nearby waterways without natural soil 43 __.
+
+Innovative municipalities are testing ways to "unseal" selected urban surfaces. Converting
+underused parking lots into rain gardens, replacing solid concrete with permeable pavers, and
+expanding tree pits with structural soil allow water to infiltrate and recharge shallow aquifers.
+Even modest unsealing projects can 44 ______ peak runoff and create cooler
+micro-environments along neighborhood streets.
+
+Prioritizing where to unseal requires mapping flood hotspots, heat-vulnerable districts, and
+underground utility corridors. Engaging residents and businesses helps ensure that
+redesigned spaces remain 45 __ and welcoming. While cities cannot unseal every square
+meter of pavement, strategic 46 __ can restore vital hydrological functions, 47 __ local
+biodiversity, and 48 __ urban resilience against 49 __ weather extremes, turning static
+surfaces into 50 __ green assets.
+&lt;PARSED TEXT FOR PAGE: 46 / 54&gt;
+   41.​A. heightening B. lengthening C. broadening                  D. widening
+
+   42.​A. intensifying B. identifying C. illuminating D. illustrating
+
+   43.​A. filtration    B. frustration C. fluctuation D. federation
+
+   44.​A. mitigate       B. migrate      C. imitate       D. meditate
+
+   45.​A. functional      B. fictional   C. fractional     D. frictionless
+
+   46.​A. interventions B. inventions       C. inversions      D. insertions
+
+   47.​A. bolster       B. blunder       C. baffle       D. belittle
+
+   48.​A. fortify      B. falsify     C. simplify      D. pacify
+
+   49.​A. mounting        B. mounding       C. mustering           D. muffling
+
+   50.​A. living       B. lively     C. alive        D. liveable
+
+
+Mục 2: Đọc điền từ mở – Open Cloze Test (10 câu – 2.0 điểm)
+Điền MỘT từ thích hợp nhất vào mỗi chỗ trống.
+
+Why Wetland Restoration Matters for Water Quality
+
+Wetlands—including marshes, swamps, bogs, and floodplains—are often described 51 __
+nature's kidneys because of their remarkable ability to filter water. As slow-moving
+water passes 52 __ dense wetland vegetation and organic sediments, suspended particles
+settle out while microbes and plants absorb excess nitrogen, phosphorus, and certain
+contaminants.
+
+This natural purification service is especially valuable 53 __ agricultural watersheds where
+fertilizer runoff can trigger harmful algal blooms and oxygen-depleted "dead zones" in
+downstream lakes and coastal waters. By slowing floodwaters and trapping sediment,
+healthy wetlands also protect infrastructure and reduce treatment costs 54 __ municipal
+drinking-water plants.
+
+Despite these benefits, wetlands have been drained or converted 55 __ farmland and urban
+expansion at high rates globally. Restoring degraded wetlands is rarely as simple 56 __
+digging a hole and adding water; hydrology, native plant communities, and invasive species
+must all be managed carefully. 57 __ restoration succeeds, ecosystems recover gradually
+over years rather 58 __ overnight. 59 __ with upstream pollution controls, wetland
+conservation offers a durable, cost-effective way to safeguard clean water 60 __ both
+wildlife and human communities.
+&lt;PARSED TEXT FOR PAGE: 47 / 54&gt;
+Mục 3: Đọc hiểu trả lời câu hỏi – Reading Comprehension (10 câu – 2.0
+điểm)
+
+Passage 1: The Economics of Circular Manufacturing
+Traditional "linear" manufacturing follows a take-make-dispose model: raw materials are
+extracted, refined, assembled into products, used for a relatively short period, and discarded
+as waste. While this model underpinned rapid industrial growth and falling unit costs for
+decades, it exposes manufacturers to raw-material price volatility, supply-chain disruptions,
+and mounting regulatory and consumer pressure over resource depletion and waste. In
+response, a growing number of industrial firms are experimenting with "circular
+manufacturing"—designing products and business models to keep materials in use at their
+highest value for as long as possible.
+
+Circular manufacturing operates through several interlocking strategies. At the design stage,
+engineers favor durable components, standardized fasteners, and modular architectures that
+simplify disassembly, repair, and remanufacturing. Rather than merely grinding discarded
+electronics into low-grade plastic and metal scrap, remanufacturing restores returned
+products to like-new performance through inspection, component replacement, and
+testing—often using a fraction of the energy and virgin materials required to build a product
+from scratch. Closed-loop recycling further ensures that end-of-life materials return into
+manufacturing streams with minimal quality loss.
+
+Business models also shape whether circularity succeeds commercially. Leasing, subscription,
+and "product-as-a-service" arrangements—such as selling lighting hours or industrial
+equipment uptime rather than hardware ownership—can align manufacturer incentives with
+product longevity and efficiency. When a company retains ownership or takes back used
+units, extending product life and recovering valuable parts directly lowers its own material
+costs rather than merely cannibalizing new unit sales.
+
+Nevertheless, transitioning from linear to circular operations faces real obstacles. Reverse
+logistics—collecting, sorting, and transporting used products back to facilities—can be costly
+and complex without standardized return channels. Furthermore, circularity is not a silver
+bullet for every product: for items undergoing rapid technological efficiency gains, such as
+certain grid batteries or industrial motors, knowing when to refurbish versus upgrade to a
+cleaner generation requires lifecycle assessment rather than dogmatic rules.
+
+   61.​What problem with the traditional "linear" model is noted in paragraph 1 of Passage 1?
+       A. It exposes firms to raw-material price volatility, supply disruptions, and
+       waste/resource pressures. B. It prevents any industrial growth or unit-cost reductions.
+       C. It eliminates all forms of product disposal. D. It requires every product to be leased
+       rather than sold.
+&lt;PARSED TEXT FOR PAGE: 48 / 54&gt;
+   62.​How does remanufacturing differ from basic scrap recycling according to paragraph
+       2? A. Remanufacturing restores used products to like-new performance via inspection
+       and part replacement, often saving energy and virgin materials. B. Remanufacturing
+       melts all items into raw slag without testing. C. Scrap recycling never uses any energy
+       or machinery. D. Remanufacturing is only possible for single-use packaging.
+
+   63.​Why can "product-as-a-service" business models encourage durability according to
+       paragraph 3? A. Because companies retain ownership or take back units, making
+       longevity and part recovery align with lower material costs B. Because customers are
+       forbidden from using equipment for more than one day C. Because they eliminate the
+       need for any product design or engineering D. Because they guarantee zero
+       maintenance costs across all industries
+
+   64.​The phrase reverse logistics in paragraph 4 refers to ______. A. collecting, sorting,
+       and returning used products or components back into processing streams B. shipping
+       finished goods from factories to retail stores C. canceling customer orders before
+       warehouse dispatch D. storing raw timber in coastal ports
+
+   65.​Why does paragraph 4 caution against treating circularity as a "silver bullet" with
+       dogmatic rules? A. Because when rapid efficiency upgrades occur in certain
+       technologies, lifecycle assessment is needed to weigh refurbishing against upgrading
+       B. Because circular manufacturing has never been tested in any industry C. Because
+       modular designs are illegal under international trade law D. Because used products
+       can never be inspected or tested
+
+Passage 2: Industrial Heat Decarbonization and Thermal Storage
+While public discussions of clean energy often focus on electricity and passenger vehicles,
+industrial process heat accounts for roughly one-fifth of global energy consumption and a
+substantial share of carbon emissions. Industries such as food processing, paper
+manufacturing, chemicals, cement, and steel rely on continuous thermal energy at
+temperatures ranging from under 100 degrees Celsius to well over 1,000 degrees Celsius.
+Historically, burning coal, natural gas, or fuel oil on site provided an inexpensive, steady
+source of heat—making industrial heat one of the hardest sectors to decarbonize.
+
+Electrifying industrial heat offers a promising pathway where clean electricity is abundant. For
+low-to-medium temperature processes—such as pasteurizing milk, drying paper pulp, or
+preheating water—industrial heat pumps can upgrade ambient or waste heat with remarkable
+efficiency, delivering three to four units of thermal energy for every unit of electricity
+consumed. For higher-temperature applications, electric boilers, resistance heaters, induction
+furnaces, and plasma torches can replace fossil-fuel burners directly.
+
+Yet industrial plants typically operate twenty-four hours a day, whereas wind and solar
+electricity fluctuate with weather and time of day. Thermal energy storage bridges this
+mismatch by converting surplus, low-cost renewable electricity into heat stored in inexpensive
+&lt;PARSED TEXT FOR PAGE: 49 / 54&gt;
+solid or liquid media—such as crushed rock, firebricks, graphite blocks, or molten
+salts—inside heavily insulated containers. When factories need steady steam or hot air during
+cloudy or calm periods, air or heat-transfer fluids circulate through the hot storage core to
+deliver continuous thermal output on demand.
+
+Scaling clean industrial heat requires coordinated technical and policy support. Retrofitting
+existing factories involves upfront capital costs, space constraints for storage modules, and
+upgraded high-voltage grid connections. Clear carbon pricing, targeted capital grants for
+early commercial installations, and long-term clean-power procurement contracts can help
+manufacturers transition without losing competitiveness.
+
+   66.​Why has industrial process heat historically been difficult to decarbonize according to
+       paragraph 1 of Passage 2? A. Because industries require continuous heat across wide
+       temperature ranges, traditionally supplied cheaply by burning fossil fuels on site B.
+       Because factories never consume energy or produce carbon emissions C. Because
+       electricity cannot be transmitted to industrial parks D. Because food processing and
+       steelmaking require sub-zero temperatures
+
+   67.​How do industrial heat pumps achieve high efficiency in low-to-medium temperature
+       processes according to paragraph 2? A. By upgrading ambient or waste heat to deliver
+       three to four units of thermal energy per unit of electricity consumed B. By burning
+       natural gas inside underground caverns C. By storing sunlight inside glass mirrors for
+       ten years D. By eliminating all thermodynamic heat transfer
+
+   68.​How does thermal energy storage solve the mismatch between variable renewables
+       and round-the-clock factories in paragraph 3? A. It stores surplus clean electricity as
+       heat in insulated media like firebricks or molten salts and releases steady heat on
+       demand. B. It forces factories to shut down whenever clouds pass overhead. C. It
+       converts crushed rocks directly into liquid petroleum. D. It eliminates the need for
+       insulation around high-temperature tanks.
+
+   69.​What practical challenges to retrofitting existing factories are noted in paragraph 4? A.
+       Upfront capital costs, space limits for storage modules, and upgraded high-voltage
+       grid connections B. A complete lack of any industrial facilities worldwide C. Laws
+       prohibiting factories from using renewable electricity D. The impossibility of generating
+       steam from hot storage cores
+
+   70.​What can be inferred from Passage 2 as a whole? A. Combining direct electrification,
+       thermal storage, and supportive market policies can decarbonize industrial heat
+       without interrupting continuous production. B. Low-temperature heat pumps alone can
+       melt steel above 1,000 degrees Celsius. C. Carbon pricing and long-term clean-power
+       contracts harm factory competitiveness permanently. D. Industrial plants operate only
+       two hours per afternoon.
+&lt;PARSED TEXT FOR PAGE: 50 / 54&gt;
+Mục 4: Ghép câu bị lược bỏ – Gapped Text (5 câu – 1.0 điểm)
+Đọc đoạn văn sau và chọn câu phù hợp nhất (A–G) để điền vào mỗi chỗ trống (71–75). Có 2
+câu thừa không sử dụng.
+
+The Evolution of Precision Agriculture
+
+Modern agriculture faces the dual imperative of feeding a growing global population while
+reducing fertilizer runoff, water depletion, and greenhouse gas emissions. Traditional field
+management often treats an entire farm uniformly, applying identical doses of water, nitrogen,
+and pesticides across acres despite sharp variations in soil moisture and fertility. 71. ______
+
+Precision agriculture replaces uniform application with site-specific management guided by
+satellite imagery, soil sensors, drones, and GPS-enabled machinery. By mapping subtle
+differences in crop vigor and soil nutrients within a single field, farmers can target fertilizer
+and irrigation precisely where and when plants need them. 72. ______
+
+Nevertheless, widespread adoption faces practical hurdles, particularly among smallholder
+farms. High upfront equipment costs, patchy rural broadband connectivity, and proprietary
+data formats often deter smaller operators from participating. 73. ______
+
+When combined with regenerative practices such as cover cropping and crop rotation,
+precision technologies can boost farm profitability, minimize ecological impacts, and
+strengthen long-term food resilience. 74. ______
+
+Ultimately, the future of sustainable farming lies not in replacing agronomic knowledge with
+gadgets, but in pairing digital precision with healthy living soils. 75. ______
+
+Các câu bị lược bỏ (Removed Sentences): A. Variable-rate application not only lowers input
+expenses for growers, but also curbs nutrient leaching into groundwater and rivers. B. This
+uniform approach squanders expensive inputs in fertile zones while polluting nearby
+waterways through excess runoff. C. Cooperative equipment-sharing models, open-source
+agronomic tools, and targeted public subsidies can help lower these barriers. D. By
+empowering farmers with timely, field-level insights, technology becomes a practical ally in
+feeding communities within planetary boundaries. E. Moreover, autonomous tractors can
+harvest wheat without any sunlight or soil nutrients. F. Such integrated systems demonstrate
+that high productivity and environmental stewardship can advance together. G. Conversely,
+dumping excess nitrogen across every hectare eliminates all soil microbes permanently.
+&lt;PARSED TEXT FOR PAGE: 51 / 54&gt;
+PHẦN IV. VIẾT (6.0 ĐIỂM)
+
+Mục 1: Viết lại câu – Sentence Transformation (8 câu – 2.0 điểm, 0.25
+điểm/câu)
+Phần A (Câu 76–79): Hoàn thành câu thứ hai sao cho nghĩa không đổi so với câu thứ nhất, bắt
+đầu bằng từ gợi ý.
+
+   76.​Historians believe that ancient terrace farming prevented soil erosion on steep slopes.
+       → Ancient terrace farming ____________________________________________________.
+
+   77.​She only realized the urgency of the watershed alert after inspecting the upstream
+       gauge data. → Only after
+       ________________________________________________________________.
+
+   78.​If the port authority hadn't dredged the channel, larger cargo ships wouldn't have
+       docked safely. → Had the port authority
+       _____________________________________________________.
+
+   79.​"You should calibrate the optical sensor before each morning shift," the engineer told
+       the technicians. → The engineer advised
+       _______________________________________________________.
+
+Phần B (Câu 80–83): Hoàn thành câu thứ hai sử dụng từ in hoa trong ngoặc sao cho nghĩa
+không đổi. KHÔNG biến đổi dạng của từ trong ngoặc. Viết từ 3 đến 8 từ vào chỗ trống.
+
+   80.​The sudden cancellation of the outdoor concert disappointed fans across the city.
+       (DISAPPOINTMENT) → The sudden cancellation of the outdoor concert
+       ______________________________ among fans across the city.
+
+   81.​It is very likely that rooftop solar adoption will keep rising in sunny regions.
+       (LIKELIHOOD) → There is __________________________________ rooftop solar adoption
+       will keep rising in sunny regions.
+
+   82.​She managed to stay calm and answer every difficult question clearly. (COMPOSURE)
+       → She managed to __________________________________ and answer every difficult
+       question clearly.
+
+   83.​Hardly had the briefing started when a fire alarm went off in the corridor. (SOONER) →
+       No __________________________________ a fire alarm went off in the corridor.
+&lt;PARSED TEXT FOR PAGE: 52 / 54&gt;
+Mục 2: Sắp xếp câu / đoạn văn – Jumbled Sentences (4 câu – 1.0 điểm,
+0.25 điểm/câu)
+   84.​Sắp xếp đoạn hội thoại sau: a. Phong: That's smart! Converting underused asphalt
+       lots into sunken rain gardens will absorb storm runoff and cool the block. b. An: Have
+       you seen the city's proposal to unseal paved surfaces in our neighborhood? c. Phong:
+       Not yet—which streets are included in the pilot project? d. An: Mainly the avenues
+       around the central market, where flash floods happen every rainy season. A. b – c – d
+       – a B. c – b – d – a C. b – a – d – c D. d – c – b – a
+
+   85.​Sắp xếp lá thư trang trọng sau: a. Therefore, our association respectfully requests
+       that the utility revise net-metering tariffs to support community battery installations. b.
+       Dear Chairperson of the Provincial Energy Regulatory Board, c. Thank you for your
+       time and consideration, and we remain available to provide technical modeling data
+       upon request. d. While solar microgrids have proven highly reliable on outer islands,
+       outdated tariff rules currently discourage private investment in distributed storage. e.
+       Yours sincerely, Pham Quang Huy, Clean Energy Alliance Coordinator. A. b – d – a – c –
+       e B. b – a – d – c – e C. d – b – a – e – c D. b – c – d – a – e
+
+   86.​Sắp xếp đoạn văn nghị luận sau: a. However, reverse logistics—collecting, sorting,
+       and returning used items—can be costly without standardized return channels. b.
+       Circular manufacturing keeps materials in use at their highest value through modular
+       design, repair, and remanufacturing. c. Product-as-a-service leasing models and
+       standardized components can overcome these hurdles and align profit with durability.
+       d. Compared with traditional take-make-dispose production, circularity reduces
+       raw-material volatility and industrial waste. A. b – d – a – c B. a – b – d – c C. b – a – c
+       – d D. d – b – c – a
+
+   87.​Sắp xếp đoạn văn giải thích khoa học sau: a. Replacing impermeable concrete with
+       permeable pavers and rain gardens allows storm runoff to infiltrate and recharge
+       shallow aquifers. b. Urban soil sealing occurs when natural permeable ground is
+       covered by asphalt roads, sidewalks, and buildings. c. Beyond reducing flash-flood
+       peaks, unsealing strategic surfaces cools overheated neighborhoods through natural
+       evaporation. d. Because rainwater cannot soak beneath sealed pavement, surface
+       runoff surges during heavy storms while urban heat intensifies. A. b – d – a – c B. d – b
+       – a – c C. b – a – d – c D. a – c – b – d
+
+
+Mục 3: Viết bài luận – Essay Writing (3.0 điểm)
+Viết một bài luận nghị luận xã hội dài khoảng 200–250 từ về chủ đề sau:
+
+     Some people believe that universities should prioritize courses that directly
+     prepare students for high-demand careers and emerging industries. Others
+     argue that higher education should focus on broad intellectual inquiry,
+&lt;PARSED TEXT FOR PAGE: 53 / 54&gt;
+    research, and foundational reasoning regardless of immediate job-market
+    trends.
+
+    Discuss both views and give your own opinion.</pre><details id="answerDetails" hidden><summary>Đáp án và giải thích chi tiết</summary><pre>ĐÁP ÁN VÀ GIẢI THÍCH CHI TIẾT – ĐỀ SỐ 04
+
+PHẦN I. NGỮ ÂM (1.0 ĐIỂM)
+  1.​ A. chivalrous — ch phát âm là /ʃ/ (/ˈʃɪv.əl.rəs/); các từ còn lại phát âm là /k/:
+      chorus, choir, chord.
+
+  2.​ D. vow — ow phát âm là /aʊ/ (/vaʊ/); các từ còn lại phát âm là /əʊ/: bow, low, row.
+
+  3.​ C. superior — s phát âm là /s/ (/suːˈpɪə.ri.ər/); các từ còn lại có s đầu phát âm
+      là /ʃ/: sugar, sure, sugarcane.
+
+  4.​ D. monastery — Nhấn âm 1 (/ˈmɒn.ə.stər.i/); các từ còn lại nhấn âm 2:
+      exaggerate, elaborate, corroborate.
+
+  5.​ B. electrocardiogram — Nhấn âm 5 (/ɪˌlek.trəʊˈkɑː.di.əʊ.ɡræm/); các từ còn
+      lại có đuôi -ical/-al nhấn âm tiết liền trước hậu tố (âm 5/6).
+
+
+PHẦN II. NGỮ PHÁP &amp; TỪ VỰNG (6.0 ĐIỂM)
+  6.​ A. was | 7. A. complete | 8. A. Parched | 9. A. incorporated | 10. A. does one witness
+
+  7.​ A. stave | 12. A. thrash | 13. A. bending | 14. A. incisive | 15. A. flag
+
+  8.​ A. plausible | 17. A. unruffled | 18. A. crack | 19. A. wooden | 20. A. glossed | 21. A.
+      came
+
+  9.​ A. Strike while the iron is hot | 23. A. Far from it
+
+  10.​A. subtle and perceptive of fine distinctions | 25. A. multiply and spread rapidly
+
+  11.​A. safeguard (bảo vệ) ≠ jeopardize (gây nguy hiểm) | 27. A. extravagant (xa hoa,
+      hoang phí) ≠ frugal (tiết kiệm, đạm bạc)
+
+  12.​unconvincing | 29. automated | 30. unwavering | 31. endanger | 32. livability (hoặc
+      liveability) | 33. cohesion | 34. careful | 35. maintenance
+
+  13.​require → requires (chủ ngữ danh động từ số ít designing)
+
+  14.​causes → cause (chủ ngữ số nhiều Fluctuations)
+&lt;PARSED TEXT FOR PAGE: 54 / 54&gt;
+  15.​remains → remain (chủ ngữ kép costs and... maintenance số nhiều)
+
+  16.​discourages → discourage (chủ ngữ số nhiều rules)
+
+  17.​help → helps (chủ ngữ danh động từ số ít scaling)
+
+
+PHẦN III. ĐỌC HIỂU (7.0 ĐIỂM)
+  41.​A. heightening | 42. A. intensifying | 43. A. filtration | 44. A. mitigate | 45. A.
+      functional | 46. A. interventions | 47. A. bolster | 48. A. fortify | 49. A. mounting |
+      50. A. living
+
+  42.​as | 52. through (hoặc across) | 53. in | 54. for | 55. into | 56. as | 57. When (hoặc If) |
+      58. than | 59. Combined (hoặc Paired / Along) | 60. for
+
+  43.​A. | 62. A. | 63. A. | 64. A. | 65. A. | 66. A. | 67. A. | 68. A. | 69. A. | 70. A.
+
+  44.​B | 72. A | 73. C | 74. F | 75. D
+
+
+PHẦN IV. VIẾT (6.0 ĐIỂM)
+  76.​Ancient terrace farming is believed to have prevented soil erosion on steep slopes.
+
+  77.​Only after inspecting the upstream gauge data (or: she had inspected the
+      upstream gauge data) did she realize the urgency of the watershed alert.
+
+  78.​Had the port authority not dredged the channel, larger cargo ships would not
+      have docked safely.
+
+  79.​The engineer advised the technicians to calibrate the optical sensor before each
+      morning shift.
+
+  80.​caused/sparked/triggered disappointment (3 từ)
+
+  81.​every likelihood that (3 từ)
+
+  82.​keep her composure (3 từ)
+
+  83.​sooner had the briefing started than (6 từ)
+
+  84.​A | 85. A | 86. A | 87. A</pre></details></main><script>(()=>{const $=s=>document.querySelector(s);const clean=s=>s.replace(/[\u200b\u200c\u200d\ufeff\u200e\u200f]/g,"").replace(/\r/g,"");const source=clean($("#questionSource").textContent);const lines=source.split("\n").filter(line=>!(line.includes("|")&&(line.match(/\d+\s*[.．]\s*[A-D]\s*[.．]/g)||[]).length>=3)),starts=[];for(let i=0;i<lines.length;i++){const m=lines[i].match(/^\s*(\d{1,3})\s*[.．)]\s*(.*)$/);if(m)starts.push({i,n:+m[1]});}
+const root=$("#questionList"),seen=new Set();function intro(t){const chunks=t.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);for(let c of chunks){c=clean(c).trim();if(!c||/^(TỔNG HỢP ĐỀ LUYỆN THI|Môn:\s*Tiếng Anh|Thời gian làm bài:|Thang điểm:|ĐỀ LUYỆN TẬP SỐ\s*0? + n + )/i.test(c))continue;const e=document.createElement("div");e.className=/^(PART\s+[IVX]+\b|Section\s+\d+\b|Task\s+[A-Z]\b)/i.test(c)?"section-title":"instructions";e.textContent=c;root.appendChild(e);}}
+function question(n,raw){if(seen.has(n))return;const ls=clean(raw).split("\n").map(x=>x.trim()).filter(Boolean),opts=[],body=[];for(const line of ls){const matches=[...line.matchAll(/(?:^|\\s)([A-D])[.．)]\\s*/g)];if(matches.length>=2||(matches.length===1&&/^[A-D][.．)]\\s*/.test(line))){if(matches.length===1){const m=matches[0];opts.push({l:m[1],t:line.slice(m.index+m[0].length)});}else{if(matches[0].index>0)body.push(line.slice(0,matches[0].index).trim());for(let j=0;j<matches.length;j++){const m=matches[j],st=m.index+m[0].length,en=j+1<matches.length?matches[j+1].index:line.length;opts.push({l:m[1],t:line.slice(st,en).trim()});}}}else if(opts.length){opts[opts.length-1].t+=" "+line;}else body.push(line);}const card=document.createElement("article");card.className="question";card.id="qcard"+n;card.setAttribute("aria-labelledby","qhead"+n);const h=document.createElement("div");h.className="qhead";h.id="qhead"+n;h.innerHTML='<span>QUESTION '+n+'</span><span>'+(opts.length>=2?'MULTIPLE CHOICE':'WRITTEN RESPONSE')+'</span>';card.append(h);const p=document.createElement("p");p.className="qtext";p.textContent=body.join("\n")||"Choose or write the correct answer.";card.append(p);if(opts.length>=2){const g=document.createElement("div");g.className="options";opts.forEach(o=>{const l=document.createElement("label");l.className="option";const i=document.createElement("input");i.type="radio";i.name="q"+n;i.value=o.l;i.addEventListener("change",update);l.append(i,document.createTextNode(o.l+". "+o.t));g.append(l)});card.append(g);}else{const i=document.createElement("textarea");i.className="answer-input"+(body.join(" ").length>180?" long":"");i.name="q"+n;i.setAttribute("aria-label","Answer for question "+n);i.placeholder="Type your answer here…";i.addEventListener("input",update);card.append(i);}root.append(card);seen.add(n);}
+let cursor=0;for(let k=0;k<starts.length;k++){const st=starts[k];if(st.i>cursor)intro(lines.slice(cursor,st.i).join("\n"));const end=k+1<starts.length?starts[k+1].i:lines.length;question(st.n,lines.slice(st.i,end).join("\n"));cursor=end;}if(!starts.length)intro(source);
+const missingInline=Array.from({length:90},(_,i)=>i+1).filter(n=>!seen.has(n));for(const n of missingInline){const match=source.match(new RegExp("(?:^|\\s)"+n+"\\s*[.．)]?\\s*_{2,}"));if(match){const context=source.slice(Math.max(0,match.index-90),Math.min(source.length,match.index+150)).replace(/\s+/g," ");question(n,"Complete the blank using the passage context:\n"+context);}}
+const nav=$("#questionNav");[...seen].sort((a,b)=>a-b).forEach(n=>{const b=document.createElement("button");b.type="button";b.className="navnum";b.textContent=n;b.dataset.n=n;b.setAttribute("aria-label","Go to question "+n);b.onclick=()=>$("#qcard"+n).scrollIntoView({behavior:"smooth",block:"start"});nav.append(b)});
+function answered(n){const el=document.querySelector('[name="q'+n+'"]');return el&&(el.type==="radio"?!!document.querySelector('[name="q'+n+'"]:checked'):!!el.value.trim());}
+function update(){const done=[...seen].filter(answered).length;$("#progressText").textContent=done+" / "+seen.size+" câu đã trả lời";$("#progressBar").style.width=(seen.size?done/seen.size*100:0)+"%";document.querySelectorAll(".navnum").forEach(b=>b.classList.toggle("done",answered(+b.dataset.n)));}
+let sec=10800,started=false,ended=false,tick=null;function clock(){const m=Math.floor(sec/60),s=sec%60;$("#timer").textContent=String(m).padStart(3,"0")+":"+String(s).padStart(2,"0");}
+$("#startBtn").onclick=()=>{if(started||ended)return;started=true;$("#startBtn").disabled=true;tick=setInterval(()=>{sec--;clock();if(sec<=0)submit(true);},1000)};
+function submit(auto){if(ended)return;ended=true;if(tick)clearInterval(tick);const done=[...seen].filter(answered).length;$("#resultSummary").textContent="Đã ghi nhận "+done+"/"+seen.size+" câu đã trả lời. Các câu tự luận cần được chấm theo đáp án và thang điểm của đề."+(auto?" Hết giờ làm bài.":"");$("#result").classList.add("show");$("#answerDetails").hidden=false;$("#submitBtn").disabled=true;$("#result").scrollIntoView({behavior:"smooth"});}
+$("#submitBtn").onclick=()=>submit(false);$("#backBtn").onclick=()=>location.href="hsg-grade12.html";clock();update();})();</script></body></html>
