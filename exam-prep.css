@@ -26,3 +26,34 @@ body.exam-prep blockquote{background:#eaf3ed;color:#244d44;border-left:4px solid
 body.exam-prep footer{color:#a9bbb5}
 body.exam-prep.accessible{background:#000!important;color:#fff!important}
 @media(max-width:700px){body.exam-prep :is(.hero,.intro,.part,.test,.card,.exam-card){border-radius:14px}}
+
+/* Shared exam-section header links: prevent browser-default underlined text buttons. */
+body.exam-prep header:not(.site-header) > a:not(.logo){
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:42px!important;padding:9px 16px!important;
+  border:1px solid #43c7b6!important;border-radius:999px!important;
+  background:#143b37!important;color:#f4f8f5!important;
+  font:700 13px/1.25 "Be Vietnam Pro",Arial,sans-serif!important;
+  text-decoration:none!important;white-space:nowrap!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.16)!important;
+}
+body.exam-prep header:not(.site-header) > a:not(.logo):hover{
+  background:#43c7b6!important;color:#073d3b!important;border-color:#43c7b6!important;
+}
+body.exam-prep header:not(.site-header) > a:not(.logo):focus-visible{
+  outline:3px solid #f4bd39!important;outline-offset:4px!important;
+}
+body.exam-prep header:not(.site-header) > a.logo{
+  display:inline-flex!important;align-items:center!important;
+  color:#f4f8f5!important;text-decoration:none!important;
+  font:800 24px Lexend,"Be Vietnam Pro",Arial,sans-serif!important;
+  letter-spacing:-1.2px!important;
+}
+body.exam-prep header:not(.site-header) > a.logo span{color:#43c7b6!important}
+body.exam-prep.accessible header:not(.site-header) > a:not(.logo){
+  background:#ffeb3b!important;color:#000!important;border:2px solid #fff!important;
+  text-decoration:none!important;box-shadow:none!important;
+}
+@media(max-width:560px){
+ body.exam-prep header:not(.site-header) > a:not(.logo){min-height:40px!important;padding:8px 12px!important;font-size:12px!important}
+}
