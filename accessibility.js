@@ -355,7 +355,7 @@
     } else if (tag === "SELECT") {
       const selected = el.options?.[el.selectedIndex]?.text || "";
       value = (labelled() || t("Danh sách lựa chọn", "Selection list")) + (selected ? t(", đang chọn: ", ", selected: ") + selected : "");
-    } else value = (el.matches && el.matches(".passage,.reading-passage,.source,[data-reading-passage]")) ? passageText(el) : (el.getAttribute("aria-label") || el.innerText || el.textContent || "");
+    } else value = (el.matches && el.matches(".passage,.reading-passage,[data-reading-passage]")) ? (el.innerText || el.textContent || "") : (el.getAttribute("aria-label") || el.innerText || el.textContent || "");
     return String(value).replace(/\s+/g, " ").trim().slice(0, 3000);
   }
   function readTarget(el) {
@@ -363,7 +363,7 @@
     const value = textForTarget(el);
     if (!value) return;
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    const englishPassage = el.closest(".source,.passage,.reading-passage,[data-reading-passage]");
+    const englishPassage = el.closest(".passage,.reading-passage,[data-reading-passage]");
     if (englishPassage && !/[ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏọốồổỗộớờởỡợúùụứừửựýỳỷỹỵ]/i.test(value)) {
       englishPassage.setAttribute("lang", "en-GB");
     }
