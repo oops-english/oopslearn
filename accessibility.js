@@ -110,10 +110,13 @@
   }
   function normalizeLang(lang, text) {
     const value = String(lang || "").toLowerCase().replace(/_/g, "-");
-    const hasVietnameseMarks = /[ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủụứừửữựýỳỷỹỵ]/i.test(String(text || ""));
-    if (hasVietnameseMarks) return "vi-VN";
-    if (value.startsWith("vi")) return "vi-VN";
+    const sample = String(text || "");
+    // Explicit language on an IELTS English passage always takes priority over
+    // the Vietnamese language of the surrounding website.
     if (value.startsWith("en")) return value.startsWith("en-us") ? "en-US" : "en-GB";
+    if (value.startsWith("vi")) return "vi-VN";
+    const hasVietnameseMarks = /[ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏọốồổỗộớờởỡợúùủụứừửữựýỳỷỹỵ]/i.test(sample);
+    if (hasVietnameseMarks) return "vi-VN";
     return "en-GB";
   }
   function selectedVoice(lang, text) {
@@ -163,6 +166,27 @@
     }
     const targetLang = normalizeLang(lang, text);
     const voice = selectedVoice(targetLang, text);
+    // Never let an English passage silently fall back to the browser's default
+    // Vietnamese voice. Wait briefly for Chrome's voice list, then fail clearly.
+    if (targetLang.startsWith("en") && !voice) {
+      const available = getVoices();
+      if (!available.length && !window.__oopsVoiceRetry) {
+        window.__oopsVoiceRetry = true;
+        window.speechSynthesis.onvoiceschanged = () => {
+          window.__oopsVoiceRetry = false;
+          speakSequence(clean, lang || "en-GB");
+        };
+        window.setTimeout(() => {
+          if (window.__oopsVoiceRetry) {
+            window.__oopsVoiceRetry = false;
+            announce(t("Không tìm thấy giọng đọc tiếng Anh. Hãy cài giọng English (United Kingdom) trong Windows rồi tải lại trang.", "No English voice is available. Install an English (United Kingdom) voice in Windows, then reload this page."));
+          }
+        }, 1800);
+        return;
+      }
+      announce(t("Không tìm thấy giọng đọc tiếng Anh. Hãy cài giọng English (United Kingdom) trong Windows và chọn giọng en-GB trong bảng hỗ trợ.", "No English voice is available. Install an English (United Kingdom) voice in Windows and select an en-GB voice in Accessibility settings."));
+      return;
+    }
     const chunks = clean.flatMap(item => splitSpeechText(item));
     window.speechSynthesis.cancel();
     let index = 0;
@@ -276,8 +300,12 @@
     const value = textForTarget(el);
     if (!value) return;
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    const englishPassage = el.closest(".source,.passage,.reading-passage,[data-reading-passage]");
+    if (englishPassage && !/[ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏọốồổỗộớờởỡợúùụứừửựýỳỷỹỵ]/i.test(value)) {
+      englishPassage.setAttribute("lang", "en-GB");
+    }
     const localLang = el.closest("[lang]")?.getAttribute("lang") || el.lang || "";
-    const lang = localLang && el.closest("[lang]") !== document.documentElement ? localLang : "";
+    const lang = localLang && el.closest("[lang]") !== document.documentElement ? localLang : (englishPassage ? "en-GB" : "");
     speak(value, lang);
   }
   function targetFromEvent(target) {
