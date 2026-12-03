@@ -58,3 +58,6 @@ body.accessible .oops-passage-tools button{background:#111!important;color:#fff!
 body.accessible .oops-passage-tools button:first-child{background:#ffed63!important;color:#000!important;border-color:#ffed63!important}
 body.accessible .oops-passage-tools button:disabled{opacity:.5!important}
 body.accessible .oops-paragraph-status{background:#111!important;color:#ffed63!important;border:1px solid #ffed63!important}
+
+/* Remove obsolete passage reader toolbar: pointer-hover is the only reading interaction. */
+.oops-passage-tools,.oops-paragraph-status,.oops-passage-title{display:none!important}
