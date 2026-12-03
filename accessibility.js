@@ -134,7 +134,7 @@
     return matches.find(v => /microsoft.*(hoai.?my|an|nam)|natural|online/i.test(v.name)) || matches[0];
   }
   function splitSpeechText(text, maxLength = 260) {
-    const sentences = String(text || "").replace(/\\s+/g, " ").trim().match(/[^.!?]+[.!?]*/g) || [String(text || "")];
+    const sentences = String(text || "").replace(/\s+/g, " ").trim().match(/[^.!?]+[.!?]*/g) || [String(text || "")];
     const chunks = [];
     let current = "";
     sentences.forEach(sentence => {
@@ -416,16 +416,16 @@
     if (!raw.trim()) return null;
     // Read the sentence under the pointer, not the entire Reading source block.
     let start = Math.max(raw.lastIndexOf(".", offset - 1), raw.lastIndexOf("?", offset - 1), raw.lastIndexOf("!", offset - 1),
-      raw.lastIndexOf("\\n", offset - 1), raw.lastIndexOf("\\r", offset - 1)) + 1;
-    let ends = [raw.indexOf(".", offset), raw.indexOf("?", offset), raw.indexOf("!", offset), raw.indexOf("\\n", offset), raw.indexOf("\\r", offset)].filter(i => i >= 0);
+      raw.lastIndexOf("\n", offset - 1), raw.lastIndexOf("\r", offset - 1)) + 1;
+    let ends = [raw.indexOf(".", offset), raw.indexOf("?", offset), raw.indexOf("!", offset), raw.indexOf("\n", offset), raw.indexOf("\r", offset)].filter(i => i >= 0);
     let end = ends.length ? Math.min(...ends) + 1 : raw.length;
-    let sentence = raw.slice(start, end).replace(/\\s+/g, " ").trim();
+    let sentence = raw.slice(start, end).replace(/\s+/g, " ").trim();
     if (sentence.length < 12) {
       // Very short headings/labels should be read as the nearest text line.
-      const lineStart = Math.max(raw.lastIndexOf("\\n", offset - 1), raw.lastIndexOf("\\r", offset - 1)) + 1;
-      const lineEnds = [raw.indexOf("\\n", offset), raw.indexOf("\\r", offset)].filter(i => i >= 0);
+      const lineStart = Math.max(raw.lastIndexOf("\n", offset - 1), raw.lastIndexOf("\r", offset - 1)) + 1;
+      const lineEnds = [raw.indexOf("\n", offset), raw.indexOf("\r", offset)].filter(i => i >= 0);
       const lineEnd = lineEnds.length ? Math.min(...lineEnds) : raw.length;
-      sentence = raw.slice(lineStart, lineEnd).replace(/\\s+/g, " ").trim();
+      sentence = raw.slice(lineStart, lineEnd).replace(/\s+/g, " ").trim();
     }
     return sentence ? { text: sentence, host } : null;
   }
