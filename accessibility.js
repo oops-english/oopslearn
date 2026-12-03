@@ -322,7 +322,7 @@
     });
     document.addEventListener("pointerover", event => {
       if (!getMode() || (event.pointerType && event.pointerType !== "mouse" && event.pointerType !== "pen")) return;
-      if (event.target instanceof Element && event.target.closest(".source,#readingExam")) return;
+      if (event.target instanceof Element && (event.target.closest(".source") || (event.target.closest("#readingExam") && !event.target.closest("#readingExam input,#readingExam textarea,#readingExam select,#readingExam button")))) return;
       const el = targetFromEvent(event.target);
       if (!el || el === lastHoverTarget || (event.relatedTarget instanceof Node && el.contains(event.relatedTarget))) return;
       lastHoverTarget = el;
