@@ -1,0 +1,692 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HSG Tiếng Anh 11 · Đề 5 | Oops!</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lexend:wght@500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#0b1d1a;--mint:#48c9b5;--gold:#f4bf45;--ink:#143e38;--paper:#f0f7f1}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#174d43,var(--bg) 55%);color:#f4f8f5;font-family:"Be Vietnam Pro",Arial,sans-serif;line-height:1.6}
+header{position:sticky;top:0;z-index:20;background:#0b1d1af2;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff20;padding:12px max(4%,calc((100% - 1160px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}header a{color:#e5f4ee;text-decoration:none;font-weight:700;font-size:13px}.logo{font:800 22px Lexend,sans-serif}.logo span{color:var(--mint)}
+main{width:min(1160px,92%);margin:28px auto 120px}.hero{padding:26px clamp(18px,4vw,38px);border:1px solid #3b8c7b;border-radius:22px;background:linear-gradient(115deg,#0c5148,#10433c 65%,#153d37);box-shadow:0 16px 38px #0002}.eyebrow{font-size:11px;letter-spacing:1.4px;font-weight:800;color:#71e0cf}.hero h1{font:800 clamp(25px,4vw,36px)/1.25 Lexend;margin:8px 0}.hero p{margin:5px 0;color:#c5ddd5;font-size:13px}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.meta span{border:1px solid #ffffff24;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;color:#e4f4ed}
+.exam-top{position:sticky;top:59px;z-index:15;background:#123d36;border:1px solid #2c6a5e;border-radius:15px;padding:12px 15px;margin:16px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 10px 25px #0003}.exam-top h2{font:700 14px Lexend;margin:0}.sub{font-size:11px;color:#b9d3c9}.timer{font:800 22px Lexend;color:#f7d16b;font-variant-numeric:tabular-nums}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;background:var(--gold);color:#193d35;padding:10px 15px;font:800 13px "Be Vietnam Pro";cursor:pointer}.btn.secondary{background:#e3eee8;color:#16453d}.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #f4bf45;outline-offset:3px}
+.progress-wrap{height:6px;background:#ffffff20;border-radius:99px;overflow:hidden;margin:12px 0}.progress-bar{height:100%;width:0;background:var(--mint);transition:width .2s}
+.section-title{font:700 18px Lexend;color:#f2f8f4;margin:24px 0 10px}.instructions{background:#17473f;border:1px solid #286b5e;border-radius:13px;padding:15px 18px;color:#d3e8df;font-size:13px;white-space:pre-wrap;margin:10px 0}
+.question-list{display:grid;gap:11px}.question{background:var(--paper);color:var(--ink);border:1px solid #d7e6dd;border-radius:14px;padding:16px 18px;scroll-margin-top:150px}.qhead{display:flex;justify-content:space-between;gap:12px;color:#39756a;font-size:11px;font-weight:800;margin-bottom:7px}.qtext{font-size:14px;line-height:1.75;margin:0 0 10px;white-space:pre-wrap}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.option{display:flex;align-items:flex-start;gap:9px;border:1px solid #d4e2da;border-radius:10px;padding:9px 11px;cursor:pointer;background:#fff;color:#244d44;font-size:13px}.option:hover{border-color:#49bda9;background:#f3fbf7}.option input{accent-color:#0a7668;margin-top:4px;flex:0 0 auto}.answer-input{width:100%;min-height:42px;border:1px solid #c7d9cf;border-radius:9px;padding:10px;font:13px "Be Vietnam Pro";background:#fff;color:#173f39}.answer-input.long{min-height:130px;resize:vertical}
+.navbar{position:fixed;z-index:18;bottom:0;left:0;right:0;background:#0c211ef2;backdrop-filter:blur(12px);border-top:1px solid #ffffff20;padding:9px max(3%,calc((100% - 1160px)/2));display:flex;gap:6px;align-items:center;overflow-x:auto}.navlabel{white-space:nowrap;font-size:10px;color:#bed1c9;font-weight:700;margin-right:4px}.navnum{flex:0 0 30px;width:30px;height:30px;border-radius:50%;border:1px solid #60776f;background:#e8eee9;color:#23473f;font-size:11px;font-weight:800;cursor:pointer}.navnum.done{background:#36c1a5;border-color:#36c1a5;color:#063e36}
+.result{display:none;background:#f0f7f1;color:#173f39;border-radius:18px;padding:22px;margin:20px 0}.result.show{display:block}.result h2{font:700 21px Lexend}body.accessible .question,body.accessible .option{background:#fff;color:#000;border:2px solid #000}body.accessible .qhead{color:#000}body.accessible .instructions{background:#000;color:#fff;border:2px solid #fff}
+@media(max-width:680px){header{flex-wrap:wrap}.exam-top{top:55px;align-items:flex-start;flex-wrap:wrap}.options{grid-template-columns:1fr}.question{padding:14px}.hero{padding:20px}.timer{font-size:19px}}
+</style><script src="accessibility.js" defer></script></head><body class="exam-prep"><header><a href="hsg-grade11.html">← Danh sách đề HSG 11</a><span class="logo">Oops<span>!</span></span><span>HSG TIẾNG ANH 11 · ĐỀ 5</span></header><main><section class="hero"><div class="eyebrow">KỲ THI HỌC SINH GIỎI CẤP TỈNH · KHỐI 11</div><h1>Đề luyện tập số 5</h1><p>Thời gian làm bài: 180 phút · Tổng điểm: 20,0</p><div class="meta"><span>180 PHÚT</span><span>20,0 ĐIỂM</span><span>ĐỀ THI ĐẦY ĐỦ</span></div></section><section class="exam-top"><div><h2>ĐỀ THI ĐANG LÀM</h2><div class="sub" id="progressText"></div><div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div></div><div class="actions"><div class="timer" id="timer">180:00</div><button class="btn secondary" id="startBtn" type="button">Bắt đầu tính giờ</button><button class="btn" id="submitBtn" type="button">Nộp bài</button></div></section><div id="questionList" class="question-list"></div><section id="result" class="result"><h2>Đã ghi nhận bài làm</h2><p id="resultSummary"></p><button class="btn secondary" id="backBtn" type="button">Quay lại danh sách đề</button></section><div class="navbar"><span class="navlabel">ĐI ĐẾN CÂU</span><div id="questionNav" style="display:flex;gap:6px"></div></div><pre id="questionSource" hidden>ĐỀ LUYỆN TẬP SỐ 10
+
+PART I. LEXICO-GRAMMAR (6.0 POINTS – 50 QUESTIONS, 0.12
+PTS/EACH)
+
+Section 1: Phonetics (5 questions – 0.6 points)
+Questions 1–3: Choose the word whose underlined part differs from the other three in
+pronunciation.
+
+   1.​ A. chivalrous​
+       B. chorus​
+       C. choir​
+       D. chord
+
+   2.​ A. bow (cung tên)​
+       B. low​
+       C. row (chèo thuyền)​
+       D. vow
+
+   3.​ A. sugar​
+       B. sure​
+       C. superior​
+       D. sugarcane
+
+Questions 4–5: Choose the word that differs from the other three in the position of primary
+stress.
+
+   4.​ A. exaggerate​
+       B. elaborate​
+
+       C. corroborate​
+       D. monastery
+
+   5.​ A. autobiographical​
+       B. electrocardiogram​
+       C. interdenominational​
+       D. unconstitutional
+
+
+Section 2: Multiple Choice (25 questions – 3.0 points)
+Choose the best option (A, B, C, or D) to complete each of the following sentences.
+
+   6.​ Not until the satellite telemetry was reviewed ______ the cause of the orbital drift
+       understood.​
+       A. was​
+       B. were​
+       C. did​
+       D. had
+
+   7.​ The board required that every contractor ______ safety training before entering the
+       refinery site.​
+       A. complete​
+       B. completes​
+       C. completed​
+       D. is completing
+
+   8.​ It was precisely because the sensor network was upgraded ______ early warnings
+       became reliable.​
+       A. that​
+       B. when​
+       C. which​
+       D. where
+
+   9.​ ______ by prolonged drought, the upland pastures could no longer support large herds.​
+       A. Parched​
+       B. Parchingly​
+       C. Having parched​
+       D. To parch
+
+   10.​Had the engineers ______ seismic dampers during construction, the tower would have
+       swayed less.​
+       A. incorporated​
+       B. incorporate​
+
+   C. been incorporating​
+   D. would incorporate
+
+11.​The marine survey identified ______ previously unknown species of deep-water coral.​
+    A. a​
+    B. an​
+    C. the​
+    D. Ø
+
+12.​Her proficiency ______ multilingual translation makes her a sought-after interpreter.​
+    A. in​
+    B. at​
+    C. on​
+    D. with
+
+13.​Seldom ______ such rapid adoption of electric buses across a mid-sized metropolitan
+    network.​
+    A. does one witness​
+    B. one witnesses​
+    C. witnesses one​
+    D. one has witnessed
+
+14.​The grant ______ approved, the institute launched its longitudinal study on coastal
+    wetlands.​
+    A. having been​
+    B. having​
+    C. been​
+    D. being
+
+15.​Little ______ how profoundly the archival discovery would reshape regional history.​
+    A. did historians suspect​
+    B. historians suspected​
+    C. had historians suspected​
+    D. were historians suspecting
+
+16.​The central bank acted swiftly to ______ contagion across regional financial markets.​
+    A. stave off​
+    B. stave in​
+    C. stave up​
+    D. stave on
+
+17.​After weeks of negotiation, the delegations finally managed to ______ out an
+    agreement on emissions reporting.​
+    A. thrash​
+    B. trash​
+
+   C. dash​
+   D. lash
+
+18.​His habit of ______ facts to suit his argument alienated colleagues who valued
+    objectivity.​
+    A. bending​
+    B. folding​
+    C. creasing​
+    D. pleating
+
+19.​The essay offered a ______ analysis of how urban zoning shapes housing affordability.​
+    A. incisive​
+    B. indecisive​
+    C. incursive​
+    D. insulative
+
+20.​Public interest in the exhibition began to ______ during the final week of winter.​
+    A. flag​
+    B. flog​
+    C. flit​
+    D. flare
+
+21.​Although the initial estimate looked ______, rising material costs soon strained the
+    budget.​
+    A. plausible​
+    B. pliant​
+    C. poignant​
+    D. pompous
+
+22.​The cross-border initiative aims to ______ the divide between academic research and
+    local farming.​
+    A. bridge​
+    B. span​
+    C. cross​
+    D. link
+
+23.​Her ______ composure during the crisis reassured anxious staff across all branches.​
+    A. unruffled​
+    B. unripe​
+    C. unruly​
+    D. unseasonable
+
+24.​Municipal authorities promised to ______ down on illegal dumping in protected
+    watersheds.​
+    A. crack​
+
+   B. clamp​
+   C. knock​
+   D. shut
+
+25.​Trying to solve a chronic staffing shortage solely through short-term overtime is
+    putting a plaster on a ______ leg.​
+    A. wooden​
+    B. broken​
+    C. stiff​
+    D. lame
+
+26.​The documentary provides a ______ portrait of life aboard polar research vessels.​
+    A. compelling​
+    B. complying​
+    C. compiling​
+    D. comprising
+
+27.​Coastal erosion and salinization threaten low-lying rice-growing ______.​
+    A. deltas​
+    B. basins​
+    C. ridges​
+    D. plateaus
+
+28.​The mentorship scheme seeks to ______ scientific communication skills among
+    graduate fellows.​
+    A. cultivate​
+    B. culminate​
+    C. circulate​
+    D. confiscate
+
+29.​Rather than addressing root causes of delays, the report merely ______ over
+    operational bottlenecks.​
+    A. glossed​
+    B. glazed​
+    C. glinted​
+    D. gloated
+
+30.​Tensions over shared river water ______ to a head during the severe heatwave.​
+    A. came​
+    B. went​
+    C. got​
+    D. ran
+
+Section 3: Word Formation (10 questions – 1.2 points)
+Complete each sentence (31–35) with the correct form of the word in brackets.
+
+   31.​The panel found the vendor's cost projections ______ and asked for audited figures.
+       (CONVINCE)
+   32.​Routine sorting tasks have become largely ______ in modern distribution hubs.
+       (AUTOMATE)
+   33.​Her ______ commitment to evidence-based policy earned broad respect. (WAVER)
+   34.​The software's ______ design enables researchers to build models without writing
+       complex code. (INTUIT)
+   35.​Critics warned that uncontrolled coastal quarrying would ______ sensitive marine
+       habitats. (DANGER)
+
+Complete the passage below (36–40) with the correct form of the words in brackets.
+
+Transit-oriented development concentrates housing, jobs, and services around high-capacity
+public stations. By reducing car dependence, walkable station neighborhoods lower
+per-capita emissions and enhance urban 36. ______ (LIVE) for residents of all ages. Shared
+plazas, tree-lined sidewalks, and safe bike lanes strengthen social 37. ______ (COHERE) while
+supporting local small businesses. Moreover, mixed-use zoning encourages a richer 38. ______
+(DIVERSE) of daily amenities within a short walk. Realizing these benefits requires 39. ______
+(CARE) coordination between transport agencies and housing planners, alongside ongoing
+40. ______ (MAINTAIN) of public spaces.
+
+
+Section 4: Error Identification and Correction (10 questions – 1.2 points)
+The passage below contains 10 errors (in grammar, word choice, prepositions, or sentence
+structure). Identify the 10 incorrect words/phrases and write their corrections.
+
+      Renewable microgrids—localized energy systems combining solar panels, battery
+      storage, and smart controls—are increasingly deployed in remote islands and
+      critical facilities. Unlike centralized grids that can fail across wide regions during
+      severe storms, microgrids can operate independently when external power lines
+      go down. However, designing a reliable microgrid require careful balancing of
+      generation capacity, storage duration, and load variability. Fluctuations in cloud
+      cover or seasonal demand often causes voltage or frequency shifts if controllers
+      respond too slowly. In many rural areas, high upfront installation costs and limited
+      technical maintenance remains major barriers to adoption. Pairing microgrids with
+      community energy cooperatives can share capital risks while building local
+      technical capacity. Furthermore, clear grid-interconnection standards allow
+      microgrids to export surplus power when conditions permit. Despite technical
+      progress, outdated utility tariff rules sometimes discourages private investment in
+      distributed storage. Transparent regulatory frameworks and targeted grants can
+
+      accelerate deployment where energy resilience is most urgent. Ultimately, scaling
+      clean microgrids help communities withstand extreme weather while advancing
+      low-carbon goals.
+
+
+PART II. READING (8.0 POINTS – 40 QUESTIONS, 0.2 PTS/EACH)
+
+Section 1: Guided Cloze Test (10 questions – 2.0 points)
+Read the following passage and choose the best option (A, B, C, or D) for each blank.
+
+The Science of Urban Soil Sealing
+
+Across expanding cities, natural permeable ground is routinely replaced by asphalt roads,
+concrete sidewalks, and building foundations—a process urban planners call "soil sealing."
+Sealing soil alters local hydrology by preventing rainwater from soaking into the ground,
+increasing surface runoff volumes and 41 ______ flash-flood risks during intense storms.
+
+Sealed soils also lose their capacity to support root systems, soil organisms, and natural
+cooling. Because water cannot evaporate from beneath impermeable pavement, urban
+surfaces heat up more readily and release stored warmth slowly, 42 ______ the urban heat
+island effect. Additionally, impervious surfaces channel pollutants from roads and rooftops
+directly into storm drains and nearby waterways without natural soil 43 ______.
+
+Innovative municipalities are testing ways to "unseal" selected urban surfaces. Converting
+underused parking lots into rain gardens, replacing solid concrete with permeable pavers, and
+expanding tree pits with structural soil allow water to infiltrate and recharge shallow aquifers.
+Even modest unsealing projects can 44 ______ peak runoff and create cooler
+micro-environments along neighborhood streets.
+
+Prioritizing where to unseal requires mapping flood hotspots, heat-vulnerable districts, and
+underground utility corridors. Engaging residents and businesses helps ensure that
+redesigned spaces remain 45 ______ and welcoming. While cities cannot unseal every square
+meter of pavement, strategic 46 ______ can restore vital hydrological functions, 47 ______ local
+biodiversity, and 48 ______ urban resilience against 49 ______ weather extremes, turning static
+surfaces into 50 ______ green assets.
+
+   41.​A. heightening B. lengthening C. broadening D. widening
+   42.​A. intensifying B. identifying C. illuminating D. illustrating
+   43.​A. filtration B. frustration C. fluctuation D. federation
+   44.​A. mitigate B. migrate C. imitate D. meditate
+   45.​A. functional B. fictional C. fractional D. frictionless
+   46.​A. interventions B. inventions C. inversions D. insertions
+   47.​A. bolster B. blunder C. baffle D. belittle
+   48.​A. fortify B. falsify C. simplify D. pacify
+
+   49.​A. mounting B. mounding C. mustering D. muffling
+   50.​A. living B. lively C. alive D. liveable
+
+
+Section 2: Open Cloze Test (10 questions – 2.0 points)
+Fill in each blank with ONE suitable word.
+
+Why Wetland Restoration Matters for Water Quality
+
+Wetlands—including marshes, swamps, bogs, and floodplains—are often described 51 ______
+nature's kidneys because of their remarkable ability to filter water. As slow-moving water
+passes 52 ______ dense wetland vegetation and organic sediments, suspended particles
+settle out while microbes and plants absorb excess nitrogen, phosphorus, and certain
+contaminants.
+
+This natural purification service is especially valuable 53 ______ agricultural watersheds where
+fertilizer runoff can trigger harmful algal blooms and oxygen-depleted "dead zones" in
+downstream lakes and coastal waters. By slowing floodwaters and trapping sediment, healthy
+wetlands also protect infrastructure and reduce treatment costs 54 ______ municipal
+drinking-water plants.
+
+Despite these benefits, wetlands have been drained or converted 55 ______ farmland and
+urban expansion at high rates globally. Restoring degraded wetlands is rarely as simple 56
+______ digging a hole and adding water; hydrology, native plant communities, and invasive
+species must all be managed carefully. 57 ______ restoration succeeds, ecosystems recover
+gradually over years rather 58 ______ overnight. 59 ______ with upstream pollution controls,
+wetland conservation offers a durable, cost-effective way to safeguard clean water 60 ______
+both wildlife and human communities.
+
+
+Section 3: Reading Comprehension (10 questions – 2.0 points)
+Read the following passage and choose the best answer (A, B, C, or D) to each question.
+
+The Economics of Circular Manufacturing
+
+Traditional "linear" manufacturing follows a take-make-dispose model: raw materials are
+extracted, refined, assembled into products, used for a relatively short period, and discarded
+as waste. While this model underpinned rapid industrial growth and falling unit costs for
+decades, it exposes manufacturers to raw-material price volatility, supply-chain disruptions,
+and mounting regulatory and consumer pressure over resource depletion and waste. In
+response, a growing number of industrial firms are experimenting with "circular
+manufacturing"—designing products and business models to keep materials in use at their
+highest value for as long as possible.
+
+Circular manufacturing operates through several interlocking strategies. At the design stage,
+engineers favor durable components, standardized fasteners, and modular architectures that
+
+simplify disassembly, repair, and remanufacturing. Rather than merely grinding discarded
+electronics into low-grade plastic and metal scrap, remanufacturing restores returned
+products to like-new performance through inspection, component replacement, and
+testing—often using a fraction of the energy and virgin materials required to build a product
+from scratch. Closed-loop recycling further ensures that end-of-life materials return into
+manufacturing streams with minimal quality loss.
+
+Business models also shape whether circularity succeeds commercially. Leasing, subscription,
+and "product-as-a-service" arrangements—such as selling lighting hours or industrial
+equipment uptime rather than hardware ownership—can align manufacturer incentives with
+product longevity and efficiency. When a company retains ownership or takes back used
+units, extending product life and recovering valuable parts directly lowers its own material
+costs rather than merely cannibalizing new unit sales.
+
+Nevertheless, transitioning from linear to circular operations faces real obstacles. Reverse
+logistics—collecting, sorting, and transporting used products back to facilities—can be costly
+and complex without standardized return channels. Furthermore, circularity is not a silver
+bullet for every product: for items undergoing rapid technological efficiency gains, such as
+certain grid batteries or industrial motors, knowing when to refurbish versus upgrade to a
+cleaner generation requires lifecycle assessment rather than dogmatic rules.
+
+   61.​What is the main purpose of the passage?​
+       A. To argue that all manufacturing should stop using metals and plastics immediately​
+       B. To explain circular manufacturing strategies, supportive business models, and
+       practical trade-offs​
+       C. To trace the invention of the assembly line in early twentieth-century factories​
+       D. To prove that remanufactured goods always cost more energy than brand-new
+       items
+
+   62.​What problem with the traditional "linear" model is noted in paragraph 1?​
+       A. It prevents any industrial growth or unit-cost reductions.​
+       B. It exposes firms to raw-material price swings, supply disruptions, and
+       waste/resource pressures.​
+       C. It eliminates all forms of product disposal.​
+       D. It requires every product to be leased rather than sold.
+
+   63.​How does remanufacturing differ from basic scrap recycling according to paragraph
+       2?​
+       A. Remanufacturing restores used products to like-new performance via inspection
+       and part replacement, often saving energy and virgin materials.​
+       B. Remanufacturing melts all items into raw slag without testing.​
+       C. Scrap recycling never uses any energy or machinery.​
+       D. Remanufacturing is only possible for single-use packaging.
+
+64.​Why can "product-as-a-service" business models encourage durability according to
+    paragraph 3?​
+    A. Because companies retain ownership or take back units, making longevity and part
+    recovery align with lower material costs​
+    B. Because customers are forbidden from using equipment for more than one day​
+    C. Because they eliminate the need for any product design or engineering​
+    D. Because they guarantee zero maintenance costs across all industries
+
+65.​The phrase reverse logistics in paragraph 4 refers to:​
+    A. shipping finished goods from factories to retail stores​
+    B. collecting, sorting, and returning used products or components back into
+    processing streams​
+    C. canceling customer orders before warehouse dispatch​
+    D. storing raw timber in coastal ports
+
+66.​Why does paragraph 4 caution against treating circularity as a "silver bullet" with
+    dogmatic rules?​
+    A. Because when rapid efficiency upgrades occur in certain technologies, lifecycle
+    assessment is needed to weigh refurbishing against upgrading​
+    B. Because circular manufacturing has never been tested in any industry​
+    C. Because modular designs are illegal under international trade law​
+    D. Because used products can never be inspected or tested
+
+67.​Which of the following is mentioned in paragraph 2 as a circular design feature?​
+    A. Gluing all batteries permanently inside casings​
+    B. Using durable parts, standardized fasteners, and modular architectures​
+    C. Designing appliances to break after one year​
+    D. Avoiding any testing of returned components
+
+68.​Which of the following is NOT mentioned in the passage as part of circular
+    manufacturing or its challenges?​
+    A. Remanufacturing and closed-loop recycling​
+    B. Leasing or product-as-a-service models​
+    C. Reverse-logistics costs and complexity​
+    D. Launching commercial space stations for waste disposal
+
+69.​What can be inferred about lifecycle assessment from paragraph 4?​
+    A. It helps evaluate overall environmental trade-offs rather than relying on rigid rules in
+    every case.​
+    B. It is only useful when a product has zero energy impact.​
+    C. It replaces the need for any engineering or testing.​
+    D. It applies only to food packaging and beverages.
+
+70.​Which statement best characterizes the author's tone throughout the passage?​
+    A. Analytical, balanced, and practical​
+
+       B. Alarmist and pessimistic​
+       C. Promotional and uncritical​
+       D. Satirical and dismissive
+
+
+Section 4: Gapped Text &amp; IELTS-Style Reading (10 questions – 2.0 points)
+Read the passage below and complete Tasks A and B.
+
+The Revival of Urban Rail and Bus Rapid Transit
+
+A. As urban congestion worsens and cities seek low-carbon mobility options, many
+municipalities are investing in mass transit—ranging from heavy metro rail and light rail to Bus
+Rapid Transit (BRT). Unlike conventional buses stuck in mixed traffic, well-designed BRT
+systems operate in dedicated lanes, feature pre-board fare collection, and use level boarding
+to speed up passenger loading and unloading.
+
+B. Cost and construction speed often shape which transit mode a city chooses. Underground
+metro lines carry high passenger volumes without surface interference, yet tunneling through
+dense urban rock, soil, and utility networks is expensive and can take a decade or more. BRT
+and surface light rail generally cost far less per kilometer and can be implemented more
+quickly, making them attractive for growing corridors with moderate-to-high demand.
+
+C. However, mass transit's effectiveness depends heavily on integration with surrounding land
+use and feeder networks. A rail or BRT line underperforms if stations are surrounded by large
+parking lots rather than walkable housing and workplaces, or if pedestrians face unsafe
+crossings and infrequent feeder buses. Transit-oriented development around stations helps
+generate steady ridership throughout the day.
+
+D. Operational reliability and equitable fare design also matter. Dedicated lanes only deliver
+speed advantages if authorities enforce lane discipline against unauthorized vehicles and
+prioritize transit signals at intersections. Meanwhile, affordable passes and seamless transfers
+across modes prevent lower-income commuters from being priced out of reliable mobility.
+
+E. Looking ahead, successful urban mobility plans pair mass transit with safe walking and
+cycling infrastructure and demand-management policies such as congestion pricing or
+parking management. Together, these measures help shift trips from private cars to
+lower-emission modes while keeping cities accessible.
+
+Task A: Matching Headings (Questions 71–75)
+Choose the correct heading for paragraphs A–E from the list of headings below (i–vii). There
+are two extra headings you do not need to use.
+
+List of Headings:​
+i. Cost, construction timelines, and capacity trade-offs across transit modes​
+ii. How dedicated lanes and fair fares support service quality​
+
+iii. Core features of mass transit and how BRT speeds boarding​
+iv. Combining transit with active travel and demand management​
+v. Why station surroundings and feeder links shape ridership​
+vi. Why underground subways never face high construction costs​
+vii. How banning all bicycles improves urban rail speeds
+
+   71.​Paragraph A: ______
+   72.​Paragraph B: ______
+   73.​Paragraph C: ______
+   74.​Paragraph D: ______
+   75.​Paragraph E: ______
+
+Task B: True / False / Not Given (Questions 76–80)
+Do the following statements agree with the information given in the passage?
+
+   -​ Write TRUE if the statement agrees with the information.
+   -​ Write FALSE if the statement contradicts the information.
+   -​ Write NOT GIVEN if there is no information on this.
+   76.​Well-designed Bus Rapid Transit systems can use dedicated lanes and pre-board
+       ticketing to speed up travel and boarding. ______
+   77.​Underground metro tunneling is always cheaper and faster to build in every city than
+       surface bus lanes. ______
+   78.​Surrounding stations with walkable neighborhoods and good feeder links can support
+       stronger ridership. ______
+   79.​Every city in Asia has already banned private cars completely from all metropolitan
+       roads. ______
+   80.​Pairing mass transit with safe walking and cycling routes and demand management
+       can help reduce car trips. ______
+
+
+PART III. WRITING (6.0 POINTS)
+
+Section 1: Sentence Transformation (10 questions – 2.0 points, 0.2
+pts/each)
+Part A (Questions 81–85): Complete the second sentence so that it has a similar meaning to
+the first sentence, beginning with the words given.
+
+   81.​Historians believe that ancient terrace farming prevented soil erosion on steep slopes.​
+       → Ancient terrace farming ____________________________________________________.
+
+   82.​She only realized the urgency of the watershed alert after inspecting the upstream
+       gauge data.​
+       → Only after ________________________________________________________________.
+
+   83.​If the port authority hadn't dredged the channel, larger cargo ships wouldn't have
+       docked safely.​
+       → Had the port authority _____________________________________________________.
+
+   84.​"You should calibrate the optical sensor before each morning shift," the engineer told
+       the technicians.​
+       → The engineer advised _______________________________________________________.
+
+   85.​Although the new transit pass faced initial skepticism, commuters adopted it rapidly
+       within months.​
+       → Faced _____________________________________________________________________.
+
+Part B (Questions 86–90): Complete the second sentence using the word given in CAPITAL
+LETTERS so that it has a similar meaning to the first sentence. Do NOT change the word
+given. You must use between THREE and EIGHT words, including the word given.
+
+   86.​The sudden cancellation of the outdoor concert disappointed fans across the city.
+       (DISAPPOINTMENT)​
+       → The sudden cancellation of the outdoor concert ______________________________
+       among fans across the city.
+
+   87.​It is very likely that rooftop solar adoption will keep rising in sunny regions.
+       (LIKELIHOOD)​
+       → There is __________________________________ rooftop solar adoption will keep rising
+       in sunny regions.
+
+   88.​She managed to stay calm and answer every difficult question clearly. (COMPOSURE)​
+       → She managed to __________________________________ and answer every difficult
+       question clearly.
+
+   89.​Hardly had the briefing started when a fire alarm went out in the corridor. (SOONER)​
+       → No __________________________________ a fire alarm went out in the corridor.
+
+   90.​High shipping costs prevented the small roastery from exporting specialty coffee
+       overseas. (PREVENTED)​
+       → High shipping costs __________________________________ specialty coffee overseas.
+
+
+Section 2: Essay Writing (4.0 points)
+Write an essay of about 250–300 words on the following topic:
+
+     Some people believe that universities should prioritize courses that directly
+     prepare students for high-demand careers and emerging industries. Others
+     argue that higher education should focus on broad intellectual inquiry,
+     research, and foundational reasoning regardless of immediate job-market
+     trends.​
+     Discuss both views and give your own opinion.</pre><details id="answerDetails" hidden><summary>Đáp án và giải thích chi tiết</summary><pre>PART I. LEXICO-GRAMMAR (6.0 POINTS)
+
+Section 1: Phonetics
+   1.​ A. chivalrous — ch phát âm là /ʃ/ (/ˈʃɪv.əl.rəs/); các từ còn lại phát âm là /k/:
+       chorus /ˈkɔː.rəs/, choir /ˈkwaɪər/, chord /kɔːd/.
+   2.​ D. vow — ow phát âm là /aʊ/ (/vaʊ/); các từ còn lại phát âm là /əʊ/: bow /bəʊ/, low
+       /ləʊ/, row /rəʊ/.
+   3.​ C. superior — s phát âm là /s/ (/suːˈpɪə.ri.ər/); các từ còn lại có s đầu phát âm
+       là /ʃ/: sugar /ˈʃʊɡ.ər/, sure /ʃɔːr/, sugarcane /ˈʃʊɡ.ər.keɪn/.
+   4.​ D. monastery — Nhấn âm 1 (/ˈmɒn.ə.stər.i/); các từ còn lại nhấn âm 2:
+       exaggerate /ɪɡˈzædʒ.ə.reɪt/, elaborate /ɪˈlæb.ə.reɪt/, corroborate
+       /kəˈrɒb.ə.reɪt/.
+   5.​ B. electrocardiogram — Nhấn âm 7 (/ɪˌlek.trəʊˌkɑː.diˈɒɡ.rə.fi/ /
+       /ɪˌlek.trəʊˈkɑː.di.əʊ.ɡræm/ - âm 5); các từ còn lại có đuôi -ical / -al nhấn
+       ngay âm tiết trước hậu tố: autobiographical (âm 5), interdenominational (âm 6),
+       unconstitutional (âm 5).
+
+Section 2: Multiple Choice
+   6.​ A. was — Đảo ngữ với Not until + mệnh đề quá khứ đơn + was + S +
+       V3/ed.
+   7.​ A. complete — Giả định thức sau require that + S + V (nguyên mẫu không
+       to).
+   8.​ A. that — Cấu trúc nhấn mạnh It was precisely because... that....
+   9.​ A. Parched — Rút gọn mệnh đề trạng ngữ bị động.
+   10.​A. incorporated — Đảo ngữ câu điều kiện loại 3 (Had + S + V3/ed).
+   11.​A. a — Mạo từ không xác định trước danh từ đếm được số ít species.
+   12.​A. in — Danh từ proficiency đi với giới từ in (proficiency in something).
+   13.​A. does one witness — Đảo ngữ với Seldom.
+   14.​A. having been — Phân từ tuyệt đối bị động hoàn thành.
+   15.​A. did historians suspect — Đảo ngữ với Little.
+
+   16.​A. stave off — Phrasal verb stave off (ngăn chặn, đẩy lùi khủng hoảng/rủi ro).
+   17.​A. thrash — Phrasal verb thrash out (thảo luận kỹ để đi tới thỏa thuận).
+   18.​A. bending — Idiom bend the facts/truth (bóp méo sự thật).
+   19.​A. incisive — Tính từ C1 incisive (sắc sảo, đi thẳng vào trọng tâm).
+   20.​A. flag — Động từ C1 flag (suy giảm hứng thú/nhịp độ).
+   21.​A. plausible — Tính từ C1 plausible (hợp lý, có vẻ đáng tin).
+   22.​A. bridge — Collocation bridge the divide (thu hẹp khoảng cách).
+   23.​A. unruffled — Tính từ C1 unruffled (bình thản, không bị xáo trộn).
+   24.​A. crack — Phrasal verb crack down on (mạnh tay xử lý/siết chặt).
+   25.​B. broken — Idiom put a plaster on a broken leg (giải pháp tạm thời/hời hợt
+       cho vấn đề nghiêm trọng).
+   26.​A. compelling — Tính từ C1 compelling (hấp dẫn, thuyết phục mạnh mẽ).
+   27.​A. deltas — Thuật ngữ địa lý deltas (các vùng châu thổ).
+   28.​A. cultivate — Động từ C1 cultivate (rèn giũa, bồi dưỡng).
+   29.​A. glossed — Phrasal verb gloss over (lướt qua, che lấp điểm yếu).
+   30.​A. came — Idiom come to a head (lên tới đỉnh điểm).
+
+Section 3: Word Formation
+   31.​unconvincing | 32. automated | 33. unwavering | 34. intuitive | 35. endanger | 36.
+       livability (hoặc liveability) | 37. cohesion | 38. diversity | 39. careful | 40.
+       maintenance
+
+Section 4: Error Identification and Correction
+   1.​ microgrid require → microgrid requires (chủ ngữ danh động từ số ít
+       designing).
+   2.​ Fluctuations... often causes → Fluctuations... often cause (chủ ngữ
+       số nhiều Fluctuations).
+   3.​ maintenance remains major barriers → maintenance remain major
+       barriers (chủ ngữ kép costs and maintenance số nhiều).
+   4.​ sometimes discourages → sometimes discourage (chủ ngữ số nhiều rules).
+   5.​ microgrids help communities → microgrids helps communities (chủ ngữ
+       danh động từ số ít scaling).
+
+Section 1: Guided Cloze Test
+   41.​A. heightening | 42. A. intensifying | 43. A. filtration | 44. A. mitigate | 45. A.
+       functional | 46. A. interventions | 47. A. bolster | 48. A. fortify | 49. A. mounting |
+       50. A. living
+
+Section 2: Open Cloze Test
+   51.​as | 52. through (hoặc across) | 53. in | 54. for | 55. into | 56. as | 57. When (hoặc If) |
+       58. than | 59. Combined (hoặc Paired / Along) | 60. for
+
+Section 3: Reading Comprehension
+   61.​B. | 62. B. | 63. A. | 64. A. | 65. A. | 66. A. | 67. B. | 68. D. | 69. A. | 70. A.
+
+Section 4: Gapped Text &amp; IELTS-Style Reading
+Task A: 71. iii | 72. i | 73. v | 74. ii | 75. iv​
+Task B: 76. TRUE | 77. FALSE | 78. TRUE | 79. NOT GIVEN | 80. TRUE
+
+Section 1: Sentence Transformation
+Part A:​
+81. Ancient terrace farming is believed to have prevented soil erosion on steep slopes.​
+82. Only after inspecting the upstream gauge data (or: she had inspected the upstream
+gauge data) did she realize the urgency of the watershed alert.​
+83. Had the port authority not dredged the channel, larger cargo ships would not have
+docked safely.​
+84. The engineer advised the technicians to calibrate the optical sensor before each
+morning shift.​
+85. Faced with initial skepticism, commuters nonetheless adopted the new transit pass
+rapidly within months.
+
+Part B:​
+86. caused/sparked/triggered disappointment (3 từ)​
+87. every likelihood that (3 từ)​
+88. keep her composure (3 từ)​
+89. sooner had the briefing started than (6 từ)​
+90. prevented the small roastery from exporting (6 từ)</pre></details></main><script>(()=>{const $=s=>document.querySelector(s);const clean=s=>s.replace(/[\u200b\u200c\u200d\ufeff\u200e\u200f]/g,"").replace(/\r/g,"");const source=clean($("#questionSource").textContent);const lines=source.split("\n").filter(line=>!(line.includes("|")&&(line.match(/\d+\s*[.．]\s*[A-D]\s*[.．]/g)||[]).length>=3)),starts=[];for(let i=0;i<lines.length;i++){const m=lines[i].match(/^\s*(\d{1,3})\s*[.．)]\s*(.*)$/);if(m)starts.push({i,n:+m[1]});}
+const root=$("#questionList"),seen=new Set();function intro(t){const chunks=t.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);for(let c of chunks){c=clean(c).trim();if(!c||/^(TỔNG HỢP ĐỀ LUYỆN THI|Môn:\s*Tiếng Anh|Thời gian làm bài:|Thang điểm:|ĐỀ LUYỆN TẬP SỐ\s*0? + n + )/i.test(c))continue;const e=document.createElement("div");e.className=/^(PART\s+[IVX]+\b|Section\s+\d+\b|Task\s+[A-Z]\b)/i.test(c)?"section-title":"instructions";e.textContent=c;root.appendChild(e);}}
+function question(n,raw){if(seen.has(n))return;const ls=clean(raw).split("\n").map(x=>x.trim()).filter(Boolean),opts=[],body=[];for(const line of ls){const m=line.match(/^([A-D])[.．)]\s*(.*)$/);if(m)opts.push({l:m[1],t:m[2]});else body.push(line);}const card=document.createElement("article");card.className="question";card.id="qcard"+n;card.setAttribute("aria-labelledby","qhead"+n);const h=document.createElement("div");h.className="qhead";h.id="qhead"+n;h.innerHTML='<span>QUESTION '+n+'</span><span>'+(opts.length>=2?'MULTIPLE CHOICE':'WRITTEN RESPONSE')+'</span>';card.append(h);const p=document.createElement("p");p.className="qtext";p.textContent=body.join("\n");card.append(p);if(opts.length>=2){const g=document.createElement("div");g.className="options";opts.forEach(o=>{const l=document.createElement("label");l.className="option";const i=document.createElement("input");i.type="radio";i.name="q"+n;i.value=o.l;i.addEventListener("change",update);l.append(i,document.createTextNode(o.l+". "+o.t));g.append(l)});card.append(g);}else{const i=document.createElement("textarea");i.className="answer-input"+(body.join(" ").length>180?" long":"");i.name="q"+n;i.setAttribute("aria-label","Answer for question "+n);i.placeholder="Type your answer here…";i.addEventListener("input",update);card.append(i);}root.append(card);seen.add(n);}
+let cursor=0;for(let k=0;k<starts.length;k++){const st=starts[k];if(st.i>cursor)intro(lines.slice(cursor,st.i).join("\n"));const end=k+1<starts.length?starts[k+1].i:lines.length;question(st.n,lines.slice(st.i,end).join("\n"));cursor=end;}if(!starts.length)intro(source);
+const nav=$("#questionNav");[...seen].sort((a,b)=>a-b).forEach(n=>{const b=document.createElement("button");b.type="button";b.className="navnum";b.textContent=n;b.dataset.n=n;b.setAttribute("aria-label","Go to question "+n);b.onclick=()=>$("#qcard"+n).scrollIntoView({behavior:"smooth",block:"start"});nav.append(b)});
+function answered(n){const el=document.querySelector('[name="q'+n+'"]');return el&&(el.type==="radio"?!!document.querySelector('[name="q'+n+'"]:checked'):!!el.value.trim());}
+function update(){const done=[...seen].filter(answered).length;$("#progressText").textContent=done+" / "+seen.size+" câu đã trả lời";$("#progressBar").style.width=(seen.size?done/seen.size*100:0)+"%";document.querySelectorAll(".navnum").forEach(b=>b.classList.toggle("done",answered(+b.dataset.n)));}
+let sec=10800,started=false,ended=false,tick=null;function clock(){const m=Math.floor(sec/60),s=sec%60;$("#timer").textContent=String(m).padStart(3,"0")+":"+String(s).padStart(2,"0");}
+$("#startBtn").onclick=()=>{if(started||ended)return;started=true;$("#startBtn").disabled=true;tick=setInterval(()=>{sec--;clock();if(sec<=0)submit(true);},1000)};
+function submit(auto){if(ended)return;ended=true;if(tick)clearInterval(tick);const done=[...seen].filter(answered).length;$("#resultSummary").textContent="Đã ghi nhận "+done+"/"+seen.size+" câu đã trả lời. Các câu tự luận cần được chấm theo đáp án và thang điểm của đề."+(auto?" Hết giờ làm bài.":"");$("#result").classList.add("show");$("#answerDetails").hidden=false;$("#submitBtn").disabled=true;$("#result").scrollIntoView({behavior:"smooth"});}
+$("#submitBtn").onclick=()=>submit(false);$("#backBtn").onclick=()=>location.href="hsg-grade11.html";clock();update();})();</script></body></html>
