@@ -1,2 +1,75 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HSG Tiếng Anh | Oops!</title><link rel="stylesheet" href="theme-fix.css?v=20261204-unified"><style>
-*{box-sizing:border-box}body{margin:0;background:#0b1d1a;color:#f4f8f5;font-family:"Be Vietnam Pro",Arial,sans-serif}header{padding:16px 5%;background:#102c27;display:flex;justify-content:space-between}a{color:inherit}.wrap{width:min(1100px,92%);margin:38px auto}.hero{padding:38px;border-radius:22px;background:linear-gradient(120deg,#0c5148,#153d37);border:1px solid #49cbb8}.hero h1{font-size:34px;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}.card{background:#eff7f0;color:#123f3a;border-radius:18px;padding:24px;display:flex;flex-direction:column;min-height:210px}.card p{color:#587269}.btn{display:inline-block;background:#087d70;color:white;text-decoration:none;padding:11px 16px;border-radius:10px;font-weight:700;margin-top:auto}.tag{color:#087d70;font-size:12px;font-weight:800}</style><link rel="stylesheet" href="theme-fix.css?v=hsg10"><link rel="stylesheet" href="exam-prep.css?v=20261203-headerfix"></head><body class="exam-prep"><header><a class="logo" href="index.html">Oops<span>!</span></a><a class="back-home" href="exam-hub.html">← Quay lại Ôn thi</a></header><main class="wrap"><section class="hero"><div>HỌC SINH GIỎI · TIẾNG ANH</div><h1>Ôn thi HSG</h1><p>Chọn khối lớp để luyện đề học sinh giỏi. Đề được trình bày theo từng phần, có thể làm trực tiếp trên website.</p></section><h2>Chọn khối lớp</h2><section class="grid"><article class="card"><span class="tag">HSG TIẾNG ANH</span><h2>Khối 10</h2><p>Đề thi chọn học sinh giỏi cấp tỉnh lớp 10. Thời gian 180 phút · 20 điểm.</p><a class="btn" href="hsg-grade10.html">Xem đề khối 10 →</a></article><article class="card"><span class="tag">HSG TIẾNG ANH</span><h2>Khối 11</h2><p>10 đề luyện tập HSG cấp tỉnh lớp 11. Mỗi đề 180 phút · 20 điểm.</p><a class="btn" href="hsg-grade11.html">Xem đề khối 11 →</a></article><article class="card"><span class="tag">HSG TIẾNG ANH</span><h2>Khối 12</h2><p>4 đề luyện tập HSG cấp tỉnh lớp 12, có đáp án và giải thích. Thời gian 180 phút · 20 điểm.</p><a class="btn" href="hsg-grade12.html">Xem đề khối 12 →</a></article></section></main></body></html>
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HSG Tiếng Anh | Oops!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lexend:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme-fix.css?v=hsg-hub-unified">
+<link rel="stylesheet" href="exam-prep.css?v=hsg-hub-unified">
+<style>
+*{box-sizing:border-box}
+:root{--page:#0b1d1a;--card:#edf7ef;--ink:#123f3a;--muted:#587269;--accent:#43c4ae;--button:#064b43;--button-hover:#087568}
+body{margin:0;min-height:100vh;background:var(--page);color:#f4f8f5;font-family:"Be Vietnam Pro",Arial,sans-serif}
+header{padding:16px max(4.5%,calc((100% - 1488px)/2));background:#102c27;display:flex;justify-content:space-between;align-items:center;gap:16px}
+header a{color:#f4f8f5;text-decoration:none}
+.logo{font:800 22px Lexend,sans-serif;letter-spacing:-.7px}
+.logo span{color:#65d6c2}
+.back-home{font-size:13px;font-weight:700;opacity:.9}
+.wrap{width:min(1488px,91%);margin:36px auto 64px}
+.page-heading{margin:0 0 25px}
+.page-heading h1{font:800 clamp(25px,3vw,32px) Lexend,sans-serif;margin:0 0 7px;color:#f7faf8;letter-spacing:-.6px}
+.page-heading p{margin:0;color:#b9d0c8;font-size:15px;line-height:1.65}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{position:relative;overflow:hidden;background:var(--card);color:var(--ink);border-radius:21px;padding:35px 34px 32px;min-height:355px;display:flex;flex-direction:column;box-shadow:0 12px 32px #00000012;transition:transform .2s ease,box-shadow .2s ease}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:7px;background:linear-gradient(90deg,#37bca7,#9bdfc9)}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 38px #00000024}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 23px}
+.tag{display:inline-flex;align-items:center;min-height:36px;padding:8px 15px;border-radius:999px;background:#d8eee5;color:#145b52;font-size:12px;font-weight:800;letter-spacing:.15px}
+.grade{width:56px;height:56px;display:grid;place-items:center;flex:0 0 56px;border-radius:17px;background:#e1f1e8;color:#164b43;font:500 27px Lexend,sans-serif}
+.card h2{font:700 clamp(24px,2.2vw,30px) Lexend,sans-serif;margin:0 0 12px;letter-spacing:-.5px}
+.card p{color:var(--muted);font-size:15px;line-height:1.8;margin:0 0 27px;max-width:430px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:flex-start;margin-top:auto;min-height:56px;padding:0 22px;border-radius:13px;background:var(--button);color:#fff;text-decoration:none;font-size:15px;font-weight:800;transition:background .18s ease,transform .18s ease,box-shadow .18s ease}
+.btn:hover{background:var(--button-hover);transform:translateY(-2px);box-shadow:0 8px 18px #064b4330}
+.btn:focus-visible,header a:focus-visible{outline:3px solid #f4c34b;outline-offset:4px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{min-height:330px;padding:30px 27px}}
+@media(max-width:620px){header{padding:14px 5%;flex-wrap:wrap}.wrap{margin:27px auto 45px}.grid{grid-template-columns:1fr;gap:16px}.card{min-height:300px;padding:28px 25px}.page-heading p{font-size:14px}.card p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script src="accessibility.js" defer></script>
+</head>
+<body class="exam-prep">
+<header>
+<a class="logo" href="index.html">Oops<span>!</span></a>
+<a class="back-home" href="exam-hub.html">← Quay lại Ôn thi</a>
+</header>
+<main class="wrap">
+<section class="page-heading">
+<h1>Chọn khối lớp</h1>
+<p>Mỗi khối có khu vực đề thi riêng, được bổ sung và cập nhật theo từng giai đoạn.</p>
+</section>
+<section class="grid" aria-label="Chọn khối học sinh giỏi">
+<article class="card">
+<div class="card-top"><span class="tag">TIẾNG ANH · HỌC SINH GIỎI</span><span class="grade" aria-label="Khối 10">10</span></div>
+<h2>Khối 10</h2>
+<p>Đề luyện tập học sinh giỏi cấp tỉnh lớp 10, được trình bày theo cấu trúc bài thi và có hướng dẫn làm bài.</p>
+<a class="btn" href="hsg-grade10.html">Xem đề khối 10 <span aria-hidden="true">→</span></a>
+</article>
+<article class="card">
+<div class="card-top"><span class="tag">TIẾNG ANH · HỌC SINH GIỎI</span><span class="grade" aria-label="Khối 11">11</span></div>
+<h2>Khối 11</h2>
+<p>Đề luyện tập học sinh giỏi cấp tỉnh lớp 11, có nội dung đa dạng và phần đáp án, giải thích chi tiết.</p>
+<a class="btn" href="hsg-grade11.html">Xem đề khối 11 <span aria-hidden="true">→</span></a>
+</article>
+<article class="card">
+<div class="card-top"><span class="tag">TIẾNG ANH · HỌC SINH GIỎI</span><span class="grade" aria-label="Khối 12">12</span></div>
+<h2>Khối 12</h2>
+<p>Đề luyện tập học sinh giỏi cấp tỉnh lớp 12, hỗ trợ ôn tập kiến thức và rèn luyện kỹ năng làm bài.</p>
+<a class="btn" href="hsg-grade12.html">Xem đề khối 12 <span aria-hidden="true">→</span></a>
+</article>
+</section>
+</main>
+</body>
+</html>
