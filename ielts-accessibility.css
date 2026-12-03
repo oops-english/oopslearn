@@ -1,0 +1,47 @@
+/* IELTS Accessible Mode: consistent controls and high-contrast exam surfaces. */
+.oops-a11y-mode-toggle{
+ position:fixed!important;left:14px!important;bottom:14px!important;z-index:100002!important;
+ min-height:44px!important;padding:10px 15px!important;border:2px solid #fff!important;border-radius:999px!important;
+ background:#123d36!important;color:#fff!important;font:800 13px/1.2 "Be Vietnam Pro",Arial,sans-serif!important;
+ box-shadow:0 5px 18px #0005!important;cursor:pointer!important
+}
+.oops-a11y-mode-toggle:focus-visible{outline:4px solid #ffeb3b!important;outline-offset:4px!important}
+.oops-skip-link{position:fixed!important;z-index:100004!important;top:10px!important;left:10px!important;transform:translateY(-180%)!important;
+ padding:12px 18px!important;border:3px solid #000!important;border-radius:10px!important;background:#ffeb3b!important;color:#000!important;font-weight:900!important}
+.oops-skip-link:focus{transform:translateY(0)!important}
+.oops-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+#oops-a11y-dock{position:fixed!important;right:14px!important;bottom:14px!important;z-index:100003!important;width:min(340px,calc(100vw - 28px))!important;max-height:min(68vh,560px)!important;
+ overflow-y:auto!important;padding:12px!important;border:2px solid #ffed63!important;border-radius:15px!important;background:#071316!important;color:#fff!important;box-shadow:0 8px 28px #0008!important}
+#oops-a11y-dock *{box-sizing:border-box!important}
+#oops-a11y-dock .oops-a11y-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+#oops-a11y-dock .oops-a11y-title{color:#fff!important;font-size:15px!important}
+#oops-a11y-dock .oops-a11y-hint,#oops-a11y-dock .oops-a11y-label,#oops-a11y-dock .oops-a11y-note,#oops-a11y-dock .oops-a11y-voice-label,#oops-a11y-dock #oops-rate-val,#oops-a11y-dock #oops-font-val,#oops-a11y-dock #oops-space-val{color:#fff!important}
+#oops-a11y-dock .oops-a11y-controls{display:flex!important;align-items:center!important;gap:7px!important;flex-wrap:wrap!important}
+#oops-a11y-dock button,#oops-a11y-dock select{min-height:38px!important;padding:7px 10px!important;border:2px solid #fff!important;border-radius:8px!important;background:#17252b!important;color:#fff!important;font:700 12px/1.3 "Be Vietnam Pro",Arial,sans-serif!important}
+#oops-a11y-dock button:focus-visible,#oops-a11y-dock select:focus-visible{outline:3px solid #ffed63!important;outline-offset:3px!important}
+#oops-a11y-dock select{width:100%!important}
+#oops-a11y-dock .oops-a11y-group{padding:9px 0!important;border-top:1px solid #809198!important}
+#oops-a11y-dock .oops-a11y-label,#oops-a11y-dock .oops-a11y-voice-label{display:block!important;margin:0 0 7px!important}
+#oops-a11y-dock.is-collapsed .oops-a11y-content{display:none!important}
+#oops-a11y-dock:not(.is-collapsed) .oops-a11y-content{display:block!important;max-height:calc(68vh - 55px)!important;overflow:auto!important;margin-top:8px!important}
+body.accessible{background:#000!important;color:#fff!important;font-size:18px!important;line-height:1.75!important;letter-spacing:.01em!important}
+body.accessible :is(header,nav,main,section,article,aside,footer,.hero,.panel,.card,.skill-card,.test-card,.filter-panel,.question-area,.question-nav,.ielts-paper,.exam-progress-wrap,.ielts-result-shell,.result-stat,.result-hero,.source-view,.stage,.pane,.exam-head,.exam-nav,.exam-answers,.exam-result,.notice,.toolbar,.question-shell,.test-toolbar){background:#080808!important;color:#fff!important;border-color:#fff!important;box-shadow:none!important}
+body.accessible :is(h1,h2,h3,h4,p,li,label,legend,span,strong,small,th,td,summary,.muted,.eyebrow,.meta,.stat-label,.stat-note,.exam-hint,.question-meta,.ielts-instruction){color:#fff!important;text-shadow:none!important}
+body.accessible a,body.accessible a:visited{color:#ffed63!important;text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:3px!important}
+body.accessible :is(button,[role=button],input,select,textarea,.exam-option,.option,.answer-option,.choice){background:#171717!important;color:#fff!important;border:2px solid #fff!important;box-shadow:none!important}
+body.accessible input::placeholder,body.accessible textarea::placeholder{color:#e8e8e8!important;opacity:1!important}
+body.accessible input[type=radio],body.accessible input[type=checkbox]{accent-color:#ffed63!important}
+body.accessible :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:4px solid #ffed63!important;outline-offset:4px!important;scroll-margin:100px!important}
+body.accessible :is(.active,[aria-current=page],[aria-pressed=true],[aria-selected=true],.answered,.current){outline:2px solid #ffed63!important;outline-offset:2px!important}
+body.accessible .inline-answer,body.accessible .answer-input,body.accessible .exam-inline-answer input{min-height:44px!important;background:#000!important;color:#fff!important;border:2px solid #fff!important}
+body.accessible .ielts-bottom-bar,body.accessible #readingExamFooter{background:#000!important;color:#fff!important;border-top:2px solid #fff!important}
+body.accessible #oops-a11y-dock{background:#071316!important;color:#fff!important}
+body.ielts-running #oops-a11y-dock,body.reading-exam-active #oops-a11y-dock{bottom:92px!important}
+body.ielts-running .oops-a11y-mode-toggle,body.reading-exam-active .oops-a11y-mode-toggle{bottom:92px!important}
+@media(max-width:600px){
+ .oops-a11y-mode-toggle{left:8px!important;bottom:8px!important;max-width:calc(100vw - 16px)!important;font-size:12px!important}
+ #oops-a11y-dock{right:8px!important;bottom:8px!important;width:min(310px,calc(100vw - 16px))!important;max-height:62vh!important}
+ body.ielts-running #oops-a11y-dock,body.reading-exam-active #oops-a11y-dock{bottom:86px!important}
+ body.ielts-running .oops-a11y-mode-toggle,body.reading-exam-active .oops-a11y-mode-toggle{bottom:86px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
