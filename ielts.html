@@ -276,13 +276,13 @@ body.ielts-running #practiceScreen>.panel{padding:0!important;margin:0!important
 <div class="panel-top"><button class="back-btn" id="backToHub" type="button">← IELTS Hub</button><div><div class="eyebrow">PRACTICE LIBRARY</div><h2 id="skillHeading">Listening</h2></div></div>
 <p id="libraryIntro">Choose a test and begin the exam.</p>
 <div class="filter-panel">
- <div class="filter-heading"><div><div class="filter-kicker">FIND YOUR NEXT PRACTICE</div><h3>Find an IELTS test</h3><p>Filter by source and volume, then open a test to begin.</p></div></div>
- <div class="filters">
-  <div class="field"><label for="sourceSelect">Source</label><select id="sourceSelect"><option value="VOL">VOL</option><option value="Cambridge">Cambridge IELTS</option></select></div>
-  <div class="field"><label for="volumeSelect">Volume / Book</label><select id="volumeSelect"><option value="9">VOL 9</option><option value="1">VOL 1</option><option value="2">VOL 2</option><option value="3">VOL 3</option><option value="4">VOL 4</option><option value="5">VOL 5</option><option value="6">VOL 6</option><option value="7">VOL 7</option><option value="8">VOL 8</option><option value="10">VOL 10</option></select></div>
-  
+ <div class="filter-heading"><div><div class="filter-kicker">IELTS PRACTICE LIBRARY</div><h3>Choose a complete test</h3><p>Open a full Listening or Reading test. Section and Passage selection are not used here.</p></div></div>
+ <div class="filters" hidden aria-hidden="true">
+  <div class="field"><label for="sourceSelect">Source</label><select id="sourceSelect"><option value="VOL" selected>VOL</option></select></div>
+  <div class="field"><label for="volumeSelect">Volume / Book</label><select id="volumeSelect"><option value="9" selected>VOL 9</option></select></div>
  </div>
- <div id="partWrap" class="part-field hidden"><div class="field"><label id="partLabel" for="partSelect">Choose a section</label><select id="partSelect"></select></div></div></div>
+ <div id="partWrap" class="part-field hidden" hidden><div class="field"><label id="partLabel" for="partSelect">Choose a section</label><select id="partSelect"></select></div></div>
+</div>
 <div class="heading"><div><h2>Available tests</h2><p id="testDescription">Select a test to continue.</p></div></div>
 <div class="test-grid" id="testGrid" aria-live="polite"></div>
 <div class="notice"><p><strong>Development status:</strong> VOL 9 Listening Tests 1–6 are available in the timed exam interface. Tests 7–9 are listed but not yet enabled. Reading Tests 1–9 open in the separate timed practice pages.</p></div>
