@@ -6,14 +6,14 @@
 <title>Learning Hub | Oops!</title>
 <style>
 :root {
-  --primary:#6957e8;
-  --bg:#f7f7fc;
-  --card:#fff;
-  --text:#292744;
-  --muted:#77748f;
+  --primary:#43c7b6;
+  --bg:#0d1d1b;
+  --card:#e9f4e9;
+  --text:#f4f8f5;
+  --muted:#b9cbc5;
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+body{margin:0;font-family:"Be Vietnam Pro",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
 header {
   height: 86px;
   display: flex;
@@ -21,7 +21,7 @@ header {
   align-items: center;
   padding: 0 6%;
   background: var(--card);
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid rgba(190,220,210,.18);
 }
 
 .logo {
@@ -40,7 +40,7 @@ header {
 .back-home {
   text-decoration: none;
   color: var(--text);
-  background: #f1edff;
+  background: #143b37;
   padding: 11px 17px;
   border-radius: 10px;
   font-weight: 700;
@@ -56,7 +56,7 @@ button {
 }
 
 .mode-button {
-  background: #f1edff;
+  background: #143b37;
   color: var(--primary);
   white-space: nowrap;
 }
@@ -75,21 +75,21 @@ main{max-width:1150px;margin:auto;padding:45px 22px}
 .hero h1{font-size:40px;margin:0 0 10px}
 .hero p{color:var(--muted);max-width:650px;margin:auto}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.card{background:var(--card);padding:28px;border-radius:20px;border:1px solid #eee;transition:.2s}
-.card:hover{transform:translateY(-4px);box-shadow:0 10px 25px #29274412}
+.card{background:var(--card);padding:28px;border-radius:20px;border:1px solid rgba(190,220,210,.18);transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 25px rgba(0,0,0,.12)}
 .card h2{margin:0 0 8px}
 .card p{color:var(--muted);min-height:48px}
 .card a{display:inline-block;margin-top:12px;text-decoration:none;background:var(--primary);color:white;padding:10px 17px;border-radius:10px;font-weight:700}
 .number{font-size:13px;color:var(--primary);font-weight:800}
 footer{text-align:center;padding:35px;color:var(--muted)}
-body.accessible{--bg:#000;--card:#111;--text:#fff;--muted:#eee;--primary:#ffeb3b}
+body.accessible{--bg:#000;--card:#111;--text:#fff;--muted:rgba(190,220,210,.18);--primary:#ffeb3b}
 body.accessible .hero{background:#171717;border:2px solid white}
 body.accessible .card{border:2px solid white}
 body.accessible .card a{background:#ffeb3b;color:#000}
 body.accessible nav a{color:white}
 body.accessible nav a.active{background:#333;color:#ffeb3b}
 body.accessible .mode-button{background:#333;color:#ffeb3b}
-:focus-visible{outline:3px solid #ff9800;outline-offset:4px}
+:focus-visible{outline:3px solid #f6bd2f;outline-offset:4px}
 @media (max-width: 650px) {
   .grid {
     grid-template-columns: 1fr;
@@ -115,7 +115,7 @@ body.accessible .mode-button{background:#333;color:#ffeb3b}
 
   
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme-fix.css?v=20261204-unified">
+<link rel="stylesheet" href="theme-fix.css?v=20261206-ui-audit">
 </head>
 <body>
 
@@ -128,7 +128,7 @@ body.accessible .mode-button{background:#333;color:#ffeb3b}
     </a>
 
     <button
-      class= mode-button"mode-button"
+      class="mode-button"
       id="modeBtn"
       type="button"
       aria-pressed="false"
