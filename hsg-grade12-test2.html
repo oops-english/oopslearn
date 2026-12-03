@@ -1,0 +1,608 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HSG Tiếng Anh 12 · Đề 2 | Oops!</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lexend:wght@500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#0b1d1a;--mint:#48c9b5;--gold:#f4bf45;--ink:#143e38;--paper:#f0f7f1}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#174d43,var(--bg) 55%);color:#f4f8f5;font-family:"Be Vietnam Pro",Arial,sans-serif;line-height:1.6}
+header{position:sticky;top:0;z-index:20;background:#0b1d1af2;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff20;padding:12px max(4%,calc((100% - 1160px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}header a{color:#e5f4ee;text-decoration:none;font-weight:700;font-size:13px}.logo{font:800 22px Lexend,sans-serif}.logo span{color:var(--mint)}
+main{width:min(1160px,92%);margin:28px auto 120px}.hero{padding:26px clamp(18px,4vw,38px);border:1px solid #3b8c7b;border-radius:22px;background:linear-gradient(115deg,#0c5148,#10433c 65%,#153d37);box-shadow:0 16px 38px #0002}.eyebrow{font-size:11px;letter-spacing:1.4px;font-weight:800;color:#71e0cf}.hero h1{font:800 clamp(25px,4vw,36px)/1.25 Lexend;margin:8px 0}.hero p{margin:5px 0;color:#c5ddd5;font-size:13px}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.meta span{border:1px solid #ffffff24;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;color:#e4f4ed}
+.exam-top{position:sticky;top:59px;z-index:15;background:#123d36;border:1px solid #2c6a5e;border-radius:15px;padding:12px 15px;margin:16px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 10px 25px #0003}.exam-top h2{font:700 14px Lexend;margin:0}.sub{font-size:11px;color:#b9d3c9}.timer{font:800 22px Lexend;color:#f7d16b;font-variant-numeric:tabular-nums}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;background:var(--gold);color:#193d35;padding:10px 15px;font:800 13px "Be Vietnam Pro";cursor:pointer}.btn.secondary{background:#e3eee8;color:#16453d}.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #f4bf45;outline-offset:3px}
+.progress-wrap{height:6px;background:#ffffff20;border-radius:99px;overflow:hidden;margin:12px 0}.progress-bar{height:100%;width:0;background:var(--mint);transition:width .2s}
+.section-title{font:700 18px Lexend;color:#f2f8f4;margin:24px 0 10px}.instructions{background:#17473f;border:1px solid #286b5e;border-radius:13px;padding:15px 18px;color:#d3e8df;font-size:13px;white-space:pre-wrap;margin:10px 0}
+.question-list{display:grid;gap:11px}.question{background:var(--paper);color:var(--ink);border:1px solid #d7e6dd;border-radius:14px;padding:16px 18px;scroll-margin-top:150px}.qhead{display:flex;justify-content:space-between;gap:12px;color:#39756a;font-size:11px;font-weight:800;margin-bottom:7px}.qtext{font-size:14px;line-height:1.75;margin:0 0 10px;white-space:pre-wrap}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.option{display:flex;align-items:flex-start;gap:9px;border:1px solid #d4e2da;border-radius:10px;padding:9px 11px;cursor:pointer;background:#fff;color:#244d44;font-size:13px}.option:hover{border-color:#49bda9;background:#f3fbf7}.option input{accent-color:#0a7668;margin-top:4px;flex:0 0 auto}.answer-input{width:100%;min-height:42px;border:1px solid #c7d9cf;border-radius:9px;padding:10px;font:13px "Be Vietnam Pro";background:#fff;color:#173f39}.answer-input.long{min-height:130px;resize:vertical}
+.navbar{position:fixed;z-index:18;bottom:0;left:0;right:0;background:#0c211ef2;backdrop-filter:blur(12px);border-top:1px solid #ffffff20;padding:9px max(3%,calc((100% - 1160px)/2));display:flex;gap:6px;align-items:center;overflow-x:auto}.navlabel{white-space:nowrap;font-size:10px;color:#bed1c9;font-weight:700;margin-right:4px}.navnum{flex:0 0 30px;width:30px;height:30px;border-radius:50%;border:1px solid #60776f;background:#e8eee9;color:#23473f;font-size:11px;font-weight:800;cursor:pointer}.navnum.done{background:#36c1a5;border-color:#36c1a5;color:#063e36}
+.result{display:none;background:#f0f7f1;color:#173f39;border-radius:18px;padding:22px;margin:20px 0}.result.show{display:block}.result h2{font:700 21px Lexend}body.accessible .question,body.accessible .option{background:#fff;color:#000;border:2px solid #000}body.accessible .qhead{color:#000}body.accessible .instructions{background:#000;color:#fff;border:2px solid #fff}
+@media(max-width:680px){header{flex-wrap:wrap}.exam-top{top:55px;align-items:flex-start;flex-wrap:wrap}.options{grid-template-columns:1fr}.question{padding:14px}.hero{padding:20px}.timer{font-size:19px}}
+</style><style>
+header a.back-home{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 16px;border:1px solid #43c7b6;border-radius:999px;background:#143b37;color:#f4f8f5!important;font:700 13px/1.25 "Be Vietnam Pro",Arial,sans-serif;text-decoration:none!important;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.16);transition:background .18s,border-color .18s,transform .18s}
+header a.back-home:hover{background:#43c7b6;color:#073d3b!important;border-color:#43c7b6;transform:translateY(-1px)}
+header a.back-home:focus-visible{outline:3px solid #f4bf45;outline-offset:4px}
+body.accessible header a.back-home{background:#ffeb3b;color:#000!important;border:2px solid #fff;text-decoration:underline!important}
+@media(max-width:560px){header a.back-home{min-height:40px;padding:8px 12px;font-size:12px}}
+</style><script src="accessibility.js" defer></script></head><body class="exam-prep"><header><a class="back-home" href="hsg-grade12.html">← Danh sách đề HSG 11</a><span class="logo">Oops<span>!</span></span><span>HSG TIẾNG ANH 12 · ĐỀ 8</span></header><main><section class="hero"><div class="eyebrow">KỲ THI HỌC SINH GIỎI CẤP TỈNH · KHỐI 12</div><h1>Đề luyện tập số 02</h1><p>Thời gian làm bài: 180 phút · Tổng điểm: 20,0</p><div class="meta"><span>180 PHÚT</span><span>20,0 ĐIỂM</span><span>ĐỀ THI ĐẦY ĐỦ</span></div></section><section class="exam-top"><div><h2>ĐỀ THI ĐANG LÀM</h2><div class="sub" id="progressText"></div><div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div></div><div class="actions"><div class="timer" id="timer">180:00</div><button class="btn secondary" id="startBtn" type="button">Bắt đầu tính giờ</button><button class="btn" id="submitBtn" type="button">Nộp bài</button></div></section><div id="questionList" class="question-list"></div><section id="result" class="result"><h2>Đã ghi nhận bài làm</h2><p id="resultSummary"></p><button class="btn secondary" id="backBtn" type="button">Quay lại danh sách đề</button></section><div class="navbar"><span class="navlabel">ĐI ĐẾN CÂU</span><div id="questionNav" style="display:flex;gap:6px"></div></div><pre id="questionSource" hidden>ĐỀ LUYỆN TẬP SỐ 02
+
+PHẦN I. NGỮ ÂM (1.0 ĐIỂM – 5 CÂU, 0.2 ĐIỂM/CÂU)
+Câu 1–3: Chọn từ có phần gạch chân phát âm khác với ba từ còn lại.
+
+   1.​ A. charade B. charisma C. chronology D. chord
+&lt;PARSED TEXT FOR PAGE: 16 / 54&gt;
+   2.​ A. pneumonia B. psychic C. pseudo D. perceptive
+
+   3.​ A. bough B. drought C. through D. plough
+
+Câu 4–5: Chọn từ có trọng âm chính rơi vào vị trí khác với ba từ còn lại.
+
+   4.​ A. catastrophe B. epitome C. hyperbole D. monastery
+
+   5.​ A. interdisciplinary B. commercialization C. experimentation D. industrialization
+
+
+PHẦN II. NGỮ PHÁP &amp; TỪ VỰNG (6.0 ĐIỂM – 35 CÂU)
+
+Mục 1: Trắc nghiệm 4 lựa chọn (18 câu – 3.0 điểm)
+   6.​ Not only ______ the manuscript's provenance, but she also identified the medieval
+       scriptorium where it was copied. A. did the scholar verify B. the scholar verified C.
+       verified the scholar D. had the scholar verify
+
+   7.​ It is imperative that every operator ______ re-certified on emergency shutdown
+       protocols annually. A. be B. is C. was D. will be
+
+   8.​ ______ the seismic reflection profiles carefully, geophysicists mapped the buried fault
+       line. A. Having analyzed B. Analyzing C. Analyzed D. To analyze
+
+   9.​ Should the central bank ______ reserve requirements further, commercial lending will
+       tighten considerably. A. raise B. raises C. raised D. to raise
+
+   10.​Rarely ______ a debut monograph synthesize archival history and environmental
+       economics so seamlessly. A. does B. is C. has D. was
+
+   11.​The mediator's measured tone helped ______ tensions during the deadlocked fisheries
+       negotiations. A. defuse B. diffuse C. infuse D. refuse
+
+   12.​After years of heavy capital outlays, the clean-tech venture finally managed to ______
+       even last quarter. A. break B. make C. strike D. come
+
+   13.​His tendency to ______ hairs over minor terminological distinctions often stalls
+       committee progress. A. split B. pull C. cut D. part
+
+   14.​The audit uncovered a ______ web of shell entities used to obscure illegal timber
+       shipments. A. labyrinthine B. lackluster C. laconic D. laudable
+
+   15.​Public support for the congestion zone began to ______ once bus speeds improved
+       noticeably. A. pick up B. fall back C. wear thin D. die down
+&lt;PARSED TEXT FOR PAGE: 17 / 54&gt;
+   16.​Although the witness appeared composed, her ______ voice revealed underlying
+       nervousness. A. tremulous B. tremendous C. trenchant D. trivial
+
+   17.​The contractor was penalized for ______ corners during bridge-deck waterproofing. A.
+       cutting B. turning C. rounding D. trimming
+
+   18.​We must ______ out any ambiguous clauses before circulating the final treaty text. A.
+       weed B. phase C. tide D. ward
+
+   19.​Assuming a single software patch will eliminate systemic cybersecurity risks is sheer
+       ______ thinking. A. wishful B. willful C. wistful D. woeful
+
+   20.​Faced with widening deficits, the council moved to ______ in non-essential
+       administrative spending. A. rein B. reign C. rain D. ring
+
+   21.​The sudden departure of the lead software architect threw the launch schedule into
+       ______. A. disarray B. dismay C. disgrace D. disrepute
+
+   22.​Huy: "I've been revising this literature review for three days straight, and I still can't
+       find a coherent thread." Mai: "______. Stepping away for an hour often clears mental
+       fog." A. Why don't you take a breather B. Strike while the iron is hot C. You can't judge a
+       book by its cover D. Bite off more than you can chew
+
+   23.​Chair: "Do we have quorum to vote on the amended watershed resolution today?"
+       Secretary: "______. Two regional representatives were delayed by flight cancellations."
+       A. I'm afraid we're two members short B. That hits the nail on the head C. It's a
+       foregone conclusion D. By no stretch of the imagination
+
+
+Mục 2: Từ đồng nghĩa – Trái nghĩa (4 câu – 0.8 điểm)
+Câu 24–25: Chọn từ/cụm từ GẦN NGHĨA NHẤT (CLOSEST in meaning) với phần được in
+đậm.
+
+   24.​The coastal ecosystem proved remarkably resilient, rebounding within five years of
+       the severe oil spill. A. capable of recovering rapidly from disturbance B. permanently
+       degraded beyond restoration C. isolated from all oceanic currents D. chemically
+       altered by synthetic dispersants
+
+   25.​Investigative journalists uncovered a clandestine network smuggling rare minerals
+       across border checkpoints. A. covert and illicit B. officially licensed C. widely publicized
+       D. loosely organized
+
+Câu 26–27: Chọn từ/cụm từ TRÁI NGHĨA NHẤT (OPPOSITE in meaning) với phần được in
+đậm.
+&lt;PARSED TEXT FOR PAGE: 18 / 54&gt;
+   26.​Analysts warned that erratic tariff announcements would stifle cross-border
+       clean-tech investment. A. stimulate B. suppress C. curtail D. impede
+
+   27.​The diplomat's altruistic commitment to humanitarian relief earned respect across
+       rival factions. A. self-serving B. benevolent C. philanthropic D. magnanimous
+
+
+Mục 3: Cấu tạo từ (8 câu – 1.2 điểm)
+Hoàn thành các câu sau (28–31) bằng dạng đúng của từ trong ngoặc.
+
+   28.​The inspector provided an ______ reconstruction of the electrical fault sequence.
+       (ERR)
+
+   29.​Heavy reliance on a single export commodity leaves island economies ______ exposed
+       to price shocks. (PROPORTION)
+
+   30.​Her ______ leadership during the grid emergency earned praise across agencies.
+       (RESOLVE)
+
+   31.​Chemists are developing ______ packaging films derived from agricultural waste.
+       (DEGRADE)
+
+Hoàn thành đoạn văn ngắn sau (32–35) bằng dạng đúng của các từ trong ngoặc.
+
+Community energy cooperatives enable residents to co-own local solar arrays, wind turbines,
+or microgrids. By pooling household savings, cooperatives democratize clean-energy
+investment and keep financial returns circulating 32. __ (LOCAL). While skeptics once
+doubted the 33. __ (RELY) of citizen-managed utilities, standardized engineering templates
+have delivered strong operational track records. Beyond lowering bills, shared ownership
+strengthens civic 34. __ (LITERATE) around energy efficiency and accelerates
+community-wide 35. __ (ENGAGE).
+
+
+Mục 4: Tìm lỗi sai (5 câu – 1.0 điểm)
+Đoạn văn dưới đây chứa 5 lỗi sai. Hãy xác định 5 từ/cụm từ sai và viết lại phương án sửa
+đúng.
+
+     Satellite Earth observation is revolutionizing how scientists, insurers, and
+     policymakers monitor environmental change across the globe. However,
+     translating raw orbital telemetry into actionable policy insights (36) present
+     significant analytical and governance challenges. First, cloud cover and
+     atmospheric haze often (37) obscures optical imagery over tropical rainforests,
+     requiring complex fusion with radar data. Second, training machine-learning
+     classifiers exclusively on temperate landscapes frequently (38) produce high
+     error rates when applied to arid ecosystems. Furthermore, open-access satellite
+     archives have struggled to keep pace (39) to surging data volumes. Despite
+&lt;PARSED TEXT FOR PAGE: 19 / 54&gt;
+      technical breakthroughs, satellite alerts alone cannot halt illegal deforestation
+      unless local enforcement agencies (40) possesses the mandate and resources to
+      act.
+
+
+PHẦN III. ĐỌC HIỂU (7.0 ĐIỂM – 35 CÂU, 0.2 ĐIỂM/CÂU)
+
+Mục 1: Đọc điền từ có gợi ý – Guided Cloze Test (10 câu – 2.0 điểm)
+Đọc đoạn văn sau và chọn phương án đúng nhất (A, B, C, hoặc D) cho mỗi chỗ trống.
+
+The Science of Permafrost Thaw and Arctic Feedbacks
+
+Beneath roughly a quarter of the Northern Hemisphere's land surface lies
+permafrost—ground that remains continuously frozen at or below zero degrees Celsius for at
+least two consecutive years. Locked within this frozen soil is an immense reservoir of ancient
+organic carbon accumulated over tens of thousands of years, estimated to 41 ______ roughly
+twice the amount of carbon currently present in Earth's atmosphere.
+
+As Arctic temperatures rise at more than triple the global average, permafrost is warming and
+thawing at an accelerating pace. When frozen ground thaws, dormant soil microbes awaken
+and begin decomposing ancient plant and animal remains, 42 __ carbon dioxide and
+methane into the atmosphere. This creates a self-reinforcing climate feedback loop:
+warmer temperatures trigger further thaw, which in turn 43 __ additional greenhouse gas
+emissions.
+
+Beyond global climate feedbacks, permafrost thaw inflicts severe local disruption across
+Arctic communities. Because ice-rich soil loses structural volume as it melts, the ground
+surface sinks unevenly—a process known as thermokarst—buckling highways, cracking
+building foundations, and 44 __ pipelines and airport runways. Coastal permafrost bluffs,
+stripped of protective sea ice for longer stretches each year, are also 45 __ rapidly into
+warming seas.
+
+Monitoring and adapting to permafrost degradation require combining satellite radar
+interferometry, borehole temperature networks, and indigenous ecological knowledge.
+Engineers are deploying thermosyphons—passive heat-transfer pipes that keep foundation
+soils frozen—and relocating vulnerable infrastructure onto more 46 __ bedrock.
+Simultaneously, curbing global fossil-fuel emissions remains the single most decisive
+lever to 47 __ widespread permafrost loss, underscoring how developments in high latitudes
+carry 48 __ consequences for climate 49 __ and coastal safety 50 ______.
+
+   41.​A. comprise    B. compromise      C. compress     D. comport
+
+   42.​A. releasing   B. relieving   C. relaying   D. relegating
+&lt;PARSED TEXT FOR PAGE: 20 / 54&gt;
+   43.​A. amplifies    B. simplifies     C. pacifies     D. magnifies
+
+   44.​A. rupturing    B. rapturing      C. capturing      D. sculpting
+
+   45.​A. eroding      B. evading        C. eluding      D. exuding
+
+   46.​A. stable      B. staple        C. supple       D. subtle
+
+   47.​A. curtail     B. curtain     C. curdle         D. curate
+
+   48.​A. profound      B. profuse       C. profane       D. prolific
+
+   49.​A. stability   B. sterility   C. futility   D. hostility
+
+   50.​A. worldwide      B. world-weary C. worldly           D. world-class
+
+
+Mục 2: Đọc điền từ mở – Open Cloze Test (10 câu – 2.0 điểm)
+Điền MỘT từ thích hợp nhất vào mỗi chỗ trống.
+
+Why Pollinator Corridors Matter in Agricultural Landscapes
+
+Roughly three-quarters of the world's leading food crops—including fruits, vegetables, nuts,
+and oilseeds—depend at 51 __ partially on animal pollination by bees, hoverflies,
+butterflies, and bats. Yet intensive monoculture farming, habitat fragmentation, and
+broad-spectrum pesticide use have driven steep declines 52 __ wild pollinator diversity
+across many agricultural regions.
+
+Establishing continuous "pollinator corridors"—strips of native wildflowers, hedgerows, and
+unmown field margins linking fragmented woodlands—offers a practical way to support
+beneficial insects 53 __ taking prime farmland out of production. These flowering strips
+supply nectar and pollen throughout the growing season, sustaining wild bees even 54
+__ adjacent cash crops are not in bloom.
+
+Empirical field trials show that farms bordered 55 __ diverse wildflower strips often enjoy
+higher crop yields and improved fruit quality, alongside reduced pest outbreaks
+because hedgerows also shelter predatory insects. 56 __ maximize ecological value,
+corridors should include native plant species with staggered flowering times and remain
+protected 57 __ insecticide drift. When supported by targeted agri-environmental
+subsidies and peer-to-peer farmer networks, pollinator corridors prove 58 __
+biodiversity conservation and agricultural productivity can reinforce 59 __ another rather 60
+__ compete.
+&lt;PARSED TEXT FOR PAGE: 21 / 54&gt;
+Mục 3: Đọc hiểu trả lời câu hỏi – Reading Comprehension (10 câu – 2.0
+điểm)
+
+Passage 1: Green Hydrogen and Hard-to-Abate Sectors
+While direct electrification—via batteries, heat pumps, and electric motors—offers the most
+energy-efficient pathway for decarbonizing passenger cars and low-temperature heating,
+certain industrial and transport sectors resist easy electrification. Steelmaking, ammonia
+fertilizer production, chemical synthesis, long-haul aviation, and intercontinental maritime
+shipping require either high-energy-density fuels or chemical feedstocks that batteries
+cannot readily supply. In these "hard-to-abate" sectors, green hydrogen—produced by
+splitting water molecules into hydrogen and oxygen using renewable electricity in an
+electrolyzer—has emerged as a leading decarbonization candidate.
+
+Today, nearly all global hydrogen is "gray" hydrogen derived from natural gas through steam
+methane reforming, a process that releases substantial carbon dioxide. Replacing gray
+hydrogen with green hydrogen in ammonia synthesis and refining immediately eliminates
+existing industrial emissions. Furthermore, green hydrogen can replace coking coal as a
+chemical reducing agent in "direct reduced iron" steelmaking, cutting steel-sector carbon
+emissions dramatically, or serve as a building block for synthetic e-fuels such as green
+methanol and sustainable aviation fuel.
+
+Despite its versatility, green hydrogen involves significant thermodynamic and economic
+trade-offs. Converting renewable electricity into hydrogen, compressing or liquefying the gas,
+transporting it, and reconverting it into electricity or motive power incurs substantial energy
+losses at each step. Consequently, using green hydrogen for applications where direct
+electricity works well—such as home heating or passenger sedans—wastes two to three times
+more primary renewable power than heat pumps or battery vehicles. Energy analysts
+therefore emphasize deploying green hydrogen selectively where high-value chemical or
+energy-density needs justify its conversion losses.
+
+Scaling green hydrogen to cost competitiveness requires rapid reductions in electrolyzer
+manufacturing costs, abundant low-cost renewable electricity, and dedicated pipeline and
+storage infrastructure. Because hydrogen is the smallest molecule, it easily leaks through
+conventional seals and can embrittle certain steel pipelines, necessitating specialized
+materials and rigorous leak monitoring—especially since leaked hydrogen indirectly prolongs
+the atmospheric lifetime of methane. Coordinated industrial hubs that co-locate renewable
+generation, electrolyzers, and industrial off-takers offer the most pragmatic near-term
+blueprint for launching a clean hydrogen economy.
+
+   61.​Why are sectors like steelmaking, ammonia, aviation, and shipping called
+       "hard-to-abate" in paragraph 1? A. Because they require chemical feedstocks or
+       high-energy-density fuels that direct battery electrification cannot easily provide B.
+       Because they never consume energy or use fuels C. Because renewable electricity
+&lt;PARSED TEXT FOR PAGE: 22 / 54&gt;
+       cannot power electrolyzers D. Because batteries already power every intercontinental
+       container ship
+
+   62.​Why do energy analysts advise against using green hydrogen for home heating or
+       passenger cars in paragraph 3? A. Because conversion, storage, and reconversion
+       losses waste far more primary electricity than direct electrification via heat pumps or
+       batteries B. Because hydrogen freezes into solid metal at room temperature C.
+       Because heat pumps and electric cars emit high levels of sulfur dioxide D. Because
+       hydrogen cannot burn or generate heat under any conditions
+
+   63.​What infrastructure challenge related to hydrogen's molecular size is noted in
+       paragraph 4? A. Hydrogen leaks easily through standard seals and can embrittle
+       certain steel pipelines, requiring specialized materials and monitoring. B. Hydrogen
+       molecules are too heavy to move through any pipe or tank. C. Hydrogen turns into
+       liquid gold inside copper wires. D. Hydrogen blocks sunlight from reaching solar
+       panels.
+
+   64.​Why is preventing hydrogen leakage environmentally important according to
+       paragraph 4? A. Because leaked hydrogen indirectly extends the atmospheric lifetime
+       of methane B. Because hydrogen destroys the Earth's gravity field C. Because leaked
+       hydrogen instantly freezes tropical oceans D. Because hydrogen turns rainwater into
+       solid concrete
+
+   65.​What near-term deployment model does paragraph 4 recommend for launching green
+       hydrogen? A. Coordinated industrial hubs co-locating renewable power, electrolyzers,
+       and industrial users B. Shipping small hydrogen cylinders individually to every rural
+       household C. Abandoning all renewable electricity projects in favor of coal D. Waiting
+       until the twenty-second century before building any electrolyzers
+
+Passage 2: The Economics of Urban Tree Canopies
+Street trees and urban parks provide measurable environmental and health benefits in
+densely built cities. By shading pavements and transpiring moisture, tree canopies lower
+summer surface and air temperatures, helping reduce heat stress and air-conditioning
+demand in nearby buildings. Urban foliage also intercepts a portion of rainfall before it hits
+sealed ground, easing peak stormwater loads on drainage systems.
+
+However, urban tree canopies are rarely distributed evenly across neighborhoods.
+Lower-income districts and older industrial quarters often have fewer mature trees and
+smaller green spaces than wealthier areas, leaving residents more exposed to extreme heat.
+Closing this "tree equity" gap requires targeted planting in underserved areas rather than
+uniform planting across already leafy neighborhoods.
+
+Planting a sapling is only the beginning of successful urban forestry. Young trees face harsh
+urban conditions—including compacted soil, road salt, drought, root-space limits, and
+&lt;PARSED TEXT FOR PAGE: 23 / 54&gt;
+physical damage from vehicles or construction. Without adequate soil volume, watering
+during dry spells, and protective barriers, many newly planted trees fail to survive their first
+few years.
+
+Long-term canopy planning also depends on species diversity and climate resilience. Relying
+on a single tree species leaves streetscapes vulnerable to specialized pests or diseases that
+can wipe out entire avenues. Selecting climate-adapted native and resilient species across
+varied ages helps ensure canopies remain healthy as temperatures and rainfall patterns shift.
+
+Municipal forestry programs succeed best when supported by multi-year maintenance
+budgets, accurate tree inventories, and community stewardship. Involving local residents in
+caring for neighborhood trees builds pride and shared responsibility, turning urban greenery
+into a durable public asset.
+
+   66.​How do urban tree canopies reduce summer heat and stormwater runoff according to
+       paragraph 1 of Passage 2? A. By shading pavements, transpiring moisture, and
+       intercepting rainfall before it strikes impervious ground B. By covering all sidewalks
+       with synthetic plastic tarps C. By pumping underground seawater into residential
+       rooftops D. By reflecting sunlight onto asphalt parking lots
+
+   67.​What is meant by the "tree equity" gap in paragraph 2? A. Lower-income and older
+       industrial neighborhoods often have significantly less tree cover and higher heat
+       exposure than wealthier districts. B. Every street in a city has the exact same number
+       of mature oak trees. C. Wealthy neighborhoods are legally prohibited from planting
+       gardens. D. Parks are distributed solely according to alphabetical street names.
+
+   68.​Why do many newly planted street trees fail to survive their first few years in
+       paragraph 3? A. Due to compacted soil, drought, restricted root volume, road salt, and
+       lack of physical protection or watering B. Because urban trees grow too tall within
+       twenty-four hours C. Because birds eat all tree trunks in winter D. Because rainwater is
+       toxic to native saplings
+
+   69.​Why does paragraph 4 warn against planting a single tree species along city avenues?
+       A. Monoculture plantings are vulnerable to specialized pests or diseases that can
+       destroy entire corridors at once. B. Diverse tree species require ten times more
+       pavement than single species. C. Native trees cannot survive in cities with parks. D.
+       Pests only attack streets with varied tree ages.
+
+   70.​What can be inferred from Passage 2 as a whole? A. Expanding urban tree canopies
+       equitably requires sustained maintenance funding, species diversity, and resident
+       engagement—not merely one-day planting events. B. Planting saplings without
+       watering or soil preparation guarantees 100 percent survival. C. Tree inventories are
+       unnecessary once a park is established. D. Urban greenery provides no measurable
+       cooling or drainage benefits.
+&lt;PARSED TEXT FOR PAGE: 24 / 54&gt;
+Mục 4: Ghép câu bị lược bỏ – Gapped Text (5 câu – 1.0 điểm)
+Đọc đoạn văn sau và chọn câu phù hợp nhất (A–G) để điền vào mỗi chỗ trống (71–75). Có 2
+câu thừa không sử dụng.
+
+The Science and Economics of Precision Irrigation
+
+Agriculture accounts for roughly seventy percent of global freshwater withdrawals, yet
+conventional flood and furrow irrigation methods often lose half or more of applied water to
+evaporation, wind drift, and deep percolation below crop root zones. 71. ______
+
+Precision irrigation replaces uniform field flooding with targeted water delivery tailored to
+crop demand and soil moisture dynamics. Drip irrigation networks deliver water slowly
+through narrow tubes and emitters directly to plant roots, while variable-rate center-pivot
+sprinklers adjust application volumes across different soil zones within a single field. 72.
+______
+
+Beyond conserving water, precision irrigation frequently enhances crop yields and fertilizer
+efficiency. Maintaining steady, optimal root-zone moisture prevents plant water stress during
+critical flowering and grain-filling stages. 73. ______
+
+However, adopting precision irrigation entails significant upfront capital costs, filtration
+maintenance, and technical training. Emitters can clog from sediment or mineral buildup
+without proper filtration, and smallholders may lack access to affordable credit or reliable
+electricity to pressurize drip lines. 74. ______
+
+Realizing genuine water savings therefore requires combining efficient irrigation hardware
+with transparent water accounting, solar-powered micro-pumps, cooperative equipment
+financing, and enforceable groundwater withdrawal caps. 75. ______
+
+Các câu bị lược bỏ (Removed Sentences): A. Moreover, "fertigation"—dissolving precise
+doses of nutrients directly into drip irrigation water—delivers fertilizer straight to roots,
+curbing nitrate leaching into groundwater. B. As climate change intensifies droughts and
+depletes major groundwater aquifers, improving agricultural water productivity has become
+essential for global food security. C. Furthermore, hydrologists warn of the "irrigation
+paradox": if farmers use saved water to expand irrigated acreage or grow thirstier crops, total
+basin consumption may fail to decline. D. These adjustments rely on real-time data from
+satellite imagery, weather stations, and in-ground soil moisture sensors. E. When technology
+is embedded within sound watershed governance, farms can produce more food with less
+water. F. Consequently, flood irrigation remains the only method permitted in arid desert
+valleys. G. By contrast, chemical fertilizers dissolve instantly into atmospheric clouds without
+touching soil.
+&lt;PARSED TEXT FOR PAGE: 25 / 54&gt;
+PHẦN IV. VIẾT (6.0 ĐIỂM)
+
+Mục 1: Viết lại câu – Sentence Transformation (8 câu – 2.0 điểm, 0.25
+điểm/câu)
+Phần A (Câu 76–79): Hoàn thành câu thứ hai sao cho nghĩa không đổi so với câu thứ nhất, bắt
+đầu bằng từ gợi ý.
+
+   76.​Scientists believe that ancient oasis farmers used underground qanat tunnels to
+       prevent evaporation. → Ancient oasis farmers
+       ____________________________________________________.
+
+   77.​He only grasped the severity of the aquifer drawdown after comparing thirty years of
+       borehole logs. → Only after
+       ______________________________________________________________.
+
+   78.​If the coastal forest hadn't absorbed the cyclone surge, the harbor town would have
+       suffered severe flooding. → Had it
+       __________________________________________________________________.
+
+   79.​"You should inspect all drip filtration lines before starting seasonal fertigation," the
+       agronomist told the growers. → The agronomist advised
+       __________________________________________________.
+
+Phần B (Câu 80–83): Hoàn thành câu thứ hai sử dụng từ in hoa trong ngoặc sao cho nghĩa
+không đổi. KHÔNG biến đổi dạng của từ trong ngoặc. Viết từ 3 đến 8 từ vào chỗ trống.
+
+   80.​The sudden collapse of the canal embankment caught regional water engineers
+       completely off guard. (SURPRISE) → The sudden collapse of the canal embankment
+       _____________________________ regional water engineers.
+
+   81.​It is almost certain that solar-powered drip irrigation will expand across arid farming
+       regions. (DOUBT) → There is _________________________________ solar-powered drip
+       irrigation will expand across arid farming regions.
+
+   82.​She managed to stay calm and articulate despite intense questioning from the
+       oversight panel. (COMPOSURE) → She managed to
+       _________________________________ despite intense questioning from the oversight
+       panel.
+
+   83.​Hardly had the briefing begun when an emergency alert sounded across the control
+       room. (SOONER) → No _________________________________ an emergency alert
+       sounded across the control room.
+&lt;PARSED TEXT FOR PAGE: 26 / 54&gt;
+Mục 2: Sắp xếp câu / đoạn văn – Jumbled Sentences (4 câu – 1.0 điểm,
+0.25 điểm/câu)
+   84.​Sắp xếp đoạn hội thoại sau: a. Nam: True, and pairing drip emitters with
+       soil-moisture sensors stops water waste before runoff even begins. b. Thu: Our
+       district's agricultural cooperative is applying for a climate-smart irrigation grant next
+       month. c. Nam: That's great news! Switching from open-furrow flooding to drip lines
+       could cut water use by nearly half. d. Thu: Let's organize a field demonstration so local
+       farmers can see the yield difference firsthand. A. b – c – a – d B. c – b – d – a C. b – a
+       – c – d D. a – c – b – d
+
+   85.​Sắp xếp lá thư trang trọng sau: a. Therefore, our cooperative kindly requests a
+       briefing session with your technical officers to review eligibility criteria. b. Dear Director
+       of the Provincial Agricultural Extension Center, c. We appreciate your continued
+       support for sustainable farming and look forward to your reply. d. Following your
+       announcement of subsidies for solar-powered micro-irrigation pumps, thirty-five
+       smallholder farms in our commune expressed interest in applying. e. Yours faithfully, Le
+       Van Hung, Cooperative Chairman. A. b – d – a – c – e B. b – a – d – c – e C. d – b – a –
+       e – c D. b – c – d – a – e
+
+   86.​Sắp xếp đoạn văn nghị luận sau: a. However, without basin-wide groundwater caps,
+       efficiency gains alone can trigger a rebound effect as farms expand irrigated acreage.
+       b. Precision drip irrigation substantially reduces water loss from evaporation and deep
+       percolation compared with traditional flooding. c. Combining smart irrigation hardware
+       with enforceable water allocations is therefore essential for lasting aquifer recovery. d.
+       Beyond conserving water, targeted fertigation delivers nutrients directly to roots and
+       boosts crop yields. A. b – d – a – c B. a – b – d – c C. b – a – c – d D. d – b – c – a
+
+   87.​Sắp xếp đoạn văn giải thích khoa học sau: a. As this organic matter decomposes in
+       warmer soil, microbes release carbon dioxide and methane, amplifying global warming.
+       b. Arctic permafrost locks away roughly twice as much carbon as is currently present
+       in Earth's atmosphere. c. Rising polar temperatures are now thawing frozen ground at
+       an accelerating rate across northern latitudes. d. Curbing fossil-fuel emissions globally
+       remains the most effective lever to slow this self-reinforcing feedback loop. A. b – c –
+       a – d B. c – b – a – d C. b – a – c – d D. a – c – b – d
+
+
+Mục 3: Viết bài luận – Essay Writing (3.0 điểm)
+Viết một bài luận nghị luận xã hội dài khoảng 200–250 từ về chủ đề sau:
+
+     In many water-scarce regions, governments subsidize agricultural water
+     and electricity to support farmers and keep food prices low. Some experts
+     argue that subsidized water encourages wasteful irrigation and aquifer
+&lt;PARSED TEXT FOR PAGE: 27 / 54&gt;
+    depletion, while others contend that raising water prices would harm rural
+    livelihoods and food affordability.
+
+    Discuss both views and give your own opinion.</pre><details id="answerDetails" hidden><summary>Đáp án và giải thích chi tiết</summary><pre>ĐÁP ÁN VÀ GIẢI THÍCH CHI TIẾT – ĐỀ SỐ 02
+
+PHẦN I. NGỮ ÂM (1.0 ĐIỂM)
+  1.​ A. charade — ch phát âm là /ʃ/ (/ʃəˈrɑːd/); các từ còn lại phát âm là /k/:
+      charisma, chronology, chord.
+
+  2.​ D. perceptive — p đầu được phát âm bình thường (/pəˈsep.tɪv/); các từ còn lại có
+      p đầu câm: pneumonia, psychic, pseudo.
+
+  3.​ C. through — ou phát âm là /uː/ (/θruː/); các từ còn lại phát âm là /aʊ/: bough,
+      drought, plough.
+
+  4.​ D. monastery — Nhấn âm 1 (/ˈmɒn.ə.stər.i/); các từ còn lại nhấn âm 2:
+      catastrophe, epitome, hyperbole.
+
+  5.​ A. interdisciplinary — Nhấn âm 4 (/ˌɪn.tə.dɪs.əˈplɪn.ər.i/); các từ còn lại
+      nhấn âm 5: commercialization, experimentation, industrialization.
+
+
+PHẦN II. NGỮ PHÁP &amp; TỪ VỰNG (6.0 ĐIỂM)
+  6.​ A. did the scholar verify | 7. A. be | 8. A. Having analyzed | 9. A. raise | 10. A. does
+
+  7.​ A. defuse | 12. A. break | 13. A. split | 14. A. labyrinthine | 15. A. pick up
+
+  8.​ A. tremulous | 17. A. cutting | 18. A. weed | 19. A. wishful | 20. A. rein | 21. A. disarray
+
+  9.​ A. Why don't you take a breather | 23. A. I'm afraid we're two members short
+
+  10.​A. capable of recovering rapidly from disturbance | 25. A. covert and illicit
+
+  11.​A. stimulate (kích thích) ≠ stifle (kìm hãm) | 27. A. self-serving (vị kỷ) ≠
+      altruistic (vị tha)
+
+  12.​unerring | 29. disproportionately | 30. resolute | 31. biodegradable | 32. locally | 33.
+      reliability | 34. literacy | 35. engagement
+
+  13.​present → presents (chủ ngữ danh động từ số ít translating)
+
+  14.​obscures → obscure (chủ ngữ kép cover and... haze số nhiều)
+&lt;PARSED TEXT FOR PAGE: 28 / 54&gt;
+  15.​produce → produces (chủ ngữ danh động từ số ít training)
+
+  16.​keep pace to → keep pace with (cụm cố định keep pace with)
+
+  17.​possesses → possess (chủ ngữ số nhiều agencies)
+
+
+PHẦN III. ĐỌC HIỂU (7.0 ĐIỂM)
+  41.​A. comprise | 42. A. releasing | 43. A. amplifies | 44. A. rupturing | 45. A. eroding |
+      46. A. stable | 47. A. curtail | 48. A. profound | 49. A. stability | 50. A. worldwide
+
+  42.​least | 52. in | 53. without | 54. when (hoặc while) | 55. by | 56. To | 57. from (hoặc
+      against) | 58. that | 59. one | 60. than
+
+  43.​A. | 62. A. | 63. A. | 64. A. | 65. A. | 66. A. | 67. A. | 68. A. | 69. A. | 70. A.
+
+  44.​B | 72. D | 73. A | 74. C | 75. E
+
+
+PHẦN IV. VIẾT (6.0 ĐIỂM)
+  76.​Ancient oasis farmers are believed to have used underground qanat tunnels to
+      prevent evaporation.
+
+  77.​Only after comparing thirty years of borehole logs (or: he had compared thirty
+      years of borehole logs) did he grasp the severity of the aquifer drawdown.
+
+  78.​Had it not been for the coastal forest absorbing the cyclone surge, the harbor
+      town would have suffered severe flooding.
+
+  79.​The agronomist advised the growers to flush all drip filtration lines before starting
+      seasonal fertigation.
+
+  80.​came as a complete surprise to (6 từ)
+
+  81.​little/no doubt that (3 từ)
+
+  82.​keep her composure (3 từ)
+
+  83.​sooner had the briefing begun than (6 từ)
+
+  84.​A | 85. A | 86. A | 87. A
+&lt;PARSED TEXT FOR PAGE: 29 / 54&gt;</pre></details></main><script>(()=>{const $=s=>document.querySelector(s);const clean=s=>s.replace(/[\u200b\u200c\u200d\ufeff\u200e\u200f]/g,"").replace(/\r/g,"");const source=clean($("#questionSource").textContent);const lines=source.split("\n").filter(line=>!(line.includes("|")&&(line.match(/\d+\s*[.．]\s*[A-D]\s*[.．]/g)||[]).length>=3)),starts=[];for(let i=0;i<lines.length;i++){const m=lines[i].match(/^\s*(\d{1,3})\s*[.．)]\s*(.*)$/);if(m)starts.push({i,n:+m[1]});}
+const root=$("#questionList"),seen=new Set();function intro(t){const chunks=t.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);for(let c of chunks){c=clean(c).trim();if(!c||/^(TỔNG HỢP ĐỀ LUYỆN THI|Môn:\s*Tiếng Anh|Thời gian làm bài:|Thang điểm:|ĐỀ LUYỆN TẬP SỐ\s*0? + n + )/i.test(c))continue;const e=document.createElement("div");e.className=/^(PART\s+[IVX]+\b|Section\s+\d+\b|Task\s+[A-Z]\b)/i.test(c)?"section-title":"instructions";e.textContent=c;root.appendChild(e);}}
+function question(n,raw){if(seen.has(n))return;const ls=clean(raw).split("\n").map(x=>x.trim()).filter(Boolean),opts=[],body=[];for(const line of ls){const matches=[...line.matchAll(/(?:^|\\s)([A-D])[.．)]\\s*/g)];if(matches.length>=2||(matches.length===1&&/^[A-D][.．)]\\s*/.test(line))){if(matches.length===1){const m=matches[0];opts.push({l:m[1],t:line.slice(m.index+m[0].length)});}else{if(matches[0].index>0)body.push(line.slice(0,matches[0].index).trim());for(let j=0;j<matches.length;j++){const m=matches[j],st=m.index+m[0].length,en=j+1<matches.length?matches[j+1].index:line.length;opts.push({l:m[1],t:line.slice(st,en).trim()});}}}else if(opts.length){opts[opts.length-1].t+=" "+line;}else body.push(line);}const card=document.createElement("article");card.className="question";card.id="qcard"+n;card.setAttribute("aria-labelledby","qhead"+n);const h=document.createElement("div");h.className="qhead";h.id="qhead"+n;h.innerHTML='<span>QUESTION '+n+'</span><span>'+(opts.length>=2?'MULTIPLE CHOICE':'WRITTEN RESPONSE')+'</span>';card.append(h);const p=document.createElement("p");p.className="qtext";p.textContent=body.join("\n")||"Choose or write the correct answer.";card.append(p);if(opts.length>=2){const g=document.createElement("div");g.className="options";opts.forEach(o=>{const l=document.createElement("label");l.className="option";const i=document.createElement("input");i.type="radio";i.name="q"+n;i.value=o.l;i.addEventListener("change",update);l.append(i,document.createTextNode(o.l+". "+o.t));g.append(l)});card.append(g);}else{const i=document.createElement("textarea");i.className="answer-input"+(body.join(" ").length>180?" long":"");i.name="q"+n;i.setAttribute("aria-label","Answer for question "+n);i.placeholder="Type your answer here…";i.addEventListener("input",update);card.append(i);}root.append(card);seen.add(n);}
+let cursor=0;for(let k=0;k<starts.length;k++){const st=starts[k];if(st.i>cursor)intro(lines.slice(cursor,st.i).join("\n"));const end=k+1<starts.length?starts[k+1].i:lines.length;question(st.n,lines.slice(st.i,end).join("\n"));cursor=end;}if(!starts.length)intro(source);
+const missingInline=Array.from({length:90},(_,i)=>i+1).filter(n=>!seen.has(n));for(const n of missingInline){const match=source.match(new RegExp("(?:^|\\s)"+n+"\\s*[.．)]?\\s*_{2,}"));if(match){const context=source.slice(Math.max(0,match.index-90),Math.min(source.length,match.index+150)).replace(/\s+/g," ");question(n,"Complete the blank using the passage context:\n"+context);}}
+const nav=$("#questionNav");[...seen].sort((a,b)=>a-b).forEach(n=>{const b=document.createElement("button");b.type="button";b.className="navnum";b.textContent=n;b.dataset.n=n;b.setAttribute("aria-label","Go to question "+n);b.onclick=()=>$("#qcard"+n).scrollIntoView({behavior:"smooth",block:"start"});nav.append(b)});
+function answered(n){const el=document.querySelector('[name="q'+n+'"]');return el&&(el.type==="radio"?!!document.querySelector('[name="q'+n+'"]:checked'):!!el.value.trim());}
+function update(){const done=[...seen].filter(answered).length;$("#progressText").textContent=done+" / "+seen.size+" câu đã trả lời";$("#progressBar").style.width=(seen.size?done/seen.size*100:0)+"%";document.querySelectorAll(".navnum").forEach(b=>b.classList.toggle("done",answered(+b.dataset.n)));}
+let sec=10800,started=false,ended=false,tick=null;function clock(){const m=Math.floor(sec/60),s=sec%60;$("#timer").textContent=String(m).padStart(3,"0")+":"+String(s).padStart(2,"0");}
+$("#startBtn").onclick=()=>{if(started||ended)return;started=true;$("#startBtn").disabled=true;tick=setInterval(()=>{sec--;clock();if(sec<=0)submit(true);},1000)};
+function submit(auto){if(ended)return;ended=true;if(tick)clearInterval(tick);const done=[...seen].filter(answered).length;$("#resultSummary").textContent="Đã ghi nhận "+done+"/"+seen.size+" câu đã trả lời. Các câu tự luận cần được chấm theo đáp án và thang điểm của đề."+(auto?" Hết giờ làm bài.":"");$("#result").classList.add("show");$("#answerDetails").hidden=false;$("#submitBtn").disabled=true;$("#result").scrollIntoView({behavior:"smooth"});}
+$("#submitBtn").onclick=()=>submit(false);$("#backBtn").onclick=()=>location.href="hsg-grade12.html";clock();update();})();</script></body></html>
